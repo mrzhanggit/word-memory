@@ -1,13 +1,4 @@
-// 统一解析发音音频 URL。
-//
-// 背景：此前发音走浏览器 Web Speech API（speechSynthesis），音质由各设备本地的
-// TTS 引擎决定 —— 同一单词在 iPhone 上清晰，在某些 Android / 微信内置浏览器上
-// 会被本地共振峰合成或中文语音回退读得含糊到听不出。
-// 现在统一改为播放「音频文件」，音源固定，跨设备听到的发音完全一致。
-//
-// 优先级：
-//   1. VITE_AUDIO_BASE 指向的自持音频（如 Supabase Storage，走 CDN、可缓存）
-//   2. 回退有道词典发音接口（同源音质，实测 200 + audio/mpeg，媒体元素可跨域播放）
+// 统一解析发音音频候选 URL（支持多级降级，彻底消除 404 直接退化本地 TTS 的问题）。
 
 const YOUDAO_VOICE = 'https://dict.youdao.com/dictvoice';
 
@@ -24,21 +15,42 @@ export function isSpeakable(text: string): boolean {
   return /^[a-zA-Z][a-zA-Z\s'’,.!?-]*$/.test(text.trim());
 }
 
-/**
- * 解析发音音频 URL；返回 null 表示该文本无法发音。
- *
- * 注意：自持音频（VITE_AUDIO_BASE）只覆盖**单个单词**——批量下载时按词条抓的，
- * 文件名为 `word.mp3` / `word_uk.mp3`。整句（例句）没有自持文件，若也拼到自持基址
- * 会 404 并回退到设备 TTS，反而丢掉一致性，因此多词文本仍走有道固定接口。
- * 两者音源都是固定的，跨设备结果一致。
- */
-export function resolveAudioUrl(text: string, accent: Accent = 'us'): string | null {
+/** 返回有道在线发音 URL */
+export function resolveYoudaoAudioUrl(text: string, accent: Accent = 'us'): string | null {
   const t = text.trim();
   if (!t || !isSpeakable(t)) return null;
-
-  const isSingleWord = !/\s/.test(t);
-  const base = (import.meta.env.VITE_AUDIO_BASE as string | undefined)?.replace(/\/+$/, '');
-  if (base && isSingleWord) return `${base}/${audioFileName(t, accent)}`;
-
   return `${YOUDAO_VOICE}?audio=${encodeURIComponent(t)}&type=${accent === 'uk' ? 1 : 2}`;
+}
+
+/**
+ * 返回按优先级排序的音频候选 URL 列表：
+ * 1. 自持音频（VITE_AUDIO_BASE 或本地 public/audio，仅单词）
+ * 2. 有道在线固定发音（高音质真人/固定音源，自持 404 时无缝回退）
+ */
+export function resolveAudioCandidates(text: string, accent: Accent = 'us'): string[] {
+  const t = text.trim();
+  if (!t || !isSpeakable(t)) return [];
+
+  const urls: string[] = [];
+  const isSingleWord = !/\s/.test(t);
+  const envBase = (import.meta.env?.VITE_AUDIO_BASE as string | undefined)?.replace(/\/+$/, '');
+  const localBase = ((import.meta.env?.BASE_URL as string | undefined) || '/').replace(/\/+$/, '');
+
+  if (isSingleWord) {
+    if (envBase) {
+      urls.push(`${envBase}/${audioFileName(t, accent)}`);
+    } else {
+      urls.push(`${localBase}/audio/${audioFileName(t, accent)}`);
+    }
+  }
+
+  const youdao = resolveYoudaoAudioUrl(t, accent);
+  if (youdao) urls.push(youdao);
+
+  return urls;
+}
+
+/** 向后兼容导出 */
+export function resolveAudioUrl(text: string, accent: Accent = 'us'): string | null {
+  return resolveAudioCandidates(text, accent)[0] ?? null;
 }

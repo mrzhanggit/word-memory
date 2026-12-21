@@ -659,7 +659,7 @@ export const familiesBatch2: WordFamily[] = [
       { text: '小丑', word: 'clown' },
       { text: '并不笨，他知道赚钱要在' },
       { text: '下', word: 'down' },
-      { text: '城' },
+      { text: '城', word: 'town' },
       { text: '知名', word: 'known' },
       { text: '商业区', word: 'downtown' },
       { text: '，居住要在' },

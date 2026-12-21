@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import esbuild from 'esbuild';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -33,18 +34,32 @@ const getArg = (name, def) => {
 };
 
 const LIMIT = Number(getArg('limit', '0')) || 0;
-const CONCURRENCY = Number(getArg('concurrency', '6')) || 6;
-const OUT = path.resolve(ROOT, getArg('out', 'src/data/dictionary.json'));
+const CONCURRENCY = Number(getArg('concurrency', '8')) || 8;
+const INCREMENTAL = args.includes('--incremental');
+const OUT = path.resolve(ROOT, getArg('out', 'public/dictionary.json'));
 
-// ---------- 1. 从数据源提取全部单词 ----------
-function extractWords() {
+// ---------- 1. 从编译后的模块直接提取全部单词（彻底杜绝正则漏抓） ----------
+async function extractWords() {
   const words = new Set();
-  for (const f of fs.readdirSync(DATA_DIR)) {
-    if (!f.endsWith('.ts')) continue;
-    const src = fs.readFileSync(path.join(DATA_DIR, f), 'utf8');
-    for (const m of src.matchAll(/word:\s*'([^']+)'/g)) {
-      const w = m[1].trim().toLowerCase();
-      if (w) words.add(w);
+  for (const entry of ['src/data/families.ts', 'src/data/letters.ts']) {
+    const built = await esbuild.build({
+      entryPoints: [path.join(ROOT, entry)],
+      bundle: true,
+      write: false,
+      format: 'esm',
+    });
+    const mod = await import(
+      'data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].text).toString('base64')
+    );
+    if (Array.isArray(mod.allWords)) {
+      for (const w of mod.allWords) {
+        if (w?.word) words.add(String(w.word).trim().toLowerCase());
+      }
+    }
+    if (Array.isArray(mod.pictoWords)) {
+      for (const p of mod.pictoWords) {
+        if (p?.word) words.add(String(p.word).trim().toLowerCase());
+      }
     }
   }
   return [...words].sort();
@@ -132,7 +147,7 @@ async function fetchWord(word) {
       item.type = 'video';
       if (sn.imageUrl) item.cover = sn.imageUrl;
     } else if (sn.streamUrl) {
-      item.audio = sn.streamUrl;
+      item.audio = sn.streamUrl.replace(/^http:\/\//, 'https://');
     }
     orig.push(item);
   }
@@ -160,12 +175,15 @@ async function pool(items, worker, concurrency) {
 }
 
 // ---------- 主流程 ----------
-const allWords = extractWords();
-const target = LIMIT ? allWords.slice(0, LIMIT) : allWords;
+const allWords = await extractWords();
+const dict = INCREMENTAL && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+const pendingWords = INCREMENTAL ? allWords.filter((w) => !dict[w]) : allWords;
+const target = LIMIT ? pendingWords.slice(0, LIMIT) : pendingWords;
 
-console.log(`词库共 ${allWords.length} 个单词，本次抓取 ${target.length} 个（并发 ${CONCURRENCY}）`);
+console.log(
+  `词库共 ${allWords.length} 个单词，已有 ${Object.keys(dict).length} 个，本次抓取 ${target.length} 个（并发 ${CONCURRENCY}）`,
+);
 
-const dict = {};
 const missing = [];
 const started = Date.now();
 

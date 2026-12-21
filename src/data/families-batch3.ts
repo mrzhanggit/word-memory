@@ -167,7 +167,7 @@ export const familiesBatch3: WordFamily[] = [
       { text: '美国第十三任总统' }, { text: '杜鲁门', word: 'truman' }, { text: '站在' },
       { text: '树干', word: 'trunk' }, { text: '上说：“我有' }, { text: '停战', word: 'truce' },
       { text: '交易', word: 'truck' }, { text: '的' }, { text: '王牌', word: 'trump' },
-      { text: '，就是' }, { text: '信任', word: 'trust' }, { text: '真理' }, { text: '、' },
+      { text: '，就是' }, { text: '信任', word: 'trust' }, { text: '真理', word: 'truth' }, { text: '、' },
       { text: '真实', word: 'true' }, { text: '。”' },
     ],
     words: [
@@ -249,7 +249,7 @@ export const familiesBatch3: WordFamily[] = [
     scene: '/scenes/and.jpg', onsets: ['ø', 'b', 'h', 'l', 's', 'w', 'st', 'bl'], color: '#2F6F5E',
     story: [
       { text: '他' }, { text: '站', word: 'stand' }, { text: '在' }, { text: '沙', word: 'sand' },
-      { text: '地上，' }, { text: '手', word: 'hand' }, { text: '拿着指挥' },
+      { text: '地', word: 'land' }, { text: '上，' }, { text: '手', word: 'hand' }, { text: '拿着指挥' },
       { text: '棒', word: 'wand' }, { text: '，' }, { text: '和', word: 'and' },
       { text: '海浪' }, { text: '乐团', word: 'band' }, { text: '演奏出一曲绝非' },
       { text: '平淡无味', word: 'bland' }, { text: '的乐章。' },
@@ -352,7 +352,7 @@ export const familiesBatch3: WordFamily[] = [
     id: 'uck', rime: 'UCK', title: '三个都叫 BUCK', subtitle: '幸运鸭来评理',
     scene: '/scenes/uck.jpg', onsets: ['b', 'l', 'd', 'm'], color: '#3E7CA6',
     story: [
-      { text: '雄鹿、雄兔、公羊都争相取了 BUCK 这个英文名字，' },
+      { text: '雄鹿、雄兔、公羊', word: 'buck' }, { text: '都争相取了 BUCK 这个英文名字，' },
       { text: '幸运', word: 'luck' }, { text: '鸭', word: 'duck' },
       { text: '评理说：“你们真是三个' }, { text: '废物', word: 'muck' },
       { text: '，改叫中文名字阿鹿、阿兔、阿羊不就成了。”' },
@@ -391,7 +391,7 @@ export const familiesBatch3: WordFamily[] = [
     story: [
       { text: '他被' }, { text: '锡', word: 'tin' }, { text: '针', word: 'pin' },
       { text: '刺到' }, { text: '皮肤', word: 'skin' }, { text: '，' }, { text: '亲族', word: 'kin' },
-      { text: '们赶紧从' }, { text: '储藏箱', word: 'bin' }, { text: '内取出' },
+      { text: '们赶紧从' }, { text: '储藏箱', word: 'bin' }, { text: '内', word: 'in' }, { text: '取出' },
       { text: '杜松子酒', word: 'gin' }, { text: '、' }, { text: '鱼翅', word: 'fin' },
       { text: '给他补。' },
     ],
@@ -760,7 +760,7 @@ export const familiesBatch3: WordFamily[] = [
     scene: '/scenes/ore.jpg', onsets: ['b', 'c', 'f', 'g', 'l', 'm', 'p', 's'], color: '#2F6F5E',
     story: [
       { text: '先前', word: 'fore' }, { text: '你如' }, { text: '钻研', word: 'pore' },
-      { text: '更多的', word: 'more' }, { text: '知识' }, { text: '精髓', word: 'core' },
+      { text: '更多的', word: 'more' }, { text: '知识', word: 'lore' }, { text: '精髓', word: 'core' },
       { text: '，' }, { text: '痛', word: 'sore' }, { text: '处的' }, { text: '凝血', word: 'gore' },
       { text: '就不会使你' }, { text: '厌烦', word: 'bore' }, { text: '。' },
     ],

@@ -32,8 +32,9 @@ export interface WordFamily {
 // 字母象形
 export interface LetterArt {
   letter: string;
-  shape: string;   // 象形含义
-  scene: string;   // 书中画面描述
+  shape: string;       // 象形含义
+  scene: string;       // 书中画面描述
+  examples?: string[]; // 关联示例词
 }
 
 export interface PictoWord {
@@ -41,17 +42,43 @@ export interface PictoWord {
   cn: string;
   parts: { ch: string; mark?: string }[]; // 字母拆分，mark 为象形说明
   desc: string;
+  familyId?: string; // 若词库中有对应词族，可直接跳转
 }
 
-// 学习进度
+// SRS 记忆阶段
+export type MemoryStage = 'new' | 'learning' | 'review' | 'mastered';
+
+// SRS 复习评级
+export type ReviewRating = 'again' | 'hard' | 'good';
+
+// 学习进度（完全向后兼容旧版 { seen, correct, wrong, mastered, lastReview } 结构）
 export interface WordProgress {
   seen: number;
   correct: number;
   wrong: number;
   mastered: boolean;
   lastReview?: string;
+  // SRS 扩展字段
+  stage?: MemoryStage;
+  intervalDays?: number;
+  ease?: number;
+  reps?: number;
+  lapses?: number;
+  dueAt?: string;
+  updatedAt?: string;
 }
 
 export interface ProgressMap {
   [word: string]: WordProgress;
+}
+
+// 每日学习活跃记录（本地时区 YYYY-MM-DD -> 动作数）
+export type DailyLog = Record<string, number>;
+
+// 附随 stories 同步的轻量扩展元数据（零 D1 Schema 变更向后兼容）
+export interface UserMeta {
+  dailyLog: DailyLog;
+  bookmarks: string[];
+  dailyGoal: number;
+  storyUpdatedAt: Record<string, string>;
 }

@@ -314,10 +314,10 @@ const seeds: FamilySeed[] = [
     "story": "运输过境时，海关人员会刺穿货物来检验，以防货物被调包和转换。",
     "words": [
       {
-        "word": "transsit",
+        "word": "transit",
         "meaning": "过境",
         "keyword": "过境",
-        "added": "sit",
+        "added": "it",
         "position": "start"
       },
       {

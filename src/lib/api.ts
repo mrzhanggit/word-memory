@@ -1,11 +1,8 @@
 // 云端同步 API 客户端（Cloudflare Worker + D1）
-//
-// 替代原来的 Supabase Auth + Postgres —— 彻底摆脱免费项目 7 天闲置自动暂停的问题。
-// 通过 VITE_API_BASE 配置 Worker 地址；未配置时整个应用自动降级为纯本地（localStorage）模式。
+// 未配置 VITE_API_BASE 时自动降级为纯本地（localStorage）模式。
 
 const API_BASE = ((import.meta.env.VITE_API_BASE as string | undefined) ?? '').replace(/\/+$/, '');
 
-/** 云端是否可用（是否配置了 Worker 地址） */
 export const isCloudEnabled = API_BASE.length > 0;
 
 const TOKEN_KEY = 'image-vocab-cloud-token';
@@ -23,7 +20,7 @@ export function setToken(token: string | null) {
     if (token) localStorage.setItem(TOKEN_KEY, token);
     else localStorage.removeItem(TOKEN_KEY);
   } catch {
-    /* 隐私模式等场景忽略 */
+    /* 隐私模式忽略 */
   }
 }
 
@@ -111,7 +108,13 @@ export const authApi = {
     return res.user;
   },
 
-  /** 用本地保存的令牌恢复会话；未登录返回 null，令牌失效会清掉 */
+  async changePassword(oldPassword: string, newPassword: string): Promise<void> {
+    await request<{ ok: boolean }>('/api/password', {
+      method: 'POST',
+      body: JSON.stringify({ oldPassword, newPassword }),
+    });
+  },
+
   async me(): Promise<CloudUser | null> {
     if (!getToken()) return null;
     try {
@@ -134,10 +137,11 @@ export const progressApi = {
     return res.data;
   },
 
-  async put(payload: Omit<CloudProgress, 'updatedAt'>): Promise<void> {
-    await request<{ ok: boolean }>('/api/progress', {
+  async put(payload: Omit<CloudProgress, 'updatedAt'>): Promise<{ updatedAt: string }> {
+    const res = await request<{ ok: boolean; updatedAt: string }>('/api/progress', {
       method: 'PUT',
       body: JSON.stringify(payload),
     });
+    return { updatedAt: res.updatedAt };
   },
 };

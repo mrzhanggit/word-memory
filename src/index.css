@@ -4,68 +4,138 @@
 
 @layer base {
   :root {
+    --paper: #faf5ea;
+    --paper-dot: #eadfc8;
+    --surface: #ffffff;
+    --surface-soft: #f5eee0;
+    --surface-elevated: #fffdf8;
+    --ink: #26221e;
+    --ink-muted: rgba(38, 34, 30, 0.64);
+    --ink-subtle: rgba(38, 34, 30, 0.44);
+    --ink-line: rgba(38, 34, 30, 0.14);
+    --ink-border: #26221e;
+    --shadow-ink: #26221e;
+    --brand: #e15a3b;
+    --brand-fg: #ffffff;
+    --ok: #2f6f5e;
+    --warn: #c88a22;
+    --danger: #c2432f;
+
+    /* 保留 shadcn/tailwind 基础变量兼容 */
     --background: 40 55% 96%;
     --foreground: 30 10% 16%;
     --card: 0 0% 100%;
     --card-foreground: 30 10% 16%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 30 10% 16%;
-    --primary: 14 73% 55%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 40 40% 90%;
-    --secondary-foreground: 30 10% 16%;
-    --muted: 40 30% 92%;
-    --muted-foreground: 30 8% 42%;
-    --accent: 40 60% 88%;
-    --accent-foreground: 30 10% 16%;
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
     --border: 30 10% 20%;
-    --input: 30 10% 20%;
-    --ring: 14 73% 55%;
     --radius: 0.75rem;
   }
-}
 
-@layer base {
-  * {
-    @apply border-border;
+  .dark {
+    --paper: #161412;
+    --paper-dot: #24201c;
+    --surface: #201d1a;
+    --surface-soft: #2a2622;
+    --surface-elevated: #26221e;
+    --ink: #f3ece0;
+    --ink-muted: rgba(243, 236, 224, 0.72);
+    --ink-subtle: rgba(243, 236, 224, 0.48);
+    --ink-line: rgba(243, 236, 224, 0.14);
+    --ink-border: rgba(243, 236, 224, 0.24);
+    --shadow-ink: #090807;
+    --brand: #ef6b4b;
+    --brand-fg: #ffffff;
+    --ok: #46a38a;
+    --warn: #e0a83e;
+    --danger: #e5634e;
+
+    --background: 30 10% 8%;
+    --foreground: 38 36% 92%;
+    --card: 30 10% 12%;
+    --card-foreground: 38 36% 92%;
+    --border: 38 20% 28%;
   }
+
+  * {
+    border-color: var(--ink-line);
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    background-color: #faf5ea;
-    color: #2e2a26;
-    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif;
-    /* 纸张纹理 */
-    background-image: radial-gradient(#eadfc8 1px, transparent 1px);
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-image: radial-gradient(var(--paper-dot) 1px, transparent 1px);
     background-size: 22px 22px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 }
 
 @layer utilities {
   .ink-border {
-    @apply border-2 border-[#2e2a26];
+    border: 2px solid var(--ink-border);
+  }
+  .ink-border-subtle {
+    border: 1.5px solid var(--ink-line);
   }
   .hard-shadow {
-    box-shadow: 5px 5px 0 #2e2a26;
+    box-shadow: 4px 4px 0 var(--shadow-ink);
   }
   .hard-shadow-sm {
-    box-shadow: 3px 3px 0 #2e2a26;
+    box-shadow: 2.5px 2.5px 0 var(--shadow-ink);
+  }
+  .hard-shadow-none-hover {
+    transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, opacity 140ms ease;
   }
   .hard-shadow-none-hover:hover {
     box-shadow: none;
-    transform: translate(3px, 3px);
+    transform: translate(2.5px, 2.5px);
+  }
+  .hard-shadow-none-hover:active {
+    box-shadow: none;
+    transform: translate(2.5px, 2.5px);
+  }
+  .surface-card {
+    background-color: var(--surface);
+    border: 2px solid var(--ink-border);
+    box-shadow: 4px 4px 0 var(--shadow-ink);
+  }
+  .surface-card-sm {
+    background-color: var(--surface);
+    border: 2px solid var(--ink-border);
+    box-shadow: 2.5px 2.5px 0 var(--shadow-ink);
+  }
+  .surface-soft {
+    background-color: var(--surface-soft);
+  }
+  .text-muted {
+    color: var(--ink-muted);
+  }
+  .text-subtle {
+    color: var(--ink-subtle);
   }
   .story-font {
-    font-family: 'Kaiti SC', 'KaiTi', 'STKaiti', serif;
+    font-family: 'Kaiti SC', 'KaiTi', 'STKaiti', 'Songti SC', Georgia, serif;
+  }
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
   }
 }
 
-/* 闪卡翻转 */
+/* 闪卡 3D 翻转 */
 .flip-card {
   perspective: 1200px;
 }
 .flip-inner {
-  transition: transform 0.55s cubic-bezier(0.4, 0.1, 0.2, 1);
+  transition: transform 0.52s cubic-bezier(0.32, 0.08, 0.24, 1);
   transform-style: preserve-3d;
   position: relative;
 }
@@ -84,17 +154,18 @@
 
 /* 剧情词呼吸高亮 */
 @keyframes glowPulse {
-  0%, 100% { background-color: rgba(225, 90, 59, 0.18); }
-  50% { background-color: rgba(225, 90, 59, 0.45); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(225, 90, 59, 0.28); }
+  50% { box-shadow: 0 0 0 5px rgba(225, 90, 59, 0); }
 }
 .word-glow {
   animation: glowPulse 1.6s ease-in-out infinite;
 }
 
-@keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+/* 隐藏横向滚动条但保留触控滑动 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
-.floaty {
-  animation: floaty 4s ease-in-out infinite;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

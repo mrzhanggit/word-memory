@@ -134,7 +134,7 @@ export const familiesBatch4: WordFamily[] = [
     story: [
       { text: '对于' }, { text: '拥有', word: 'has' }, { text: '10 亿美金的富豪而言，当他的钱如' },
       { text: '气体', word: 'gas' }, { text: '般地消失时，' }, { text: '如同', word: 'as' },
-      { text: '要了他的命，当然若去吞瓦斯可不行。' },
+      { text: '要了他的命；毕竟他' }, { text: '曾是', word: 'was' }, { text: '超级富豪，当然若去吞瓦斯可不行。' },
     ],
     words: [
       { word: 'has', display: 'HAS', cn: '拥有', onset: 'h' },
@@ -317,7 +317,7 @@ export const familiesBatch4: WordFamily[] = [
     id: 'owl', rime: 'OWL', title: '猫头鹰的声明', subtitle: '我不是家禽不吃喂的食',
     scene: '/scenes/owl.jpg', onsets: ['ø', 'f', 'h', 'j', 'gr', 'pr', 'sc'], color: '#3E7CA6',
     story: [
-      { text: '猫头鹰', word: 'owl' }, { text: '皱着眉头', word: 'scowl' }, { text: '不平' },
+      { text: '猫头鹰', word: 'owl' }, { text: '皱着眉头', word: 'scowl' }, { text: '不平', word: 'growl' },
       { text: '地' }, { text: '嗥叫', word: 'howl' }, { text: '道：“我不是' }, { text: '家禽', word: 'fowl' },
       { text: '，不吃别人喂的食，我都是用自己的' }, { text: '颚', word: 'jowl' },
       { text: '在夜间悄悄地' }, { text: '觅食', word: 'prowl' }, { text: '。”' },

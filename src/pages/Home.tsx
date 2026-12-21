@@ -1,148 +1,334 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, Axis3d, BookOpenText, Image as ImageIcon, LetterText, Lightbulb, MessagesSquare, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Axis3d,
+  BookOpenText,
+  ChevronDown,
+  Flame,
+  Image as ImageIcon,
+  Layers,
+  LetterText,
+  Lightbulb,
+  MessagesSquare,
+  RefreshCw,
+  Sparkles,
+  Swords,
+} from 'lucide-react';
 import { families, totalWordCount } from '../data/families';
 import { useProgressCtx } from '../hooks/progressContext';
-import { resolveSceneUrl } from '../lib/sceneUrl';
+import { formatRimeLabel } from '../lib/format';
+import SceneImage from '../components/SceneImage';
+import InfoTip from '../components/InfoTip';
 
 const methods = [
   {
     icon: ImageIcon,
     title: '图像是最好的记忆体',
     color: '#e15a3b',
-    body: '大脑存画面又快又牢。记单词不必背字母串，把它变成一张图——描写一个环境只要一张图片就行。',
+    body: '把一串字母压缩进一张荒诞场景图，大脑存画面比背字母串快得多。',
   },
   {
     icon: Axis3d,
-    title: 'X 轴 Y 轴记忆法',
+    title: 'X 轴 Y 轴词族矩阵',
     color: '#4a6fa5',
-    body: '把共同词根写在 X 轴，词首写在 Y 轴，交叉组合——一口气牢记一整族单词。',
+    body: '共同词根放 X 轴、附加字母放 Y 轴，交叉组合一口气端走一整族词。',
   },
   {
     icon: MessagesSquare,
     title: '荒谬故事串联',
     color: '#2f6f5e',
-    body: '把一族单词编成一个荒谬的故事画面。越离谱越难忘：鬼被钩子钩进锅里煮，想忘都难。',
+    body: '把同族词编进离谱剧情，故事越反常越难忘，串起整组词义。',
   },
   {
     icon: LetterText,
     title: '字母也会演戏',
-    color: '#d9a441',
-    body: 'A 是屋脊、C 是娥眉月、X 是两剑交锋。bed 本身就是一张床——字母形里藏着意思。',
+    color: '#c88a22',
+    body: 'A 是屋脊、C 是新月、bed 本身是一张床，用字形直觉破解拼写。',
   },
   {
     icon: Lightbulb,
     title: '以熟带新',
     color: '#c25e7e',
-    body: '借最熟的 book 带走 look、cook、brook…… 认识一个词，就等于认识了一窝词。',
+    body: '借最熟的 book 带走 look、cook、brook，认识一个词就带走一窝词。',
   },
   {
     icon: BookOpenText,
-    title: '看中文背英文',
+    title: '看图与看中文忆英文',
     color: '#7a5c9e',
-    body: '回忆路线是：画面 → 中文意思 → 英文单词。测验顺着这条路走，单词自然脱口而出。',
+    body: '沿「画面 → 中文 → 英文」主动提取，配合间隔重复长久留存。',
   },
 ];
 
 export default function Home() {
-  const { masteredCount, seenCount } = useProgressCtx();
+  const { progress, masteredCount, seenCount, dueWords, todayCount, streak, meta } = useProgressCtx();
+  const [showMethods, setShowMethods] = useState(() => seenCount === 0);
+
+  const { nextFamily, nextIndex, previewFamilies } = useMemo(() => {
+    const unfinished: { family: (typeof families)[number]; index: number }[] = [];
+    families.forEach((f, index) => {
+      const done = f.words.length > 0 && f.words.every((w) => progress[w.word]?.mastered);
+      if (!done) unfinished.push({ family: f, index });
+    });
+    const first = unfinished[0] ?? { family: families[0], index: 0 };
+    return {
+      nextFamily: first.family,
+      nextIndex: first.index,
+      previewFamilies: (unfinished.length ? unfinished.map((u) => u.family) : families).slice(0, 6),
+    };
+  }, [progress]);
+
+  const dailyGoal = meta.dailyGoal || 20;
+  const dailyPct = Math.min(100, Math.round((todayCount / dailyGoal) * 100));
+  const totalPct = totalWordCount ? Math.round((masteredCount / totalWordCount) * 100) : 0;
+
   return (
-    <div>
-      {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 pt-10 pb-8 md:pt-16 md:pb-12 grid md:grid-cols-2 gap-8 items-center">
-        <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#2e2a26] text-[#faf5ea] text-xs font-bold mb-5">
-            <Sparkles className="w-3.5 h-3.5 text-[#d9a441]" />
-            图像英文记忆法 · 互动版
+    <div className="max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-8 sm:space-y-10">
+      {/* Hero + 今日学习指挥台 */}
+      <section className="grid lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--ink)] text-[var(--paper)] text-xs font-bold">
+            <Sparkles className="w-3.5 h-3.5 text-[#e0a83e]" />
+            蔡志忠《图像英文记忆法》互动版
           </div>
-          <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4">
-            把单词变成
-            <span className="text-[#e15a3b]">画面</span>，
+
+          <h1 className="text-3xl sm:text-5xl font-black leading-[1.15] tracking-tight">
+            把单词变成<span className="text-[var(--brand)]">画面</span>，
             <br />
-            一眼就记住
+            用荒诞故事一窝端
           </h1>
-          <p className="text-[#2e2a26]/70 text-base md:text-lg leading-relaxed mb-6">
-            沿用蔡志忠《图像英文记忆法》的诀窍：词族矩阵 + 荒谬故事 + 场景插画，
-            带你一口气拿下 {totalWordCount} 个单词组成的 {families.length} 个词族。
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              to="/families"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[#e15a3b] text-white font-bold ink-border hard-shadow hard-shadow-none-hover transition-all"
-            >
-              进入词族广场 <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/study"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white font-bold ink-border hard-shadow hard-shadow-none-hover transition-all"
-            >
-              直接开始学
-            </Link>
-          </div>
-          {(seenCount > 0 || masteredCount > 0) && (
-            <p className="mt-4 text-sm text-[#2e2a26]/60">
-              你已接触 {seenCount} 个单词，掌握 {masteredCount} 个 · 继续加油
-            </p>
-          )}
-        </div>
-        <div className="relative">
-          <div className="rounded-3xl overflow-hidden ink-border hard-shadow rotate-1">
-            <img src={resolveSceneUrl('/scenes/ark.jpg')} alt="云雀在黑暗公园的树皮上雕刻鲨鱼商标" className="w-full h-auto block" />
-          </div>
-          <div className="absolute -bottom-4 -left-3 bg-white rounded-2xl ink-border hard-shadow-sm px-4 py-2 -rotate-2">
-            <p className="story-font text-sm font-bold">云雀·黑暗·公园·火星·树皮·鲨鱼·商标</p>
-            <p className="text-xs text-[#2e2a26]/60">一个故事 = 7 个单词</p>
-          </div>
-        </div>
-      </section>
 
-      {/* 方法六式 */}
-      <section className="max-w-6xl mx-auto px-4 py-10">
-        <h2 className="text-2xl md:text-3xl font-black mb-2">方法六式</h2>
-        <p className="text-[#2e2a26]/60 mb-6">全部来自书中的记忆诀窍，做成了可以动手玩的互动。</p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {methods.map((m) => (
-            <div key={m.title} className="bg-white rounded-2xl ink-border hard-shadow p-5 hover:-translate-y-1 transition-transform">
-              <span className="w-10 h-10 rounded-xl ink-border hard-shadow-sm flex items-center justify-center mb-3" style={{ backgroundColor: m.color }}>
-                <m.icon className="w-5 h-5 text-white" />
-              </span>
-              <h3 className="font-black text-lg mb-1.5">{m.title}</h3>
-              <p className="text-sm text-[#2e2a26]/70 leading-relaxed">{m.body}</p>
+          {/* 今日任务卡 */}
+          <div className="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+            <div className="flex items-center justify-between gap-3 flex-wrap">
+              <div className="flex items-center gap-2">
+                <span className="font-black text-base">今日学习</span>
+                <InfoTip text="系统结合间隔重复（SRS）算法，优先提醒即将遗忘的单词，再带你按词族推进新内容。" />
+              </div>
+              <div className="flex items-center gap-3 text-xs font-bold tabular-nums">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full surface-soft">
+                  <Flame className="w-3.5 h-3.5 text-[var(--brand)]" />
+                  连续 {streak.current} 天
+                </span>
+                <span className="text-muted">
+                  今日 {todayCount}/{dailyGoal}
+                </span>
+              </div>
             </div>
-          ))}
+
+            <div className="h-2.5 rounded-full surface-soft overflow-hidden">
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{
+                  width: `${dailyPct}%`,
+                  backgroundColor: dailyPct >= 100 ? 'var(--ok)' : 'var(--brand)',
+                }}
+              />
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              {dueWords.length > 0 ? (
+                <Link
+                  to="/study?mode=review"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                >
+                  <RefreshCw className="w-4 h-4" />
+                  复习到期词（{dueWords.length}）
+                </Link>
+              ) : (
+                <Link
+                  to={`/study?family=${nextFamily.id}`}
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                >
+                  <BookOpenText className="w-4 h-4" />
+                  学下一族：{nextFamily.title}
+                </Link>
+              )}
+
+              <Link
+                to={dueWords.length > 0 ? `/family/${nextFamily.id}` : '/families'}
+                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+              >
+                {dueWords.length > 0 ? `新学第 ${nextIndex + 1} 族` : '浏览全部词族'}
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* 右侧：当前待学词族实景剧场预览 */}
+        <div className="lg:col-span-5">
+          <Link
+            to={`/family/${nextFamily.id}`}
+            className="block group surface-card rounded-3xl overflow-hidden hover:-translate-y-1 transition-transform"
+          >
+            <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
+              <SceneImage
+                src={nextFamily.scene}
+                alt={nextFamily.title}
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span
+                className="absolute top-3 left-3 text-xs font-black px-2.5 py-1 rounded-full text-white ink-border"
+                style={{ backgroundColor: nextFamily.color }}
+              >
+                {formatRimeLabel(nextFamily)} 家族 · {nextFamily.words.length} 词
+              </span>
+              <span className="absolute top-3 right-3 text-xs font-black px-2.5 py-1 rounded-full bg-black/65 text-white tabular-nums">
+                #{nextIndex + 1}
+              </span>
+            </div>
+            <div className="p-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-black text-base truncate">{nextFamily.title}</p>
+                <p className="story-font text-sm text-muted truncate mt-0.5">
+                  {nextFamily.words.map((w) => w.cn).join(' · ')}
+                </p>
+              </div>
+              <ArrowRight className="w-5 h-5 text-subtle shrink-0 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
         </div>
       </section>
 
-      {/* 词族速览 */}
-      <section className="max-w-6xl mx-auto px-4 pb-14">
-        <div className="flex items-end justify-between mb-6">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-black mb-2">{families.length} 个词族，{families.length} 出好戏</h2>
-            <p className="text-[#2e2a26]/60">每出戏都是一张难忘的画面。</p>
+      {/* 四大功能直达卡片 */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <Link to="/families" className="surface-card-sm rounded-2xl p-4 hover:-translate-y-0.5 transition-transform">
+          <div className="flex items-center justify-between mb-2">
+            <span className="w-9 h-9 rounded-xl bg-[#4a6fa5] text-white ink-border flex items-center justify-center">
+              <Layers className="w-4 h-4" />
+            </span>
+            <span className="text-xs font-black text-subtle tabular-nums">{totalPct}%</span>
           </div>
-          <Link to="/families" className="text-sm font-bold text-[#e15a3b] hover:underline shrink-0">
+          <p className="font-black text-sm sm:text-base">词族广场</p>
+          <p className="text-xs text-muted tabular-nums mt-0.5">
+            {families.length} 族 · {totalWordCount} 词位
+          </p>
+        </Link>
+
+        <Link
+          to={dueWords.length > 0 ? '/study?mode=review' : '/study'}
+          className="surface-card-sm rounded-2xl p-4 hover:-translate-y-0.5 transition-transform"
+        >
+          <div className="flex items-center justify-between mb-2">
+            <span className="w-9 h-9 rounded-xl bg-[var(--brand)] text-white ink-border flex items-center justify-center">
+              <RefreshCw className="w-4 h-4" />
+            </span>
+            <span className="text-xs font-black text-[var(--brand)] tabular-nums">{dueWords.length} 待复</span>
+          </div>
+          <p className="font-black text-sm sm:text-base">SRS 记忆卡</p>
+          <p className="text-xs text-muted tabular-nums mt-0.5">已掌握 {masteredCount} 词</p>
+        </Link>
+
+        <Link to="/quiz" className="surface-card-sm rounded-2xl p-4 hover:-translate-y-0.5 transition-transform">
+          <div className="flex items-center justify-between mb-2">
+            <span className="w-9 h-9 rounded-xl bg-[var(--ok)] text-white ink-border flex items-center justify-center">
+              <Swords className="w-4 h-4" />
+            </span>
+            <span className="text-xs font-black text-subtle">4 模式</span>
+          </div>
+          <p className="font-black text-sm sm:text-base">图像测验场</p>
+          <p className="text-xs text-muted mt-0.5">看图 · 拼写 · 故事 · 听音</p>
+        </Link>
+
+        <Link to="/letters" className="surface-card-sm rounded-2xl p-4 hover:-translate-y-0.5 transition-transform">
+          <div className="flex items-center justify-between mb-2">
+            <span className="w-9 h-9 rounded-xl bg-[#c88a22] text-white ink-border flex items-center justify-center">
+              <LetterText className="w-4 h-4" />
+            </span>
+            <span className="text-xs font-black text-subtle">A–Z</span>
+          </div>
+          <p className="font-black text-sm sm:text-base">字母象形馆</p>
+          <p className="text-xs text-muted mt-0.5">26 字母 + 12 象形词</p>
+        </Link>
+      </section>
+
+      {/* 待学词族速览 */}
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <h2 className="text-xl sm:text-2xl font-black">推荐词族</h2>
+            <span className="text-xs font-bold px-2 py-0.5 rounded-full surface-soft text-muted tabular-nums">
+              {families.length} 出好戏
+            </span>
+          </div>
+          <Link to="/families" className="text-sm font-bold text-[var(--brand)] hover:underline shrink-0">
             全部词族 →
           </Link>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {families.slice(0, 6).map((f) => (
-            <Link
-              key={f.id}
-              to={`/family/${f.id}`}
-              className="group bg-white rounded-2xl ink-border hard-shadow overflow-hidden hover:-translate-y-1 transition-transform"
-            >
-              <div className="aspect-[3/2] overflow-hidden border-b-2 border-[#2e2a26]">
-                <img src={resolveSceneUrl(f.scene)} alt={f.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-              </div>
-              <div className="p-3.5">
-                <span className="inline-block text-[10px] font-black tracking-widest px-2 py-0.5 rounded-full text-white mb-1.5" style={{ backgroundColor: f.color }}>
-                  -{f.rime} 家族
-                </span>
-                <p className="font-bold text-sm leading-snug">{f.title}</p>
-                <p className="text-xs text-[#2e2a26]/55 mt-0.5">{f.words.length} 个单词</p>
-              </div>
-            </Link>
-          ))}
+
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+          {previewFamilies.map((f) => {
+            const m = f.words.filter((w) => progress[w.word]?.mastered).length;
+            return (
+              <Link
+                key={f.id}
+                to={`/family/${f.id}`}
+                className="group surface-card-sm rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform"
+              >
+                <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
+                  <SceneImage
+                    src={f.scene}
+                    alt={f.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <span
+                    className="absolute top-2.5 left-2.5 text-[11px] font-black px-2 py-0.5 rounded-full text-white ink-border"
+                    style={{ backgroundColor: f.color }}
+                  >
+                    {formatRimeLabel(f)}
+                  </span>
+                </div>
+                <div className="p-3 sm:p-4">
+                  <p className="font-black text-sm sm:text-base leading-snug truncate">{f.title}</p>
+                  <div className="flex items-center justify-between text-xs text-muted mt-1.5 tabular-nums">
+                    <span>{f.words.length} 个单词</span>
+                    <span>
+                      {m}/{f.words.length} 掌握
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
+      </section>
+
+      {/* 方法六式（可折叠：新手默认展开，老用户一键折叠不占屏） */}
+      <section className="surface-card rounded-3xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowMethods((v) => !v)}
+          className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left hover:bg-[var(--surface-soft)]/60 transition-colors"
+          aria-expanded={showMethods}
+        >
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-[var(--brand)]" />
+            <span className="font-black text-base sm:text-lg">图像记忆法 · 方法六式</span>
+          </div>
+          <span className="inline-flex items-center gap-1 text-xs font-bold text-muted">
+            {showMethods ? '收起' : '展开了解'}
+            <ChevronDown className={`w-4 h-4 transition-transform ${showMethods ? 'rotate-180' : ''}`} />
+          </span>
+        </button>
+
+        {showMethods && (
+          <div className="px-5 pb-5 pt-1 grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 border-t border-[var(--ink-line)]">
+            {methods.map((m) => (
+              <div key={m.title} className="rounded-2xl surface-soft p-4 space-y-2 mt-3">
+                <span
+                  className="w-9 h-9 rounded-xl ink-border flex items-center justify-center"
+                  style={{ backgroundColor: m.color }}
+                >
+                  <m.icon className="w-4 h-4 text-white" />
+                </span>
+                <h3 className="font-black text-base">{m.title}</h3>
+                <p className="text-xs text-muted leading-relaxed">{m.body}</p>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );

@@ -1,64 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
-import { Play, Square, Volume2 } from 'lucide-react';
-import { speak } from '../hooks/useProgress';
-import { loadDictionary, lookup, type DictEntry } from '../lib/dictionary';
+import { useEffect, useState } from 'react';
+import { Bookmark, Play, Square, Volume2 } from 'lucide-react';
+import { speak, subscribeAudio, toggleExternalAudio } from '../lib/audioPlayer';
+import { getCachedDictionary, loadDictionary, lookup, type Dictionary } from '../lib/dictionary';
+import { useProgressCtx } from '../hooks/progressContext';
 
 interface WordCardProps {
-  /** 英文单词（小写） */
   word: string;
-  /** 词族主题色 */
   color: string;
 }
 
 /**
- * 词典卡片：音标、释义、例句、真人原声。
- * 数据来自 public/dictionary.json（有道抓取裁剪），按需加载一次。
+ * 词典卡片：美/英音标、学段标签、中文释义、双语例句、真人原声与生词收藏。
+ * 所有音轨统一归属 audioPlayer 管理，杜绝多音频重叠。
  */
 export default function WordCard({ word, color }: WordCardProps) {
-  const [entry, setEntry] = useState<DictEntry | undefined>(undefined);
-  const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState<string | null>(null);
-  const origAudio = useRef<HTMLAudioElement | null>(null);
+  const [dict, setDict] = useState<Dictionary | null>(() => getCachedDictionary());
+  const [playingKey, setPlayingKey] = useState<string | null>(null);
+  const { meta, toggleBookmark } = useProgressCtx();
 
   useEffect(() => {
+    if (dict) return;
     let alive = true;
-    setReady(false);
     loadDictionary().then((d) => {
-      if (!alive) return;
-      setEntry(lookup(d, word));
-      setReady(true);
+      if (alive) setDict(d);
     });
     return () => {
       alive = false;
     };
-  }, [word]);
+  }, [dict]);
 
-  // 切换单词或卸载时停止原声
-  useEffect(
-    () => () => {
-      origAudio.current?.pause();
-      origAudio.current = null;
-    },
-    [word],
-  );
+  useEffect(() => subscribeAudio(setPlayingKey), []);
 
-  const toggleOrig = (url: string, key: string) => {
-    origAudio.current?.pause();
-    if (playing === key) {
-      setPlaying(null);
-      return;
-    }
-    const audio = new Audio(url);
-    origAudio.current = audio;
-    setPlaying(key);
-    audio.onended = () => setPlaying(null);
-    audio.onerror = () => setPlaying(null);
-    audio.play().catch(() => setPlaying(null));
-  };
+  const entry = lookup(dict, word);
+  const bookmarked = meta.bookmarks.includes(word.trim().toLowerCase());
 
-  if (!ready) {
+  if (!dict) {
     return (
-      <div className="bg-white rounded-3xl ink-border hard-shadow p-5 text-sm text-[#2e2a26]/45">
+      <div className="surface-card rounded-3xl p-5 text-sm text-subtle">
         正在加载词典…
       </div>
     );
@@ -66,47 +44,69 @@ export default function WordCard({ word, color }: WordCardProps) {
 
   if (!entry) {
     return (
-      <div className="bg-white rounded-3xl ink-border hard-shadow p-5 text-sm text-[#2e2a26]/45">
-        词典里暂时没有「{word}」这个词条。
+      <div className="surface-card rounded-3xl p-5 flex items-center justify-between gap-3">
+        <span className="text-sm text-muted">词典暂未收录「{word}」，可点击上方发音或加入生词本。</span>
+        <button
+          type="button"
+          onClick={() => toggleBookmark(word)}
+          className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold ink-border transition-colors ${
+            bookmarked ? 'bg-[var(--warn)] text-white' : 'surface-soft'
+          }`}
+        >
+          <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}`} />
+          {bookmarked ? '已收藏' : '收藏'}
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="bg-white rounded-3xl ink-border hard-shadow p-5">
-      {/* 音标：点击即读 */}
-      {(entry.us || entry.uk) && (
-        <div className="flex items-center gap-2 flex-wrap mb-3">
+    <div className="surface-card rounded-3xl p-5 space-y-4">
+      {/* 音标 + 收藏 */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap">
           {entry.us && (
             <button
+              type="button"
               onClick={() => speak(word, 'us')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ink-border hard-shadow-sm bg-[#fff8ef] hover:bg-[#fff2e0] transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl ink-border hard-shadow-sm surface-soft hover:opacity-90 transition-opacity"
             >
-              <span className="text-[10px] font-black tracking-widest text-[#2e2a26]/45">美</span>
+              <span className="text-xs font-black text-subtle">美</span>
               <span className="font-mono text-sm">/{entry.us}/</span>
-              <Volume2 className="w-3.5 h-3.5 text-[#2e2a26]/40" />
+              <Volume2 className="w-3.5 h-3.5 text-muted" />
             </button>
           )}
           {entry.uk && (
             <button
+              type="button"
               onClick={() => speak(word, 'uk')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl ink-border hard-shadow-sm bg-white hover:bg-[#2e2a26]/4 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl ink-border hard-shadow-sm bg-[var(--surface)] hover:bg-[var(--surface-soft)] transition-colors"
             >
-              <span className="text-[10px] font-black tracking-widest text-[#2e2a26]/45">英</span>
+              <span className="text-xs font-black text-subtle">英</span>
               <span className="font-mono text-sm">/{entry.uk}/</span>
-              <Volume2 className="w-3.5 h-3.5 text-[#2e2a26]/40" />
+              <Volume2 className="w-3.5 h-3.5 text-muted" />
             </button>
           )}
         </div>
-      )}
+        <button
+          type="button"
+          onClick={() => toggleBookmark(word)}
+          className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold ink-border transition-colors ${
+            bookmarked ? 'bg-[var(--warn)] text-white' : 'bg-[var(--surface)] hover:bg-[var(--surface-soft)]'
+          }`}
+        >
+          <Bookmark className={`w-3.5 h-3.5 ${bookmarked ? 'fill-current' : ''}`} />
+          {bookmarked ? '已收藏' : '加入生词本'}
+        </button>
+      </div>
 
       {/* 学段标签 */}
       {entry.exam && entry.exam.length > 0 && (
-        <div className="flex items-center gap-1.5 flex-wrap mb-3">
+        <div className="flex items-center gap-1.5 flex-wrap">
           {entry.exam.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#2e2a26]/6 text-[#2e2a26]/55"
+              className="text-xs font-bold px-2.5 py-0.5 rounded-full surface-soft text-muted"
             >
               {tag}
             </span>
@@ -116,9 +116,9 @@ export default function WordCard({ word, color }: WordCardProps) {
 
       {/* 中文释义 */}
       {entry.cn && entry.cn.length > 0 && (
-        <div className="space-y-1 mb-4">
+        <div className="space-y-1">
           {entry.cn.map((line, i) => (
-            <p key={i} className="text-sm font-bold text-[#2e2a26]/80 leading-relaxed">
+            <p key={i} className="text-sm font-bold leading-relaxed">
               {line}
             </p>
           ))}
@@ -127,21 +127,22 @@ export default function WordCard({ word, color }: WordCardProps) {
 
       {/* 双语例句 */}
       {entry.ex && entry.ex.length > 0 && (
-        <div className="mb-4">
-          <p className="text-[10px] font-black tracking-widest text-[#2e2a26]/40 mb-2">例句</p>
+        <div>
+          <p className="text-xs font-black text-subtle mb-2">双语例句</p>
           <div className="space-y-2.5">
             {entry.ex.slice(0, 2).map((s, i) => (
-              <div key={i} className="flex gap-2.5">
+              <div key={i} className="flex gap-2.5 items-start">
                 <button
+                  type="button"
                   onClick={() => speak(s.en)}
-                  className="mt-0.5 w-6 h-6 shrink-0 rounded-full flex items-center justify-center hover:bg-black/5"
+                  className="mt-0.5 w-8 h-8 shrink-0 rounded-full surface-soft flex items-center justify-center hover:opacity-80"
                   aria-label="朗读例句"
                 >
-                  <Volume2 className="w-3.5 h-3.5 text-[#2e2a26]/40" />
+                  <Volume2 className="w-3.5 h-3.5 text-muted" />
                 </button>
                 <div className="min-w-0">
                   <p className="text-sm leading-snug">{s.en}</p>
-                  {s.zh && <p className="text-xs text-[#2e2a26]/50 mt-0.5">{s.zh}</p>}
+                  {s.zh && <p className="text-xs text-muted mt-0.5">{s.zh}</p>}
                 </div>
               </div>
             ))}
@@ -152,32 +153,34 @@ export default function WordCard({ word, color }: WordCardProps) {
       {/* 真人原声 */}
       {entry.orig && entry.orig.length > 0 && (
         <div>
-          <p className="text-[10px] font-black tracking-widest text-[#2e2a26]/40 mb-2">真人原声</p>
+          <p className="text-xs font-black text-subtle mb-2">真人原声</p>
           <div className="space-y-2">
             {entry.orig.slice(0, 2).map((s, i) => {
               const key = `${word}-orig-${i}`;
-              const canPlay = !!s.audio;
+              const canPlay = Boolean(s.audio);
+              const isPlaying = playingKey === key;
               return (
-                <div key={i} className="flex gap-2.5 rounded-2xl p-2.5 ink-border bg-[#fffdf6]">
+                <div key={i} className="flex gap-2.5 items-start rounded-2xl p-3 ink-border-subtle surface-soft">
                   {canPlay ? (
                     <button
-                      onClick={() => toggleOrig(s.audio!, key)}
-                      className="mt-0.5 w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-white"
+                      type="button"
+                      onClick={() => toggleExternalAudio(s.audio!, key)}
+                      className="mt-0.5 w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-white"
                       style={{ backgroundColor: color }}
-                      aria-label={playing === key ? '停止' : '播放原声'}
+                      aria-label={isPlaying ? '停止播放' : '播放原声'}
                     >
-                      {playing === key ? <Square className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                      {isPlaying ? <Square className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                     </button>
                   ) : (
-                    <span className="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-[#2e2a26]/6 flex items-center justify-center">
-                      <Volume2 className="w-3 h-3 text-[#2e2a26]/30" />
+                    <span className="mt-0.5 w-8 h-8 shrink-0 rounded-full bg-[var(--surface)] flex items-center justify-center">
+                      <Volume2 className="w-3.5 h-3.5 text-subtle" />
                     </span>
                   )}
                   <div className="min-w-0">
                     <p className="text-sm leading-snug">{s.en}</p>
-                    {s.zh && <p className="text-xs text-[#2e2a26]/50 mt-0.5">{s.zh}</p>}
+                    {s.zh && <p className="text-xs text-muted mt-0.5">{s.zh}</p>}
                     {(s.src || s.dur) && (
-                      <p className="text-[10px] font-bold text-[#2e2a26]/40 mt-1">
+                      <p className="text-xs font-bold text-subtle mt-1 tabular-nums">
                         {s.src}
                         {s.src && s.dur ? ' · ' : ''}
                         {s.dur ? `${s.dur}s` : ''}

@@ -10,5 +10,3 @@ export function useProgressCtx(): ProgressApi {
   if (!ctx) throw new Error('ProgressContext 未提供');
   return ctx;
 }
-
-export { useProgress };

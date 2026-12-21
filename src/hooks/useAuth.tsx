@@ -1,27 +1,13 @@
-import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import { authApi, isCloudEnabled, type CloudUser } from '../lib/api';
-
-type AuthState = {
-  user: CloudUser | null;
-  loading: boolean;
-  /** 云端是否可用（是否配置了 Worker 地址） */
-  cloudReady: boolean;
-  signIn: (email: string, password: string) => Promise<{ error?: string; info?: string }>;
-  signUp: (email: string, password: string) => Promise<{ error?: string; info?: string }>;
-  signOut: () => Promise<void>;
-};
-
-export const AuthContext = createContext<AuthState | null>(null);
+import { useEffect, useState, useCallback, type ReactNode } from 'react';
+import { authApi, getToken, isCloudEnabled, type CloudUser } from '../lib/api';
+import { AuthContext } from './authContext';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<CloudUser | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(() => isCloudEnabled && Boolean(getToken()));
 
   useEffect(() => {
-    if (!isCloudEnabled) {
-      setLoading(false);
-      return;
-    }
+    if (!isCloudEnabled || !getToken()) return;
     let active = true;
     authApi
       .me()
@@ -29,7 +15,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (active) setUser(u);
       })
       .catch(() => {
-        // 网络不通或服务异常：保持未登录状态，不阻塞页面交互
+        // 网络不通或服务异常：保持未登录状态，不阻塞离线使用
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -61,20 +47,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const changePassword = useCallback(async (oldPassword: string, newPassword: string) => {
+    if (!isCloudEnabled) return { error: '云端同步未配置' };
+    try {
+      await authApi.changePassword(oldPassword, newPassword);
+      return {};
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : '修改密码失败' };
+    }
+  }, []);
+
   const signOut = useCallback(async () => {
     authApi.signOut();
     setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, cloudReady: isCloudEnabled, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, cloudReady: isCloudEnabled, signIn, signUp, changePassword, signOut }}>
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth(): AuthState {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('AuthContext 未提供');
-  return ctx;
 }

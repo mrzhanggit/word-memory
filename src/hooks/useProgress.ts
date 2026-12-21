@@ -1,11 +1,35 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import type { ProgressMap, WordProgress } from '../types';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { MemoryStage, ProgressMap, ReviewRating, UserMeta, WordProgress } from '../types';
 import { isCloudEnabled, progressApi } from '../lib/api';
-import { resolveAudioUrl, type Accent } from '../lib/audioUrl';
-import { useAuth } from './useAuth';
+import {
+  getAutoPlayPref,
+  getPreferredAccent,
+  setAutoPlayPref,
+  setPreferredAccent,
+  speak,
+} from '../lib/audioPlayer';
+import type { Accent } from '../lib/audioUrl';
+import {
+  computeStreak,
+  DEFAULT_DAILY_GOAL,
+  emptyMeta,
+  emptyWord,
+  getLocalDateKey,
+  isWordDue,
+  mergeProgressMaps,
+  mergeStoriesWithMeta,
+  mergeUserMeta,
+  normalizeWordProgress,
+  scheduleReview,
+} from '../lib/srs';
+import { useAuth } from './authContext';
 
 const KEY = 'image-vocab-progress-v1';
 const STORY_KEY = 'image-vocab-stories-v1';
+const QUIZ_KEY = 'image-vocab-quiz-count';
+const DAY_KEY = 'image-vocab-last-day';
+const META_KEY = 'image-vocab-meta-v1';
+const OWNER_KEY = 'image-vocab-owner-id';
 
 function load<T>(key: string, fallback: T): T {
   try {
@@ -16,44 +40,106 @@ function load<T>(key: string, fallback: T): T {
   }
 }
 
-function emptyWord(): WordProgress {
-  return { seen: 0, correct: 0, wrong: 0, mastered: false };
+function saveJson(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* ignore quota errors */
+  }
 }
 
-// 逐单词合并：次数取较大值，掌握状态取“或”，最近复习时间取较新
-function mergeWord(a: WordProgress | undefined, b: WordProgress | undefined): WordProgress {
-  if (!a) return b ? { ...b } : emptyWord();
-  if (!b) return { ...a };
-  const lastReview =
-    a.lastReview && b.lastReview
-      ? a.lastReview > b.lastReview
-        ? a.lastReview
-        : b.lastReview
-      : a.lastReview || b.lastReview;
-  return {
-    seen: Math.max(a.seen, b.seen),
-    correct: Math.max(a.correct, b.correct),
-    wrong: Math.max(a.wrong, b.wrong),
-    mastered: a.mastered || b.mastered,
-    lastReview,
-  };
+function normalizeProgressRecord(raw: Record<string, unknown>): ProgressMap {
+  const out: ProgressMap = {};
+  for (const [word, val] of Object.entries(raw || {})) {
+    if (val && typeof val === 'object') {
+      out[word] = normalizeWordProgress(val as Partial<WordProgress>);
+    }
+  }
+  return out;
 }
 
-function mergeProgress(local: ProgressMap, cloud: ProgressMap): ProgressMap {
-  const out: ProgressMap = { ...local };
-  for (const w of Object.keys(cloud)) out[w] = mergeWord(out[w], cloud[w]);
+/** 从云端 stories 字典中透明解包保留字段 __meta__ */
+function unpackCloudStories(rawStories: Record<string, string> | undefined): {
+  stories: Record<string, string>;
+  meta: UserMeta;
+} {
+  const stories: Record<string, string> = {};
+  let meta = emptyMeta();
+  for (const [k, v] of Object.entries(rawStories ?? {})) {
+    if (k === '__meta__') {
+      try {
+        const parsed = JSON.parse(v) as Partial<UserMeta>;
+        meta = {
+          dailyLog: parsed.dailyLog && typeof parsed.dailyLog === 'object' ? parsed.dailyLog : {},
+          bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks.map(String) : [],
+          dailyGoal:
+            typeof parsed.dailyGoal === 'number' && parsed.dailyGoal >= 5 && parsed.dailyGoal <= 200
+              ? parsed.dailyGoal
+              : DEFAULT_DAILY_GOAL,
+          storyUpdatedAt:
+            parsed.storyUpdatedAt && typeof parsed.storyUpdatedAt === 'object' ? parsed.storyUpdatedAt : {},
+        };
+      } catch {
+        /* ignore malformed meta */
+      }
+    } else if (typeof v === 'string') {
+      stories[k] = v;
+    }
+  }
+  return { stories, meta };
+}
+
+/** 将用户故事与扩展元数据打包为向后兼容的 stories 字典（无需变更 D1 表结构） */
+function packCloudStories(stories: Record<string, string>, meta: UserMeta): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(stories)) {
+    if (k !== '__meta__' && typeof v === 'string') out[k] = v;
+  }
+  out.__meta__ = JSON.stringify(meta);
   return out;
 }
 
 export function useProgress() {
   const { user } = useAuth();
-  const [progress, setProgress] = useState<ProgressMap>(() => load(KEY, {}));
-  const [stories, setStories] = useState<Record<string, string>>(() => load(STORY_KEY, {}));
-  const [quizCount, setQuizCount] = useState<number>(() => load('image-vocab-quiz-count', 0));
-  const [lastDay, setLastDay] = useState<string>(() => load('image-vocab-last-day', ''));
-  const [syncing, setSyncing] = useState(false);
+  const [progress, setProgress] = useState<ProgressMap>(() => normalizeProgressRecord(load(KEY, {})));
+  const [stories, setStories] = useState<Record<string, string>>(() => {
+    const raw = load<Record<string, string>>(STORY_KEY, {});
+    const clean: Record<string, string> = {};
+    for (const [k, v] of Object.entries(raw)) {
+      if (k !== '__meta__' && typeof v === 'string') clean[k] = v;
+    }
+    return clean;
+  });
+  const [quizCount, setQuizCount] = useState<number>(() => {
+    const raw = load<number>(QUIZ_KEY, 0);
+    return Number.isFinite(raw) ? raw : 0;
+  });
+  const [lastDay, setLastDay] = useState<string>(() => {
+    try {
+      return localStorage.getItem(DAY_KEY) || '';
+    } catch {
+      return '';
+    }
+  });
+  const [meta, setMeta] = useState<UserMeta>(() => {
+    const raw = load<Partial<UserMeta>>(META_KEY, {});
+    return {
+      dailyLog: raw.dailyLog && typeof raw.dailyLog === 'object' ? raw.dailyLog : {},
+      bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks.map(String) : [],
+      dailyGoal:
+        typeof raw.dailyGoal === 'number' && raw.dailyGoal >= 5 && raw.dailyGoal <= 200
+          ? raw.dailyGoal
+          : DEFAULT_DAILY_GOAL,
+      storyUpdatedAt: raw.storyUpdatedAt && typeof raw.storyUpdatedAt === 'object' ? raw.storyUpdatedAt : {},
+    };
+  });
 
-  // 最新值 ref，供登录合并 / 上传使用（避免闭包取到旧值）
+  const [accent, setAccentState] = useState<Accent>(getPreferredAccent);
+  const [autoPlay, setAutoPlayState] = useState<boolean>(getAutoPlayPref);
+  const [syncing, setSyncing] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [syncError, setSyncError] = useState<string | null>(null);
+
   const progressRef = useRef(progress);
   progressRef.current = progress;
   const storiesRef = useRef(stories);
@@ -62,196 +148,422 @@ export function useProgress() {
   quizRef.current = quizCount;
   const dayRef = useRef(lastDay);
   dayRef.current = lastDay;
+  const metaRef = useRef(meta);
+  metaRef.current = meta;
   const readyRef = useRef(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const prevUserIdRef = useRef<string | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  // 1) 登录后：拉取云端进度并与本地双向合并（两端都不丢），再上传一次确保一致
+  const setAccent = useCallback((next: Accent) => {
+    setAccentState(next);
+    setPreferredAccent(next);
+  }, []);
+
+  const setAutoPlay = useCallback((next: boolean) => {
+    setAutoPlayState(next);
+    setAutoPlayPref(next);
+  }, []);
+
+  // 0) 退出登录时清理用户态本地缓存，杜绝同一浏览器切换账号造成数据污染
+  useEffect(() => {
+    const prevId = prevUserIdRef.current;
+    const curId = user?.id ?? null;
+    prevUserIdRef.current = curId;
+
+    if (prevId && !curId) {
+      readyRef.current = false;
+      clearTimeout(timerRef.current);
+      setProgress({});
+      setStories({});
+      setQuizCount(0);
+      setLastDay('');
+      setMeta(emptyMeta());
+      setLastSyncedAt(null);
+      setSyncError(null);
+      try {
+        localStorage.removeItem(KEY);
+        localStorage.removeItem(STORY_KEY);
+        localStorage.removeItem(QUIZ_KEY);
+        localStorage.removeItem(DAY_KEY);
+        localStorage.removeItem(META_KEY);
+        localStorage.removeItem(OWNER_KEY);
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [user]);
+
+  // 1) 登录后：拉取云端进度并双向合并；修复旧版“用未刷新 ref 覆盖云端”竞态 Bug
   useEffect(() => {
     if (!isCloudEnabled || !user) {
       readyRef.current = false;
       return;
     }
     let cancelled = false;
+    setSyncing(true);
+    setSyncError(null);
+
     (async () => {
       try {
+        // 如果本地缓存明确属于另一个已登录账号，则先隔离不混入
+        let savedOwner: string | null = null;
+        try {
+          savedOwner = localStorage.getItem(OWNER_KEY);
+        } catch {
+          savedOwner = null;
+        }
+        const sameOrGuest = !savedOwner || savedOwner === user.id;
+        const baseLocalProgress = sameOrGuest ? progressRef.current : {};
+        const baseLocalStories = sameOrGuest ? storiesRef.current : {};
+        const baseLocalMeta = sameOrGuest ? metaRef.current : emptyMeta();
+        const baseLocalQuiz = sameOrGuest ? quizRef.current : 0;
+        const baseLocalDay = sameOrGuest ? dayRef.current : '';
+
         const cloud = await progressApi.get();
         if (cancelled) return;
+
+        let mergedProgress = baseLocalProgress;
+        let mergedStories = baseLocalStories;
+        let mergedMeta = baseLocalMeta;
+        let mergedQuiz = baseLocalQuiz;
+        let mergedDay = baseLocalDay;
+
         if (cloud) {
-          const mergedProgress = mergeProgress(progressRef.current, (cloud.progress ?? {}) as ProgressMap);
-          const mergedStories = { ...(cloud.stories ?? {}), ...storiesRef.current };
-          const mergedQuiz = Math.max(quizRef.current, cloud.quizCount ?? 0);
-          const recency = [dayRef.current, cloud.lastDay].filter(Boolean).sort();
-          const mergedDay = recency[recency.length - 1] ?? '';
-          setProgress(mergedProgress);
-          setStories(mergedStories);
-          setQuizCount(mergedQuiz);
-          setLastDay(mergedDay);
+          const cloudProgress = normalizeProgressRecord((cloud.progress ?? {}) as Record<string, unknown>);
+          const unpacked = unpackCloudStories(cloud.stories);
+          mergedProgress = mergeProgressMaps(baseLocalProgress, cloudProgress);
+          const storyMerge = mergeStoriesWithMeta(
+            baseLocalStories,
+            baseLocalMeta.storyUpdatedAt,
+            unpacked.stories,
+            unpacked.meta.storyUpdatedAt,
+          );
+          mergedStories = storyMerge.stories;
+          mergedMeta = {
+            ...mergeUserMeta(baseLocalMeta, unpacked.meta),
+            storyUpdatedAt: storyMerge.storyUpdatedAt,
+          };
+          mergedQuiz = Math.max(baseLocalQuiz, cloud.quizCount ?? 0);
+          const recency = [baseLocalDay, cloud.lastDay].filter(Boolean).sort();
+          mergedDay = recency[recency.length - 1] ?? '';
         }
-        readyRef.current = true;
-        await progressApi.put({
-          progress: progressRef.current,
-          stories: storiesRef.current,
-          quizCount: quizRef.current,
-          lastDay: dayRef.current,
+
+        // 先同步更新 refs，再更新 state，并直接使用 merged* 发起上传
+        progressRef.current = mergedProgress;
+        storiesRef.current = mergedStories;
+        metaRef.current = mergedMeta;
+        quizRef.current = mergedQuiz;
+        dayRef.current = mergedDay;
+
+        setProgress(mergedProgress);
+        setStories(mergedStories);
+        setMeta(mergedMeta);
+        setQuizCount(mergedQuiz);
+        setLastDay(mergedDay);
+        try {
+          localStorage.setItem(OWNER_KEY, user.id);
+        } catch {
+          /* ignore */
+        }
+
+        const res = await progressApi.put({
+          progress: mergedProgress,
+          stories: packCloudStories(mergedStories, mergedMeta),
+          quizCount: mergedQuiz,
+          lastDay: mergedDay,
         });
+        if (cancelled) return;
+        readyRef.current = true;
+        setLastSyncedAt(res.updatedAt || new Date().toISOString());
       } catch (e) {
-        // 拉取失败时不上传（避免用空的本地进度覆盖云端），保持未就绪，下次进入/刷新再重试
-        readyRef.current = false;
-        console.error('云端进度同步失败', e);
+        if (!cancelled) {
+          readyRef.current = false;
+          setSyncError(e instanceof Error ? e.message : '云端进度同步失败');
+        }
+      } finally {
+        if (!cancelled) setSyncing(false);
       }
     })();
+
     return () => {
       cancelled = true;
     };
-  }, [user?.id]);
+  }, [user]);
 
-  // 2) 进度变更：登录且合并完成后，防抖 1.5s 上传到云端
+  // 2) 进度变更：登录且首次合并完成后，防抖 1.5s 上传云端
   useEffect(() => {
     if (!isCloudEnabled || !user || !readyRef.current) return;
     setSyncing(true);
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(async () => {
       try {
-        await progressApi.put({
+        const res = await progressApi.put({
           progress: progressRef.current,
-          stories: storiesRef.current,
+          stories: packCloudStories(storiesRef.current, metaRef.current),
           quizCount: quizRef.current,
           lastDay: dayRef.current,
         });
+        setLastSyncedAt(res.updatedAt || new Date().toISOString());
+        setSyncError(null);
       } catch (e) {
-        console.error('进度同步失败', e);
+        setSyncError(e instanceof Error ? e.message : '进度同步失败');
       } finally {
         setSyncing(false);
       }
     }, 1500);
     return () => clearTimeout(timerRef.current);
-  }, [progress, stories, quizCount, lastDay, user]);
+  }, [progress, stories, meta, quizCount, lastDay, user]);
 
-  // 本地持久化（未登录也照常，作为离线缓存）
+  // 本地持久化（离线优先缓存）
   useEffect(() => {
-    localStorage.setItem(KEY, JSON.stringify(progress));
+    saveJson(KEY, progress);
   }, [progress]);
   useEffect(() => {
-    localStorage.setItem(STORY_KEY, JSON.stringify(stories));
+    saveJson(STORY_KEY, stories);
   }, [stories]);
-
-  const touchDay = useCallback(() => {
-    const today = new Date().toISOString().slice(0, 10);
-    if (today !== lastDay) {
-      setLastDay(today);
-      localStorage.setItem('image-vocab-last-day', today);
+  useEffect(() => {
+    saveJson(META_KEY, meta);
+  }, [meta]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(QUIZ_KEY, String(quizCount));
+    } catch {
+      /* ignore */
+    }
+  }, [quizCount]);
+  useEffect(() => {
+    try {
+      if (lastDay) localStorage.setItem(DAY_KEY, lastDay);
+    } catch {
+      /* ignore */
     }
   }, [lastDay]);
 
+  const recordDailyActivity = useCallback((delta: number = 1) => {
+    const today = getLocalDateKey();
+    setLastDay((prev) => (prev === today ? prev : today));
+    setMeta((m) => ({
+      ...m,
+      dailyLog: {
+        ...m.dailyLog,
+        [today]: (m.dailyLog[today] ?? 0) + delta,
+      },
+    }));
+  }, []);
+
   const markSeen = useCallback(
     (word: string) => {
-      touchDay();
+      recordDailyActivity(1);
+      const nowIso = new Date().toISOString();
       setProgress((p) => {
-        const cur: WordProgress = p[word] ?? emptyWord();
-        return { ...p, [word]: { ...cur, seen: cur.seen + 1, lastReview: new Date().toISOString() } };
-      });
-    },
-    [touchDay],
-  );
-
-  const markResult = useCallback(
-    (word: string, ok: boolean) => {
-      touchDay();
-      setProgress((p) => {
-        const cur: WordProgress = p[word] ?? emptyWord();
-        const correct = cur.correct + (ok ? 1 : 0);
-        const wrong = cur.wrong + (ok ? 0 : 1);
+        const cur = normalizeWordProgress(p[word] ?? emptyWord());
         return {
           ...p,
           [word]: {
             ...cur,
-            correct,
-            wrong,
-            mastered: correct >= 2 && correct > wrong * 2,
-            lastReview: new Date().toISOString(),
+            seen: cur.seen + 1,
+            stage: cur.stage === 'new' ? 'learning' : cur.stage,
+            lastReview: nowIso,
+            updatedAt: nowIso,
           },
         };
       });
     },
-    [touchDay],
+    [recordDailyActivity],
+  );
+
+  /** SRS 核心评级记录：again(没想起) / hard(模糊) / good(想起来了) */
+  const markReview = useCallback(
+    (word: string, rating: ReviewRating) => {
+      recordDailyActivity(1);
+      setProgress((p) => ({
+        ...p,
+        [word]: scheduleReview(p[word], rating),
+      }));
+    },
+    [recordDailyActivity],
+  );
+
+  /** 向后兼容二元对错接口（测验场使用） */
+  const markResult = useCallback(
+    (word: string, ok: boolean) => {
+      markReview(word, ok ? 'good' : 'again');
+    },
+    [markReview],
   );
 
   const addQuiz = useCallback(() => {
-    touchDay();
-    setQuizCount((c) => {
-      const n = c + 1;
-      localStorage.setItem('image-vocab-quiz-count', String(n));
-      return n;
-    });
-  }, [touchDay]);
+    recordDailyActivity(1);
+    setQuizCount((c) => c + 1);
+  }, [recordDailyActivity]);
 
   const saveStory = useCallback((familyId: string, text: string) => {
+    const nowIso = new Date().toISOString();
     setStories((s) => ({ ...s, [familyId]: text }));
+    setMeta((m) => ({
+      ...m,
+      storyUpdatedAt: { ...m.storyUpdatedAt, [familyId]: nowIso },
+    }));
   }, []);
 
-  const masteredCount = Object.values(progress).filter((w) => w.mastered).length;
-  const seenCount = Object.keys(progress).length;
+  const toggleBookmark = useCallback((word: string) => {
+    const key = word.trim().toLowerCase();
+    setMeta((m) => {
+      const exists = m.bookmarks.includes(key);
+      return {
+        ...m,
+        bookmarks: exists ? m.bookmarks.filter((w) => w !== key) : [key, ...m.bookmarks],
+      };
+    });
+  }, []);
+
+  const setDailyGoal = useCallback((goal: number) => {
+    const safe = Math.max(5, Math.min(200, Math.round(goal)));
+    setMeta((m) => ({ ...m, dailyGoal: safe }));
+  }, []);
+
+  const resetFamilyProgress = useCallback((words: string[]) => {
+    setProgress((p) => {
+      const next = { ...p };
+      for (const w of words) delete next[w];
+      return next;
+    });
+  }, []);
+
+  const syncNow = useCallback(async () => {
+    if (!isCloudEnabled || !user) return;
+    setSyncing(true);
+    setSyncError(null);
+    try {
+      const res = await progressApi.put({
+        progress: progressRef.current,
+        stories: packCloudStories(storiesRef.current, metaRef.current),
+        quizCount: quizRef.current,
+        lastDay: dayRef.current,
+      });
+      readyRef.current = true;
+      setLastSyncedAt(res.updatedAt || new Date().toISOString());
+    } catch (e) {
+      setSyncError(e instanceof Error ? e.message : '手动同步失败');
+    } finally {
+      setSyncing(false);
+    }
+  }, [user]);
+
+  const exportBackup = useCallback(() => {
+    return JSON.stringify(
+      {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        progress: progressRef.current,
+        stories: storiesRef.current,
+        meta: metaRef.current,
+        quizCount: quizRef.current,
+        lastDay: dayRef.current,
+      },
+      null,
+      2,
+    );
+  }, []);
+
+  const importBackup = useCallback((rawJson: string): { ok: boolean; error?: string } => {
+    try {
+      const parsed = JSON.parse(rawJson) as {
+        progress?: Record<string, unknown>;
+        stories?: Record<string, string>;
+        meta?: Partial<UserMeta>;
+        quizCount?: number;
+        lastDay?: string;
+      };
+      if (!parsed || typeof parsed !== 'object' || !parsed.progress) {
+        return { ok: false, error: '备份文件格式不正确（缺少 progress 字段）' };
+      }
+      const nextProgress = mergeProgressMaps(progressRef.current, normalizeProgressRecord(parsed.progress));
+      const nextStories = { ...storiesRef.current, ...(parsed.stories ?? {}) };
+      delete nextStories.__meta__;
+      const incomingMeta: UserMeta = {
+        dailyLog: parsed.meta?.dailyLog ?? {},
+        bookmarks: Array.isArray(parsed.meta?.bookmarks) ? parsed.meta.bookmarks : [],
+        dailyGoal: parsed.meta?.dailyGoal ?? DEFAULT_DAILY_GOAL,
+        storyUpdatedAt: parsed.meta?.storyUpdatedAt ?? {},
+      };
+      const nextMeta = mergeUserMeta(metaRef.current, incomingMeta);
+      setProgress(nextProgress);
+      setStories(nextStories);
+      setMeta(nextMeta);
+      if (typeof parsed.quizCount === 'number') setQuizCount((c) => Math.max(c, parsed.quizCount!));
+      if (parsed.lastDay) setLastDay((d) => (d > parsed.lastDay! ? d : parsed.lastDay!));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'JSON 解析失败，请确认导入的是有效的备份文件' };
+    }
+  }, []);
+
+  // 派生统计指标
+  const derived = useMemo(() => {
+    const entries = Object.entries(progress);
+    const nowMs = Date.now();
+    const dueWords: string[] = [];
+    const needReviewWords: string[] = [];
+    const stageCounts: Record<MemoryStage, number> = { new: 0, learning: 0, review: 0, mastered: 0 };
+    let masteredCount = 0;
+
+    for (const [w, wp] of entries) {
+      if (wp.mastered) masteredCount++;
+      const st = wp.stage ?? (wp.mastered ? 'mastered' : 'learning');
+      stageCounts[st]++;
+      if (isWordDue(wp, nowMs)) dueWords.push(w);
+      if (wp.wrong > 0 && !wp.mastered) needReviewWords.push(w);
+    }
+
+    // 到期词按最早过期优先排序
+    dueWords.sort((a, b) => {
+      const ta = Date.parse(progress[a]?.dueAt ?? '') || 0;
+      const tb = Date.parse(progress[b]?.dueAt ?? '') || 0;
+      return ta - tb;
+    });
+
+    const todayKey = getLocalDateKey();
+    const todayCount = meta.dailyLog[todayKey] ?? 0;
+    const streak = computeStreak(meta.dailyLog);
+
+    return {
+      masteredCount,
+      seenCount: entries.length,
+      dueWords,
+      needReviewWords,
+      stageCounts,
+      todayCount,
+      streak,
+    };
+  }, [progress, meta.dailyLog]);
 
   return {
     progress,
     stories,
+    meta,
     quizCount,
     lastDay,
     syncing,
+    lastSyncedAt,
+    syncError,
+    accent,
+    setAccent,
+    autoPlay,
+    setAutoPlay,
     markSeen,
+    markReview,
     markResult,
     addQuiz,
     saveStory,
-    masteredCount,
-    seenCount,
+    toggleBookmark,
+    setDailyGoal,
+    resetFamilyProgress,
+    syncNow,
+    exportBackup,
+    importBackup,
+    ...derived,
   };
 }
 
-// ---------- 发音 ----------
-//
-// 改为播放固定音频文件，而不是交给设备本地 TTS 合成。
-// 这是跨设备发音一致的关键：音频来自同一个音源（自持音频或有道发音接口），
-// 所有设备听到的完全相同；此前的 Web Speech API 音质由各设备引擎决定，
-// 在部分 Android / 微信内置浏览器上会含糊到听不出。
-// 原生 TTS 仅作为最后兜底。
-
-let currentAudio: HTMLAudioElement | null = null;
-
-export function speak(text: string, accent: Accent = 'us') {
-  const url = resolveAudioUrl(text, accent);
-
-  if (url && typeof Audio !== 'undefined') {
-    try {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio = null;
-      }
-      const audio = new Audio(url);
-      audio.preload = 'auto';
-      currentAudio = audio;
-      const played = audio.play();
-      if (played && typeof played.catch === 'function') {
-        played.catch(() => speakWithTts(text));
-      }
-      return;
-    } catch {
-      /* 落到 TTS 兜底 */
-    }
-  }
-
-  // 非英文文本（有道发音接口不支持中文）时也走这里
-  speakWithTts(text);
-}
-
-/** 兜底：浏览器原生 TTS。音质随设备而异，仅在音频播不出来时使用。 */
-function speakWithTts(text: string) {
-  try {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    u.rate = 0.85;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(u);
-  } catch {
-    /* 环境不支持时静默 */
-  }
-}
+export { speak };

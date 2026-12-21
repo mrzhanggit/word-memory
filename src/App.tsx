@@ -19,6 +19,7 @@ export default function App() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/letters" element={<Letters />} />
         <Route path="/stats" element={<Stats />} />
+        <Route path="*" element={<Home />} />
       </Route>
     </Routes>
   )
