@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ProgressMap, WordProgress } from '../types';
-import { supabase } from '../lib/supabase';
+import { isCloudEnabled, progressApi } from '../lib/api';
 import { resolveAudioUrl, type Accent } from '../lib/audioUrl';
 import { useAuth } from './useAuth';
 
@@ -15,15 +15,6 @@ function load<T>(key: string, fallback: T): T {
     return fallback;
   }
 }
-
-type CloudRow = {
-  user_id: string;
-  progress: ProgressMap;
-  stories: Record<string, string>;
-  quiz_count: number;
-  last_day: string;
-  updated_at: string;
-};
 
 function emptyWord(): WordProgress {
   return { seen: 0, correct: 0, wrong: 0, mastered: false };
@@ -76,39 +67,38 @@ export function useProgress() {
 
   // 1) 登录后：拉取云端进度并与本地双向合并（两端都不丢），再上传一次确保一致
   useEffect(() => {
-    if (!supabase || !user) {
+    if (!isCloudEnabled || !user) {
       readyRef.current = false;
       return;
     }
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from('user_progress')
-        .select('*')
-        .eq('user_id', user.id)
-        .maybeSingle();
-      if (cancelled) return;
-      if (data) {
-        const cloud = data as CloudRow;
-        const mergedProgress = mergeProgress(progressRef.current, cloud.progress ?? {});
-        const mergedStories = { ...(cloud.stories ?? {}), ...storiesRef.current };
-        const mergedQuiz = Math.max(quizRef.current, cloud.quiz_count ?? 0);
-        const recency = [dayRef.current, cloud.last_day].filter(Boolean).sort();
-        const mergedDay = recency[recency.length - 1] ?? '';
-        setProgress(mergedProgress);
-        setStories(mergedStories);
-        setQuizCount(mergedQuiz);
-        setLastDay(mergedDay);
+      try {
+        const cloud = await progressApi.get();
+        if (cancelled) return;
+        if (cloud) {
+          const mergedProgress = mergeProgress(progressRef.current, (cloud.progress ?? {}) as ProgressMap);
+          const mergedStories = { ...(cloud.stories ?? {}), ...storiesRef.current };
+          const mergedQuiz = Math.max(quizRef.current, cloud.quizCount ?? 0);
+          const recency = [dayRef.current, cloud.lastDay].filter(Boolean).sort();
+          const mergedDay = recency[recency.length - 1] ?? '';
+          setProgress(mergedProgress);
+          setStories(mergedStories);
+          setQuizCount(mergedQuiz);
+          setLastDay(mergedDay);
+        }
+        readyRef.current = true;
+        await progressApi.put({
+          progress: progressRef.current,
+          stories: storiesRef.current,
+          quizCount: quizRef.current,
+          lastDay: dayRef.current,
+        });
+      } catch (e) {
+        // 拉取失败时不上传（避免用空的本地进度覆盖云端），保持未就绪，下次进入/刷新再重试
+        readyRef.current = false;
+        console.error('云端进度同步失败', e);
       }
-      readyRef.current = true;
-      await supabase.from('user_progress').upsert({
-        user_id: user.id,
-        progress: progressRef.current,
-        stories: storiesRef.current,
-        quiz_count: quizRef.current,
-        last_day: dayRef.current,
-        updated_at: new Date().toISOString(),
-      });
     })();
     return () => {
       cancelled = true;
@@ -117,21 +107,22 @@ export function useProgress() {
 
   // 2) 进度变更：登录且合并完成后，防抖 1.5s 上传到云端
   useEffect(() => {
-    const sb = supabase;
-    if (!sb || !user || !readyRef.current) return;
+    if (!isCloudEnabled || !user || !readyRef.current) return;
     setSyncing(true);
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(async () => {
-      const { error } = await sb.from('user_progress').upsert({
-        user_id: user.id,
-        progress: progressRef.current,
-        stories: storiesRef.current,
-        quiz_count: quizRef.current,
-        last_day: dayRef.current,
-        updated_at: new Date().toISOString(),
-      });
-      setSyncing(false);
-      if (error) console.error('进度同步失败', error);
+      try {
+        await progressApi.put({
+          progress: progressRef.current,
+          stories: storiesRef.current,
+          quizCount: quizRef.current,
+          lastDay: dayRef.current,
+        });
+      } catch (e) {
+        console.error('进度同步失败', e);
+      } finally {
+        setSyncing(false);
+      }
     }, 1500);
     return () => clearTimeout(timerRef.current);
   }, [progress, stories, quizCount, lastDay, user]);

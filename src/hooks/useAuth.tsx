@@ -1,11 +1,10 @@
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from 'react';
-import type { User } from '@supabase/supabase-js';
-import { supabase } from '../lib/supabase';
+import { authApi, isCloudEnabled, type CloudUser } from '../lib/api';
 
 type AuthState = {
-  user: User | null;
+  user: CloudUser | null;
   loading: boolean;
-  /** 云端是否可用（是否配置了 Supabase） */
+  /** 云端是否可用（是否配置了 Worker 地址） */
   cloudReady: boolean;
   signIn: (email: string, password: string) => Promise<{ error?: string; info?: string }>;
   signUp: (email: string, password: string) => Promise<{ error?: string; info?: string }>;
@@ -15,51 +14,60 @@ type AuthState = {
 export const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<CloudUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!supabase) {
+    if (!isCloudEnabled) {
       setLoading(false);
       return;
     }
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      setUser(data.session?.user ?? null);
-      setLoading(false);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
+    authApi
+      .me()
+      .then((u) => {
+        if (active) setUser(u);
+      })
+      .catch(() => {
+        // 网络不通或服务异常：保持未登录状态，不阻塞页面交互
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
     return () => {
       active = false;
-      sub.subscription.unsubscribe();
     };
   }, []);
 
   const signIn = useCallback(async (email: string, password: string) => {
-    if (!supabase) return { error: '云端同步未配置（缺少 Supabase 环境变量）' };
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    return error ? { error: error.message } : {};
+    if (!isCloudEnabled) return { error: '云端同步未配置（缺少 VITE_API_BASE）' };
+    try {
+      const u = await authApi.signIn(email, password);
+      setUser(u);
+      return {};
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : '登录失败' };
+    }
   }, []);
 
   const signUp = useCallback(async (email: string, password: string) => {
-    if (!supabase) return { error: '云端同步未配置（缺少 Supabase 环境变量）' };
-    const { data, error } = await supabase.auth.signUp({ email, password });
-    if (error) return { error: error.message };
-    // 若开启了"邮件确认"，注册后没有 session，需要去邮箱点链接
-    if (!data.session) return { info: '注册成功！请到邮箱查收验证邮件，点击链接后即可登录。' };
-    return {};
+    if (!isCloudEnabled) return { error: '云端同步未配置（缺少 VITE_API_BASE）' };
+    try {
+      const u = await authApi.signUp(email, password);
+      setUser(u);
+      return {};
+    } catch (e) {
+      return { error: e instanceof Error ? e.message : '注册失败' };
+    }
   }, []);
 
   const signOut = useCallback(async () => {
-    if (supabase) await supabase.auth.signOut();
+    authApi.signOut();
     setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, cloudReady: supabase !== null, signIn, signUp, signOut }}>
+    <AuthContext.Provider value={{ user, loading, cloudReady: isCloudEnabled, signIn, signUp, signOut }}>
       {children}
     </AuthContext.Provider>
   );

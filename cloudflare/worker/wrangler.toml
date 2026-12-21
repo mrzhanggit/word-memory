@@ -1,0 +1,12 @@
+name = "word-memory-api"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# D1 绑定：用户账号 + 学习进度
+[[d1_databases]]
+binding = "DB"
+database_name = "word-memory-db"
+database_id = "3eab460b-e442-4d34-8c54-1b5ba9085c0f"
+
+# 运行前需设置 secret：AUTH_SECRET（用于签发登录令牌，HMAC-SHA256）
+#   wrangler secret put AUTH_SECRET
