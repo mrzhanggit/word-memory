@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Clock,
+  Compass,
   PartyPopper,
   Play,
   Search,
@@ -11,9 +12,9 @@ import {
   Sprout,
   X,
 } from 'lucide-react';
-import { families, totalWordCount } from '../data/families';
 import { useProgressCtx } from '../hooks/progressContext';
-import { formatRimeLabel } from '../lib/format';
+import { useActivePack } from '../hooks/useActivePack';
+import { formatFamilyBadge } from '../lib/format';
 import {
   EXAM_FILTER_ORDER,
   getCachedDictionary,
@@ -23,6 +24,7 @@ import {
 } from '../lib/dictionary';
 import SceneImage from '../components/SceneImage';
 import InfoTip from '../components/InfoTip';
+import PackSwitcher from '../components/PackSwitcher';
 
 type FilterKey = 'all' | 'active' | 'due' | 'todo' | 'done';
 type SortKey = 'default' | 'progress' | 'shortest' | 'due';
@@ -30,7 +32,8 @@ type SortKey = 'default' | 'progress' | 'shortest' | 'due';
 const PAGE_SIZE = 24;
 
 export default function Families() {
-  const { progress, masteredCount, dueWords } = useProgressCtx();
+  const { progress, dueWords } = useProgressCtx();
+  const { setActivePack, activePackMeta, packFamilies, packWordSet } = useActivePack();
   const [filter, setFilter] = useState<FilterKey>('all');
   const [examFilter, setExamFilter] = useState<string>('all');
   const [sortBy, setSortBy] = useState<SortKey>('default');
@@ -52,7 +55,7 @@ export default function Families() {
 
   const enriched = useMemo(() => {
     const dueSet = new Set(dueWords);
-    return families.map((f, index) => {
+    return packFamilies.map((f, index) => {
       let mastered = 0;
       let started = false;
       let dueCount = 0;
@@ -68,7 +71,15 @@ export default function Families() {
       const examTags = getFamilyExamTags(dict, f);
       return { family: f, index, mastered, started, dueCount, done, examTags };
     });
-  }, [progress, dueWords, dict]);
+  }, [packFamilies, progress, dueWords, dict]);
+
+  const packMasteredCount = useMemo(() => {
+    let count = 0;
+    for (const w of packWordSet) {
+      if (progress[w]?.mastered) count++;
+    }
+    return count;
+  }, [packWordSet, progress]);
 
   const counts = useMemo(() => {
     let done = 0;
@@ -88,8 +99,9 @@ export default function Families() {
     () => enriched.find((x) => x.started && !x.done) ?? enriched.find((x) => !x.done),
     [enriched],
   );
-  const allDone = counts.done === enriched.length;
-  const overallPct = totalWordCount ? Math.round((masteredCount / totalWordCount) * 100) : 0;
+  const allDone = enriched.length > 0 && counts.done === enriched.length;
+  const packUniqueCount = packWordSet.size;
+  const overallPct = packUniqueCount ? Math.round((packMasteredCount / packUniqueCount) * 100) : 0;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -103,9 +115,13 @@ export default function Families() {
         const hitMeta =
           x.family.rime.toLowerCase().includes(q) ||
           x.family.title.toLowerCase().includes(q) ||
-          x.family.subtitle.toLowerCase().includes(q);
+          x.family.subtitle.toLowerCase().includes(q) ||
+          (x.family.chapter && x.family.chapter.toLowerCase().includes(q));
         const hitWord = x.family.words.some(
-          (w) => w.word.toLowerCase().includes(q) || w.cn.toLowerCase().includes(q),
+          (w) =>
+            w.word.toLowerCase().includes(q) ||
+            w.cn.toLowerCase().includes(q) ||
+            (w.note && w.note.toLowerCase().includes(q)),
         );
         if (!hitMeta && !hitWord) return false;
       }
@@ -143,62 +159,97 @@ export default function Families() {
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2">
           <h1 className="text-2xl sm:text-3xl font-black">词族广场</h1>
-          <InfoTip text="每条 X 轴是共同词根，搭配 Y 轴不同字母组合成一整族词。支持按英文、中文、词根与考试学段秒级检索。" />
+          <InfoTip text="支持按词包切换学习内容：押韵词族沿 X/Y 轴成串记，剧情词包按章节场景成组记。支持英文、中文、词根与考试学段秒级检索。" />
         </div>
         <span className="text-xs font-bold text-muted tabular-nums">
-          已掌握 {masteredCount}/{totalWordCount} · 完成 {counts.done}/{families.length} 族
+          已掌握 {packMasteredCount}/{packUniqueCount} · 完成 {counts.done}/{packFamilies.length} 组
         </span>
       </div>
 
-      {/* 继续学习横幅 */}
-      {allDone ? (
-        <div className="flex items-center gap-4 surface-card rounded-3xl p-4 sm:p-5">
-          <div className="w-11 h-11 rounded-2xl bg-[var(--ok)] text-white flex items-center justify-center ink-border shrink-0">
-            <PartyPopper className="w-5 h-5" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <p className="font-black text-base sm:text-lg">全部词族已学完</p>
-            <p className="text-xs text-muted tabular-nums">已掌握 {masteredCount}/{totalWordCount} 个词</p>
-          </div>
-          <Link
-            to="/quiz"
-            className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--ok)] text-white text-sm font-bold ink-border hard-shadow-sm"
+      {/* 词包切换器 */}
+      <PackSwitcher showInfoTip />
+
+      {/* 空词包优雅占位 */}
+      {packFamilies.length === 0 ? (
+        <div className="surface-card rounded-3xl p-10 sm:p-14 text-center space-y-4">
+          <span
+            className="w-12 h-12 mx-auto rounded-2xl text-white ink-border flex items-center justify-center"
+            style={{ backgroundColor: activePackMeta?.color ?? 'var(--brand)' }}
           >
-            去巩固 <ArrowRight className="w-4 h-4" />
-          </Link>
+            <Compass className="w-6 h-6" />
+          </span>
+          <div className="space-y-1">
+            <p className="font-black text-xl">{activePackMeta?.name ?? '该词包'}</p>
+            <p className="text-xs font-bold text-muted">内容正在制作中，上线后即可在此按幕解锁</p>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 flex-wrap pt-1">
+            <button
+              type="button"
+              onClick={() => setActivePack('classic')}
+              className="min-h-[42px] px-5 py-2 rounded-xl bg-[var(--brand)] text-white text-sm font-bold ink-border hard-shadow-sm"
+            >
+              学习经典 378 族
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePack('all')}
+              className="min-h-[42px] px-5 py-2 rounded-xl bg-[var(--surface)] text-sm font-bold ink-border hard-shadow-sm"
+            >
+              查看全部词包
+            </button>
+          </div>
         </div>
       ) : (
-        nextItem && (
-          <Link
-            to={`/family/${nextItem.family.id}`}
-            className="block surface-card rounded-3xl p-4 sm:p-5 hover:-translate-y-0.5 transition-transform group"
-          >
-            <div className="flex items-center gap-3.5 sm:gap-4">
-              <div
-                className="w-11 h-11 rounded-2xl text-white flex items-center justify-center ink-border shrink-0"
-                style={{ backgroundColor: nextItem.family.color }}
-              >
-                <Play className="w-5 h-5 fill-current" />
+        <>
+          {/* 继续学习横幅 */}
+          {allDone ? (
+            <div className="flex items-center gap-4 surface-card rounded-3xl p-4 sm:p-5">
+              <div className="w-11 h-11 rounded-2xl bg-[var(--ok)] text-white flex items-center justify-center ink-border shrink-0">
+                <PartyPopper className="w-5 h-5" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-muted tabular-nums">
-                  {nextItem.started ? '继续学习' : '下一站'} · 第 {nextItem.index + 1} 族 · 全局 {overallPct}%
-                </p>
-                <p className="font-black text-base sm:text-lg truncate group-hover:underline">
-                  {nextItem.family.title}
-                </p>
-                <div className="mt-2 h-2 rounded-full surface-soft overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{ width: `${overallPct}%`, backgroundColor: nextItem.family.color }}
-                  />
-                </div>
+                <p className="font-black text-base sm:text-lg">当前词包已全部学完</p>
+                <p className="text-xs text-muted tabular-nums">已掌握 {packMasteredCount}/{packUniqueCount} 个词</p>
               </div>
-              <ArrowRight className="w-5 h-5 text-subtle shrink-0 group-hover:translate-x-1 transition-transform" />
+              <Link
+                to="/quiz"
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[var(--ok)] text-white text-sm font-bold ink-border hard-shadow-sm"
+              >
+                去巩固 <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
-          </Link>
-        )
-      )}
+          ) : (
+            nextItem && (
+              <Link
+                to={`/family/${nextItem.family.id}`}
+                className="block surface-card rounded-3xl p-4 sm:p-5 hover:-translate-y-0.5 transition-transform group"
+              >
+                <div className="flex items-center gap-3.5 sm:gap-4">
+                  <div
+                    className="w-11 h-11 rounded-2xl text-white flex items-center justify-center ink-border shrink-0"
+                    style={{ backgroundColor: nextItem.family.color }}
+                  >
+                    <Play className="w-5 h-5 fill-current" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-bold text-muted tabular-nums">
+                      {nextItem.started ? '继续学习' : '下一站'} · 第 {nextItem.index + 1} 组 · 进度 {overallPct}%
+                    </p>
+                    <p className="font-black text-base sm:text-lg truncate group-hover:underline">
+                      {nextItem.family.title}
+                    </p>
+                    <div className="mt-2 h-2 rounded-full surface-soft overflow-hidden">
+                      <div
+                        className="h-full rounded-full transition-all"
+                        style={{ width: `${overallPct}%`, backgroundColor: nextItem.family.color }}
+                      />
+                    </div>
+                  </div>
+                  <ArrowRight className="w-5 h-5 text-subtle shrink-0 group-hover:translate-x-1 transition-transform" />
+                </div>
+              </Link>
+            )
+          )}
 
       {/* 搜索 + 筛选栏 */}
       <div className="space-y-3">
@@ -371,7 +422,7 @@ export default function Families() {
                       className="absolute top-3 left-3 text-xs font-black px-2.5 py-0.5 rounded-full text-white ink-border"
                       style={{ backgroundColor: f.color }}
                     >
-                      {formatRimeLabel(f)} 家族
+                      {formatFamilyBadge(f)}
                     </span>
                     {dueCount > 0 ? (
                       <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-xs font-black px-2.5 py-0.5 rounded-full bg-[var(--brand)] text-white ink-border tabular-nums">
@@ -388,7 +439,14 @@ export default function Families() {
                     ) : null}
                   </div>
                   <div className="p-4">
-                    <h3 className="font-black text-base sm:text-lg leading-snug truncate">{f.title}</h3>
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-black text-base sm:text-lg leading-snug truncate">{f.title}</h3>
+                      {f.chapter && (
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded-full surface-soft text-subtle shrink-0 max-w-[110px] truncate">
+                          {f.chapter}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-xs text-muted mt-0.5 mb-3 truncate">{f.subtitle}</p>
                     <div className="flex items-center gap-2">
                       <div className="flex-1 h-2 rounded-full surface-soft overflow-hidden">
@@ -433,6 +491,8 @@ export default function Families() {
               </button>
             </div>
           )}
+        </>
+      )}
         </>
       )}
     </div>

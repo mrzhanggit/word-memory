@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ImageOff, Maximize2, X } from 'lucide-react';
-import { resolveSceneUrl } from '../lib/sceneUrl';
+import { resolveSceneCandidates } from '../lib/sceneUrl';
 
 interface SceneImageProps {
   src: string;
@@ -17,13 +17,15 @@ export default function SceneImage({
   loading,
   zoomable = false,
 }: SceneImageProps) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState<{ src: string; index: number }>({ src, index: 0 });
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const [zoomed, setZoomed] = useState(false);
 
-  const resolved = resolveSceneUrl(src);
-  const failed = !src || failedSrc === resolved;
-  const loaded = loadedSrc === resolved;
+  const candidates = resolveSceneCandidates(src);
+  const candidateIndex = attempt.src === src ? attempt.index : 0;
+  const resolved = candidates[candidateIndex] ?? '';
+  const failed = !src || candidateIndex >= candidates.length || !resolved;
+  const loaded = Boolean(resolved) && loadedUrl === resolved;
 
   if (failed) {
     return (
@@ -43,12 +45,18 @@ export default function SceneImage({
       <div className="relative w-full h-full">
         {!loaded && <div className="absolute inset-0 surface-soft animate-pulse" aria-hidden="true" />}
         <img
+          key={resolved}
           src={resolved}
           alt={alt}
           className={`${className} transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
           loading={loading}
-          onLoad={() => setLoadedSrc(resolved)}
-          onError={() => setFailedSrc(resolved)}
+          onLoad={() => setLoadedUrl(resolved)}
+          onError={() =>
+            setAttempt((prev) => {
+              const cur = prev.src === src ? prev.index : 0;
+              return { src, index: cur + 1 };
+            })
+          }
         />
         {zoomable && loaded && (
           <button

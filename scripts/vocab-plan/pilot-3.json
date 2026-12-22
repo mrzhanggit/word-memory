@@ -1,0 +1,248 @@
+[
+  {
+    "id": "oms-001",
+    "packId": "old-man-sea",
+    "mode": "scene",
+    "chapter": "第一幕 · 破晓启航",
+    "rime": "EP 01",
+    "title": "破晓孤舟迎洋流",
+    "subtitle": "白胡子老渔夫端着尊严，划向地平线微光",
+    "scene": "/scenes/oms-001.jpg",
+    "onsets": [],
+    "color": "#2B6CB0",
+    "story": [
+      { "text": "天还没亮，白胡子老渔夫把这艘像香蕉一样窄的" },
+      { "text": "小渔艇", "word": "skiff" },
+      { "text": "推进海里，朝着" },
+      { "text": "地平线", "word": "horizon" },
+      { "text": "上那道" },
+      { "text": "微弱的", "word": "faint" },
+      { "text": "晨光猛划。调皮的" },
+      { "text": "洋流", "word": "current" },
+      { "text": "打着旋儿把他往回推，木桨被扯得" },
+      { "text": "绷紧", "word": "strain" },
+      { "text": "作响；可他咬牙" },
+      { "text": "忍耐", "word": "endure" },
+      { "text": "掌心酸痛，草帽一丝不歪，稳稳守住老船长的" },
+      { "text": "尊严", "word": "dignity" },
+      { "text": "。" }
+    ],
+    "words": [
+      {
+        "word": "skiff",
+        "display": "SKIFF",
+        "cn": "轻舟；小渔艇",
+        "onset": "",
+        "note": "同源 ship（船），结尾 -iff 像轻巧划水的单人小木艇"
+      },
+      {
+        "word": "horizon",
+        "display": "HORIZON",
+        "cn": "地平线；眼界",
+        "onset": "",
+        "note": "词根 horiz-（界限）→ 天地分界线；引申为眼界"
+      },
+      {
+        "word": "faint",
+        "display": "FAINT",
+        "cn": "微弱的；模糊的；晕厥",
+        "onset": "",
+        "note": "联想 paint（颜料）褪了色 → 模糊微弱的；体力微弱即晕厥"
+      },
+      {
+        "word": "current",
+        "display": "CURRENT",
+        "cn": "洋流；水流；当前的",
+        "onset": "",
+        "note": "词根 curr-（跑/流）+ -ent → 奔跑的水是洋流，正在跑的时间是当前的"
+      },
+      {
+        "word": "strain",
+        "display": "STRAIN",
+        "cn": "拉紧；绷紧；劳损",
+        "onset": "",
+        "note": "词根 str-（拉紧，同 string 绳子）→ 把弦拉到极限"
+      },
+      {
+        "word": "endure",
+        "display": "ENDURE",
+        "cn": "忍耐；持久",
+        "onset": "",
+        "note": "en-（使）+ dur-（硬/持久，同 durable）→ 咬牙变硬撑下去"
+      },
+      {
+        "word": "dignity",
+        "display": "DIGNITY",
+        "cn": "尊严；庄重",
+        "onset": "",
+        "note": "词根 dign-（值得尊敬）+ -ity → 值得被尊敬的气度"
+      }
+    ],
+    "tip": "沿着「小艇 skiff → 地平线 horizon → 微光 faint → 洋流 current → 绷紧 strain → 忍耐 endure → 尊严 dignity」的黎明出港画面顺一遍，7 个高频文学词一镜打包。",
+    "imagePrompt": "Editorial hand-drawn ink and watercolor illustration, expressive humorous storytelling style. At early dawn, a wiry old fisherman wearing a proud tilted straw hat rows a comically narrow wooden skiff toward a faint golden sun peeking over a wide ocean horizon, playful swirling teal ocean currents tugging at his straining bent oars while he clenches his jaw to endure the effort with exaggerated comical dignity, a curious seagull perched on the bow. Warm vintage book palette, clean composition, no text, no letters, no watermark."
+  },
+  {
+    "id": "oms-002",
+    "packId": "old-man-sea",
+    "mode": "scene",
+    "chapter": "第一幕 · 破晓启航",
+    "rime": "EP 02",
+    "title": "深海下饵探微光",
+    "subtitle": "随涌浪漂流，铅坠带诱饵潜入深蓝海底",
+    "scene": "/scenes/oms-002.jpg",
+    "onsets": [],
+    "color": "#0F766E",
+    "story": [
+      { "text": "小船滑入" },
+      { "text": "平静的", "word": "tranquil" },
+      { "text": "深蓝海面，像一片大树叶随" },
+      { "text": "涌浪", "word": "swell" },
+      { "text": "轻轻" },
+      { "text": "漂流", "word": "drift" },
+      { "text": "。老渔夫给银亮的" },
+      { "text": "诱饵", "word": "lure" },
+      { "text": "戴上小铅帽，让它咕噜噜" },
+      { "text": "沉入水下", "word": "submerge" },
+      { "text": "几十" },
+      { "text": "英寻", "word": "fathom" },
+      { "text": "深；幽暗海底顿时闪出一缕勾魂的" },
+      { "text": "微光", "word": "glimmer" },
+      { "text": "，把路过的大海龟都看呆了。" }
+    ],
+    "words": [
+      {
+        "word": "tranquil",
+        "display": "TRANQUIL",
+        "cn": "平静的；宁静的",
+        "onset": "",
+        "note": "tran-（彻底）+ quil（安静，同 quiet）→ 彻底安静下来"
+      },
+      {
+        "word": "swell",
+        "display": "SWELL",
+        "cn": "涌浪；膨胀；隆起",
+        "onset": "",
+        "note": "海面鼓起的大浪叫涌浪，手脚肿胀也用 swell"
+      },
+      {
+        "word": "drift",
+        "display": "DRIFT",
+        "cn": "漂流；随波逐流",
+        "onset": "",
+        "note": "同源 drive（推动）→ 被风浪自然推着漂走"
+      },
+      {
+        "word": "lure",
+        "display": "LURE",
+        "cn": "诱饵；引诱",
+        "onset": "",
+        "note": "谐音「鹿儿」→ 亮晶晶的鱼饵像引诱猎物的香饵"
+      },
+      {
+        "word": "submerge",
+        "display": "SUBMERGE",
+        "cn": "沉没；浸入水中",
+        "onset": "",
+        "note": "sub-（向下）+ merg-（沉/没，同 emerge 浮出）→ 向下没入水中"
+      },
+      {
+        "word": "fathom",
+        "display": "FATHOM",
+        "cn": "英寻（水深单位）；透彻理解",
+        "onset": "",
+        "note": "原指双臂张开量水深（约 1.8 米），引申为「测透、理解」"
+      },
+      {
+        "word": "glimmer",
+        "display": "GLIMMER",
+        "cn": "微光；闪烁",
+        "onset": "",
+        "note": "gl- 开头常表「光」（glow/glitter/glare）→ 忽明忽暗的微光"
+      }
+    ],
+    "tip": "记住水面到水下的纵深镜头：平静 tranquil 涌浪 swell 上漂流 drift，诱饵 lure 沉入 submerge 数英寻 fathom 亮起微光 glimmer。",
+    "imagePrompt": "Editorial hand-drawn ink and watercolor illustration, expressive humorous storytelling style. Split-level cross-section of a tranquil deep blue ocean with gentle rolling swells: above, an old fisherman relaxes in his small drifting wooden boat holding a fishing line; below the surface, a comically shiny silver fish lure wearing a tiny lead weight cap submerges fathoms deep into dark indigo water, emitting a warm golden glimmer that draws the wide curious eyes of a passing sea turtle and little fish. Warm vintage book palette, clean composition, no text, no letters, no watermark."
+  },
+  {
+    "id": "oms-003",
+    "packId": "old-man-sea",
+    "mode": "scene",
+    "chapter": "第一幕 · 破晓启航",
+    "rime": "EP 03",
+    "title": "绷紧钓线硬刚巨鱼",
+    "subtitle": "水下大家伙猛冲拉锯，疲惫老头死撑不放",
+    "scene": "/scenes/oms-003.jpg",
+    "onsets": [],
+    "color": "#C2410C",
+    "story": [
+      { "text": "突然！水下巨鱼卷起浪涛" },
+      { "text": "汹涌向前", "word": "surge" },
+      { "text": "，一个猛子朝深海" },
+      { "text": "猛冲", "word": "plunge" },
+      { "text": "，钓线瞬间" },
+      { "text": "绷紧", "word": "taut" },
+      { "text": "得能弹吉他。老渔夫双脚死死" },
+      { "text": "撑住", "word": "brace" },
+      { "text": "船舷，任凭这头" },
+      { "text": "倔强的", "word": "stubborn" },
+      { "text": "巨物拖着小艇狂奔；哪怕双臂早已" },
+      { "text": "疲惫", "word": "weary" },
+      { "text": "酸软，他眼里的" },
+      { "text": "决心", "word": "resolve" },
+      { "text": "却越烧越旺！" }
+    ],
+    "words": [
+      {
+        "word": "surge",
+        "display": "SURGE",
+        "cn": "汹涌向前；浪涛；激增",
+        "onset": "",
+        "note": "词根 surg-（升起/涌动，同 resurge 复苏）→ 巨浪奔涌向前"
+      },
+      {
+        "word": "plunge",
+        "display": "PLUNGE",
+        "cn": "猛冲；骤降；扎入",
+        "onset": "",
+        "note": "源自铅锤 plumb → 像重铅锤一样噗通扎进深水"
+      },
+      {
+        "word": "taut",
+        "display": "TAUT",
+        "cn": "绷紧的；拉紧的",
+        "onset": "",
+        "note": "对比 tight（紧的），taut 专指绳索、神经被拉得笔直紧绷"
+      },
+      {
+        "word": "brace",
+        "display": "BRACE",
+        "cn": "撑住；抵紧；做好准备",
+        "onset": "",
+        "note": "词根 brac-（双臂）→ 伸出双臂或双脚死死顶住冲击"
+      },
+      {
+        "word": "stubborn",
+        "display": "STUBBORN",
+        "cn": "倔强的；顽固的",
+        "onset": "",
+        "note": "联想 stub（树桩）→ 像拔不动的硬树桩一样固执"
+      },
+      {
+        "word": "weary",
+        "display": "WEARY",
+        "cn": "疲惫的；厌倦的",
+        "onset": "",
+        "note": "联想 wear（磨损）→ 精力被磨损透了就是疲惫"
+      },
+      {
+        "word": "resolve",
+        "display": "RESOLVE",
+        "cn": "决心；解决",
+        "onset": "",
+        "note": "re-（再）+ solv-（解开）→ 拿定主意把难题解开"
+      }
+    ],
+    "tip": "把画面定格成拔河瞬间：巨鱼 surge + plunge 拉出一条 taut 绳，老人 brace 船板硬抗 stubborn 对手，身 weary 心 resolve。",
+    "imagePrompt": "Editorial hand-drawn ink and watercolor illustration, expressive humorous storytelling style. Dramatic humorous sea tug-of-war: a gigantic stubborn blue marlin plunges downward through a foaming surge of ocean spray, pulling a fishing line so taut it vibrates like a guitar string; in the tilting wooden skiff, a weary yet fiercely determined old fisherman braces both bare feet against the wooden bow planks, leaning far back with bulging eyes and unwavering resolve as seawater splashes dramatically around him. Warm vintage book palette, clean composition, no text, no letters, no watermark."
+  }
+]

@@ -15,8 +15,10 @@ import {
 } from 'lucide-react';
 import { ProgressContext } from '../hooks/progressContext';
 import { useProgress } from '../hooks/useProgress';
+import { PackContext, useActivePackState } from '../hooks/useActivePack';
 import { useAuth } from '../hooks/authContext';
 import { useTheme } from '../hooks/useTheme';
+import { families } from '../data/families';
 import { stopAllAudio } from '../lib/audioPlayer';
 import AuthModal from './AuthModal';
 import CommandSearch from './CommandSearch';
@@ -40,6 +42,7 @@ const mobileBottomNav = [
 
 export default function Layout() {
   const progressApi = useProgress();
+  const activePackApi = useActivePackState();
   const { user, loading, cloudReady } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [showAuth, setShowAuth] = useState(false);
@@ -68,6 +71,7 @@ export default function Layout() {
 
   return (
     <ProgressContext.Provider value={progressApi}>
+      <PackContext.Provider value={activePackApi}>
       <div className="min-h-screen flex flex-col">
         {/* 顶部栏：PC 多功能极简顶栏 + 移动端清爽工具条 */}
         <header className="sticky top-0 z-40 bg-[var(--paper)]/92 backdrop-blur-md border-b-2 border-[var(--ink-border)]">
@@ -173,7 +177,7 @@ export default function Layout() {
 
         {/* PC 端简洁页脚 */}
         <footer className="hidden md:block border-t border-[var(--ink-line)] py-5 text-center text-xs text-subtle">
-          图像是最好的记忆体 · 方法源自《图像英文记忆法》 · 378 词族 × 科学间隔重复
+          图像是最好的记忆体 · 方法源自《图像英文记忆法》 · {families.length} 词族 × 科学间隔重复
         </footer>
 
         {/* 移动端专属底部固定导航栏（≥44px 舒适触控热区 + 安全区适配） */}
@@ -210,6 +214,7 @@ export default function Layout() {
         <AuthModal open={showAuth} onClose={() => setShowAuth(false)} />
         <CommandSearch open={showSearch} onClose={() => setShowSearch(false)} />
       </div>
+      </PackContext.Provider>
     </ProgressContext.Provider>
   );
 }

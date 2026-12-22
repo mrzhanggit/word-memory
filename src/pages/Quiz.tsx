@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import {
   ArrowRight,
   Check,
+  Compass,
   Eye,
   Headphones,
   Image as ImageIcon,
@@ -17,10 +18,12 @@ import {
 import { allWords, families } from '../data/families';
 import type { WordFamily } from '../types';
 import { speak } from '../lib/audioPlayer';
-import { formatRimeLabel, isSpellMatch, segmentCustomStory } from '../lib/format';
+import { formatFamilyBadge, formatRimeLabel, isSpellMatch, segmentCustomStory } from '../lib/format';
 import { useProgressCtx } from '../hooks/progressContext';
+import { useActivePack } from '../hooks/useActivePack';
 import SceneImage from '../components/SceneImage';
 import InfoTip from '../components/InfoTip';
+import PackSwitcher from '../components/PackSwitcher';
 
 type Mode = 'image' | 'story' | 'spell' | 'listen';
 type Scope = 'smart' | 'wrong' | 'bookmarks' | 'all' | 'family';
@@ -106,7 +109,7 @@ function buildQuestions(
       qs.push({
         prompt: seg.text,
         storyContext: { before, after },
-        hint: `${formatRimeLabel(fam)} 家族 · ${fam.title}`,
+        hint: `${formatFamilyBadge(fam)} · ${fam.title}`,
         answer: seg.word,
         answerCn: wObj.cn,
         options: shuffle([seg.word, ...distractors.map((d) => d.word)]),
@@ -138,7 +141,7 @@ function buildQuestions(
     if (mode === 'spell') {
       return {
         prompt: w.cn,
-        hint: `${formatRimeLabel(fam)} 家族 · 共 ${w.word.length} 字符`,
+        hint: `${formatFamilyBadge(fam)} · 共 ${w.word.length} 字符`,
         answer: w.word,
         answerCn: w.cn,
         familyId: fam.id,
@@ -154,7 +157,7 @@ function buildQuestions(
       });
       return {
         prompt: '听发音，选出对应中文释义',
-        hint: `${formatRimeLabel(fam)} 家族`,
+        hint: formatFamilyBadge(fam),
         answer: w.word,
         answerCn: w.cn,
         options: shuffle([w.word, ...distractors.map((d) => d.word)]),
@@ -168,7 +171,7 @@ function buildQuestions(
     // mode === 'image'（看图 + 中文选英文）
     return {
       prompt: w.cn,
-      hint: `${formatRimeLabel(fam)} 家族 · ${fam.title}`,
+      hint: `${formatFamilyBadge(fam)} · ${fam.title}`,
       answer: w.word,
       answerCn: w.cn,
       options: shuffle([w.word, ...distractors.map((d) => d.word)]),
@@ -181,16 +184,17 @@ function buildQuestions(
 
 const modeMeta: { id: Mode; name: string; desc: string; icon: typeof ImageIcon }[] = [
   { id: 'image', name: '看图忆词', desc: '看场景插画与中文选英文', icon: ImageIcon },
-  { id: 'story', name: '故事填空', desc: '在荒谬剧情语境里挖空', icon: Quote },
-  { id: 'spell', name: '拼写挑战', desc: '顺着词根亲手拼出单词', icon: Keyboard },
+  { id: 'story', name: '故事填空', desc: '在剧情语境里挖空还原', icon: Quote },
+  { id: 'spell', name: '拼写挑战', desc: '顺着画面与提示拼出单词', icon: Keyboard },
   { id: 'listen', name: '听音辨词', desc: '先听真人原声再选词义', icon: Headphones },
 ];
 
 export default function Quiz() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const urlFamily = params.get('family');
   const urlScope = params.get('scope');
   const { progress, stories, meta, dueWords, needReviewWords, markResult, addQuiz } = useProgressCtx();
+  const { setActivePack, activePackMeta, packFamilies, packWords } = useActivePack();
 
   const [mode, setMode] = useState<Mode>('image');
   const [scope, setScope] = useState<Scope>(() => {
@@ -199,7 +203,9 @@ export default function Quiz() {
     if (urlScope === 'bookmarks') return 'bookmarks';
     return dueWords.length > 0 || Object.keys(progress).length > 0 ? 'smart' : 'all';
   });
-  const [familyId, setFamilyId] = useState<string>(urlFamily && familyById.has(urlFamily) ? urlFamily : families[0].id);
+  const [pickedFamilyId, setPickedFamilyId] = useState<string>(
+    urlFamily && familyById.has(urlFamily) ? urlFamily : families[0].id,
+  );
   const [familySearch, setFamilySearch] = useState('');
   const [qs, setQs] = useState<QuizQuestion[] | null>(null);
   const [idx, setIdx] = useState(0);
@@ -209,48 +215,66 @@ export default function Quiz() {
   const [wrongItems, setWrongItems] = useState<QuizQuestion[]>([]);
   const [showSceneHint, setShowSceneHint] = useState(false);
 
-  // 计算各测验范围词池
+  // 当前有效指定词族：优先已选词族（URL 直达或位于当前词包），否则回退到当前词包首族
+  const familyId = useMemo(() => {
+    if (urlFamily && pickedFamilyId === urlFamily && familyById.has(urlFamily)) {
+      return urlFamily;
+    }
+    if (packFamilies.some((f) => f.id === pickedFamilyId)) {
+      return pickedFamilyId;
+    }
+    return packFamilies[0]?.id ?? '';
+  }, [urlFamily, pickedFamilyId, packFamilies]);
+
+  // 计算各测验范围词池（联动当前词包）
   const pools = useMemo(() => {
     const learnedSet = new Set(Object.keys(progress));
     const dueSet = new Set([...dueWords, ...needReviewWords]);
     const wrongSet = new Set(needReviewWords);
     const bookmarkSet = new Set(meta.bookmarks);
 
+    const dueInPack = packWords.filter((w) => dueSet.has(w.word));
+    const learnedInPack = packWords.filter((w) => learnedSet.has(w.word));
+
     const smartPool =
-      dueSet.size >= 4
-        ? allWords.filter((w) => dueSet.has(w.word))
-        : learnedSet.size >= 4
-          ? allWords.filter((w) => learnedSet.has(w.word))
-          : allWords;
+      dueInPack.length >= 4
+        ? dueInPack
+        : learnedInPack.length >= 4
+          ? learnedInPack
+          : packWords;
 
     return {
       smart: smartPool,
-      wrong: allWords.filter((w) => wrongSet.has(w.word)),
-      bookmarks: allWords.filter((w) => bookmarkSet.has(w.word)),
-      all: allWords,
-      family: allWords.filter((w) => w.familyId === familyId),
+      wrong: packWords.filter((w) => wrongSet.has(w.word)),
+      bookmarks: packWords.filter((w) => bookmarkSet.has(w.word)),
+      all: packWords,
+      family: familyId ? allWords.filter((w) => w.familyId === familyId) : [],
     };
-  }, [progress, dueWords, needReviewWords, meta.bookmarks, familyId]);
+  }, [packWords, progress, dueWords, needReviewWords, meta.bookmarks, familyId]);
 
   const activePool = pools[scope];
-  const selectedFamily = scope === 'family' ? familyById.get(familyId) ?? families[0] : null;
+  const selectedFamily = scope === 'family' && familyId ? (familyById.get(familyId) ?? null) : null;
+  const isPackEmpty = packFamilies.length === 0 && !(scope === 'family' && selectedFamily);
 
   const filteredFamilies = useMemo(() => {
     const q = familySearch.trim().toLowerCase();
-    if (!q) return families.slice(0, 18);
-    return families
+    if (!q) return packFamilies.slice(0, 18);
+    return packFamilies
       .filter(
         (f) =>
           f.title.toLowerCase().includes(q) ||
           f.rime.toLowerCase().includes(q) ||
+          (f.chapter && f.chapter.toLowerCase().includes(q)) ||
           f.words.some((w) => w.word.toLowerCase().includes(q) || w.cn.toLowerCase().includes(q)),
       )
       .slice(0, 24);
-  }, [familySearch]);
+  }, [packFamilies, familySearch]);
 
   const startQuiz = (customPool?: typeof allWords) => {
-    const usePool = customPool ?? activePool;
-    const built = buildQuestions(mode, usePool.length ? usePool : allWords, customPool ? null : selectedFamily, stories);
+    const usePool = customPool ?? (activePool.length ? activePool : packWords);
+    if (!usePool.length) return;
+    const built = buildQuestions(mode, usePool, customPool ? null : selectedFamily, stories);
+    if (!built.length) return;
     setQs(built);
     setIdx(0);
     setPicked(null);
@@ -318,105 +342,157 @@ export default function Quiz() {
         <div className="flex items-center gap-2">
           <Swords className="w-6 h-6 text-[var(--brand)]" />
           <h1 className="text-2xl sm:text-3xl font-black">图像测验场</h1>
-          <InfoTip text="四种测验模式均围绕「插画场景 → 荒谬故事 → 英文输出」设计，支持智能抽考待复习词、专项重测错词或精准搜索指定词族。" />
+          <InfoTip text="四种测验模式均围绕「插画场景 → 剧情语境 → 英文输出」设计，按当前所选词包智能抽考待复习词、错词或指定词族。" />
         </div>
 
-        {/* 四大模式选择 */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {modeMeta.map((m) => (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => setMode(m.id)}
-              className={`text-left rounded-2xl p-4 ink-border transition-all ${
-                mode === m.id
-                  ? 'bg-[var(--ink)] text-[var(--paper)] hard-shadow'
-                  : 'bg-[var(--surface)] hover:-translate-y-0.5 hard-shadow-sm'
-              }`}
+        {/* 词包切换 */}
+        <PackSwitcher
+          showInfoTip
+          onChange={(nextPack) => {
+            setActivePack(nextPack);
+            if (urlFamily) {
+              setParams({});
+              if (scope === 'family') {
+                setScope(dueWords.length > 0 || Object.keys(progress).length > 0 ? 'smart' : 'all');
+              }
+            }
+            setFamilySearch('');
+          }}
+        />
+
+        {isPackEmpty ? (
+          <div className="surface-card rounded-3xl p-10 text-center space-y-4">
+            <span
+              className="w-12 h-12 mx-auto rounded-2xl text-white ink-border flex items-center justify-center"
+              style={{ backgroundColor: activePackMeta?.color ?? 'var(--brand)' }}
             >
-              <m.icon className="w-5 h-5 mb-2" />
-              <p className="font-black text-sm sm:text-base">{m.name}</p>
-              <p className={`text-xs mt-1 leading-snug ${mode === m.id ? 'opacity-75' : 'text-muted'}`}>{m.desc}</p>
-            </button>
-          ))}
-        </div>
-
-        {/* 智能范围选择器 */}
-        <div className="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-black text-base">测验范围</h2>
-            <span className="text-xs font-bold text-muted tabular-nums">
-              候选 {activePool.length} 词
+              <Compass className="w-6 h-6" />
             </span>
+            <div className="space-y-1">
+              <p className="font-black text-xl">{activePackMeta?.name ?? '当前词包'}</p>
+              <p className="text-xs font-bold text-muted">词包内容即将上线，暂无法抽题</p>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setActivePack('classic')}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--brand)] text-white text-sm font-bold ink-border hard-shadow-sm"
+              >
+                测验经典 378 族
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePack('all')}
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--surface)] text-sm font-bold ink-border hard-shadow-sm"
+              >
+                切换到全部词包
+              </button>
+            </div>
           </div>
-
-          <div className="flex flex-wrap gap-2">
-            {(
-              [
-                ['smart', `智能推荐（${pools.smart.length}）`],
-                ['wrong', `错词专项（${needReviewWords.length}）`],
-                ['bookmarks', `生词本（${meta.bookmarks.length}）`],
-                ['all', `全库随机`],
-                ['family', `指定词族`],
-              ] as [Scope, string][]
-            ).map(([k, label]) => {
-              const disabled = (k === 'wrong' && pools.wrong.length === 0) || (k === 'bookmarks' && pools.bookmarks.length === 0);
-              return (
+        ) : (
+          <>
+            {/* 四大模式选择 */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {modeMeta.map((m) => (
                 <button
-                  key={k}
+                  key={m.id}
                   type="button"
-                  disabled={disabled}
-                  onClick={() => setScope(k)}
-                  className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ink-border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
-                    scope === k
-                      ? 'bg-[var(--brand)] text-white hard-shadow-sm'
-                      : 'bg-[var(--surface)] text-muted hover:text-[var(--ink)]'
+                  onClick={() => setMode(m.id)}
+                  className={`text-left rounded-2xl p-4 ink-border transition-all ${
+                    mode === m.id
+                      ? 'bg-[var(--ink)] text-[var(--paper)] hard-shadow'
+                      : 'bg-[var(--surface)] hover:-translate-y-0.5 hard-shadow-sm'
                   }`}
                 >
-                  {label}
+                  <m.icon className="w-5 h-5 mb-2" />
+                  <p className="font-black text-sm sm:text-base">{m.name}</p>
+                  <p className={`text-xs mt-1 leading-snug ${mode === m.id ? 'opacity-75' : 'text-muted'}`}>{m.desc}</p>
                 </button>
-              );
-            })}
-          </div>
-
-          {/* 仅在选「指定词族」时展示紧凑搜索框 */}
-          {scope === 'family' && (
-            <div className="space-y-2.5 pt-2 border-t border-[var(--ink-line)]">
-              <div className="flex items-center gap-2 px-3 py-2 rounded-xl surface-soft ink-border-subtle">
-                <Search className="w-4 h-4 text-subtle shrink-0" />
-                <input
-                  value={familySearch}
-                  onChange={(e) => setFamilySearch(e.target.value)}
-                  placeholder="输入词根、单词或中文筛选 378 个词族…"
-                  className="flex-1 bg-transparent text-sm outline-none"
-                />
-              </div>
-              <div className="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto">
-                {filteredFamilies.map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setFamilyId(f.id)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold ink-border-subtle transition-colors ${
-                      familyId === f.id ? 'text-white' : 'surface-soft text-muted hover:text-[var(--ink)]'
-                    }`}
-                    style={familyId === f.id ? { backgroundColor: f.color } : undefined}
-                  >
-                    {formatRimeLabel(f)} · {f.title}
-                  </button>
-                ))}
-              </div>
+              ))}
             </div>
-          )}
-        </div>
 
-        <button
-          type="button"
-          onClick={() => startQuiz()}
-          className="w-full min-h-[54px] py-3.5 rounded-2xl bg-[var(--brand)] text-white text-base sm:text-lg font-black ink-border hard-shadow hard-shadow-none-hover"
-        >
-          开始测验
-        </button>
+            {/* 智能范围选择器 */}
+            <div className="surface-card rounded-3xl p-4 sm:p-5 space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-black text-base">测验范围</h2>
+                <span className="text-xs font-bold text-muted tabular-nums">
+                  候选 {activePool.length} 词
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ['smart', `智能推荐（${pools.smart.length}）`],
+                    ['wrong', `错词专项（${pools.wrong.length}）`],
+                    ['bookmarks', `生词本（${pools.bookmarks.length}）`],
+                    ['all', `当前词包随机`],
+                    ['family', `指定词族`],
+                  ] as [Scope, string][]
+                ).map(([k, label]) => {
+                  const disabled =
+                    (k === 'wrong' && pools.wrong.length === 0) ||
+                    (k === 'bookmarks' && pools.bookmarks.length === 0) ||
+                    (k === 'family' && packFamilies.length === 0 && !selectedFamily);
+                  return (
+                    <button
+                      key={k}
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => setScope(k)}
+                      className={`min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold ink-border transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${
+                        scope === k
+                          ? 'bg-[var(--brand)] text-white hard-shadow-sm'
+                          : 'bg-[var(--surface)] text-muted hover:text-[var(--ink)]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* 仅在选「指定词族」时展示紧凑搜索框 */}
+              {scope === 'family' && (
+                <div className="space-y-2.5 pt-2 border-t border-[var(--ink-line)]">
+                  <div className="flex items-center gap-2 px-3 py-2 rounded-xl surface-soft ink-border-subtle">
+                    <Search className="w-4 h-4 text-subtle shrink-0" />
+                    <input
+                      value={familySearch}
+                      onChange={(e) => setFamilySearch(e.target.value)}
+                      placeholder={`搜词族、章节、单词或中文（共 ${packFamilies.length} 组）…`}
+                      className="flex-1 bg-transparent text-sm outline-none"
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 max-h-44 overflow-y-auto">
+                    {filteredFamilies.map((f) => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setPickedFamilyId(f.id)}
+                        className={`min-h-[36px] px-3 py-1.5 rounded-xl text-xs font-bold ink-border-subtle transition-colors ${
+                          familyId === f.id ? 'text-white' : 'surface-soft text-muted hover:text-[var(--ink)]'
+                        }`}
+                        style={familyId === f.id ? { backgroundColor: f.color } : undefined}
+                      >
+                        {formatRimeLabel(f)} · {f.title}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              disabled={activePool.length === 0}
+              onClick={() => startQuiz()}
+              className="w-full min-h-[54px] py-3.5 rounded-2xl bg-[var(--brand)] text-white text-base sm:text-lg font-black ink-border hard-shadow hard-shadow-none-hover disabled:opacity-45 disabled:cursor-not-allowed"
+            >
+              开始测验
+            </button>
+          </>
+        )}
       </div>
     );
   }

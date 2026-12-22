@@ -1,0 +1,5697 @@
+{
+  "packId": "old-man-sea",
+  "name": "《老人与海》核心进阶词包",
+  "mode": "scene",
+  "version": "1.0.0",
+  "copyrightNote": "仅组织公开英文词汇与100%原创荒诞记忆故事及词根助记，不包含原著正文段落。",
+  "summary": {
+    "totalBatches": 6,
+    "totalFamilies": 144,
+    "totalWords": 1008,
+    "wordsPerFamily": "7"
+  },
+  "batches": [
+    {
+      "batch": "batch1",
+      "act": 1,
+      "chapter": "第一幕 · 破晓启航",
+      "theme": "渔村破晓启航",
+      "familyRange": "oms-001..oms-024",
+      "familyCount": 24,
+      "wordCount": 168,
+      "families": [
+        {
+          "id": "oms-001",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 01",
+          "episode": 1,
+          "title": "破晓孤舟迎洋流",
+          "visualCue": "黎明微光下白胡子老渔夫推窄小木艇迎着旋涡洋流猛划，绷紧船桨忍痛守住尊严",
+          "words": [
+            {
+              "word": "skiff",
+              "cn": "轻舟；小渔艇"
+            },
+            {
+              "word": "horizon",
+              "cn": "地平线；眼界"
+            },
+            {
+              "word": "faint",
+              "cn": "微弱的；模糊的；晕厥"
+            },
+            {
+              "word": "current",
+              "cn": "洋流；水流；当前的"
+            },
+            {
+              "word": "strain",
+              "cn": "拉紧；绷紧；劳损"
+            },
+            {
+              "word": "endure",
+              "cn": "忍耐；持久"
+            },
+            {
+              "word": "dignity",
+              "cn": "尊严；庄重"
+            }
+          ]
+        },
+        {
+          "id": "oms-002",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 02",
+          "episode": 2,
+          "title": "深海下饵探微光",
+          "visualCue": "小船随涌浪漂流在平静深海，戴铅帽的银色诱饵沉入几十英寻海底发出微光",
+          "words": [
+            {
+              "word": "tranquil",
+              "cn": "平静的；宁静的"
+            },
+            {
+              "word": "swell",
+              "cn": "涌浪；膨胀；隆起"
+            },
+            {
+              "word": "drift",
+              "cn": "漂流；随波逐流"
+            },
+            {
+              "word": "lure",
+              "cn": "诱饵；引诱"
+            },
+            {
+              "word": "submerge",
+              "cn": "沉没；浸入水中"
+            },
+            {
+              "word": "fathom",
+              "cn": "英寻（水深单位）；透彻理解"
+            },
+            {
+              "word": "glimmer",
+              "cn": "微光；闪烁"
+            }
+          ]
+        },
+        {
+          "id": "oms-003",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 03",
+          "episode": 3,
+          "title": "绷紧钓线硬刚巨鱼",
+          "visualCue": "水下巨鱼卷浪猛冲，钓线绷紧如琴弦，疲惫老渔夫双脚抵紧船舷誓死不放",
+          "words": [
+            {
+              "word": "surge",
+              "cn": "汹涌向前；浪涛；激增"
+            },
+            {
+              "word": "plunge",
+              "cn": "猛冲；骤降；扎入"
+            },
+            {
+              "word": "taut",
+              "cn": "绷紧的；拉紧的"
+            },
+            {
+              "word": "brace",
+              "cn": "撑住；抵紧；做好准备"
+            },
+            {
+              "word": "stubborn",
+              "cn": "倔强的；顽固的"
+            },
+            {
+              "word": "weary",
+              "cn": "疲惫的；厌倦的"
+            },
+            {
+              "word": "resolve",
+              "cn": "决心；解决"
+            }
+          ]
+        },
+        {
+          "id": "oms-004",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 04",
+          "episode": 4,
+          "title": "枯瘦老渔夫的勋章",
+          "visualCue": "烈日晒出满脸深皱纹与日晒斑的老渔夫亮出布满绳疤的双手，眼神毫不服输",
+          "words": [
+            {
+              "word": "gaunt",
+              "cn": "瘦削的；憔悴的"
+            },
+            {
+              "word": "weathered",
+              "cn": "饱经风霜的；风化的"
+            },
+            {
+              "word": "wrinkle",
+              "cn": "皱纹；起皱"
+            },
+            {
+              "word": "callus",
+              "cn": "老茧；硬皮"
+            },
+            {
+              "word": "blotch",
+              "cn": "斑点；污迹"
+            },
+            {
+              "word": "crease",
+              "cn": "折痕；深皱纹"
+            },
+            {
+              "word": "undefeated",
+              "cn": "未被打败的；不屈的"
+            }
+          ]
+        },
+        {
+          "id": "oms-005",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 05",
+          "episode": 5,
+          "title": "补丁风帆似败旗",
+          "visualCue": "打满面粉袋补丁的破旧帆布卷在桅杆上，像一面滑稽的战败锦旗迎风飘扬",
+          "words": [
+            {
+              "word": "tattered",
+              "cn": "破烂的；衣衫褴褛的"
+            },
+            {
+              "word": "stitch",
+              "cn": "缝补；针脚"
+            },
+            {
+              "word": "furl",
+              "cn": "卷起（旗帜、风帆）"
+            },
+            {
+              "word": "canvas",
+              "cn": "帆布；画布"
+            },
+            {
+              "word": "spar",
+              "cn": "船桅；圆木帆桁"
+            },
+            {
+              "word": "pennant",
+              "cn": "三角长旗；锦旗"
+            },
+            {
+              "word": "defeat",
+              "cn": "失败；击败"
+            }
+          ]
+        },
+        {
+          "id": "oms-006",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 06",
+          "episode": 6,
+          "title": "小徒弟的忠心护送",
+          "visualCue": "忠心小徒弟帮老头背渔具跑腿，满怀感激与依恋护送师傅回村",
+          "words": [
+            {
+              "word": "apprentice",
+              "cn": "学徒；徒弟"
+            },
+            {
+              "word": "faithful",
+              "cn": "忠实的；守信的"
+            },
+            {
+              "word": "devotion",
+              "cn": "挚爱；奉献；忠诚"
+            },
+            {
+              "word": "escort",
+              "cn": "护送；陪同"
+            },
+            {
+              "word": "errand",
+              "cn": "差事；跑腿"
+            },
+            {
+              "word": "gratitude",
+              "cn": "感激；谢意"
+            },
+            {
+              "word": "affection",
+              "cn": "喜爱；深厚感情"
+            }
+          ]
+        },
+        {
+          "id": "oms-007",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 07",
+          "episode": 7,
+          "title": "简陋草棚的体面晚饭",
+          "visualCue": "空荡简陋的棕榈叶草棚里，老渔夫吹牛说锅里有黄米饭，端出清汤仍好客体面",
+          "words": [
+            {
+              "word": "shack",
+              "cn": "简陋小屋；棚屋"
+            },
+            {
+              "word": "humble",
+              "cn": "简陋的；谦逊的"
+            },
+            {
+              "word": "scanty",
+              "cn": "微薄的；稀少的"
+            },
+            {
+              "word": "pantry",
+              "cn": "食品储藏柜"
+            },
+            {
+              "word": "stew",
+              "cn": "炖菜；浓汤"
+            },
+            {
+              "word": "fiction",
+              "cn": "虚构；编造的故事"
+            },
+            {
+              "word": "hospitality",
+              "cn": "好客；殷勤款待"
+            }
+          ]
+        },
+        {
+          "id": "oms-008",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 08",
+          "episode": 8,
+          "title": "码头露台的冷嘲热讽",
+          "visualCue": "海边酒馆里年轻渔夫炫耀大鱼，对空手而归的老头嘲讽挖苦，老人淡然置之",
+          "words": [
+            {
+              "word": "tavern",
+              "cn": "酒馆；小客栈"
+            },
+            {
+              "word": "taunt",
+              "cn": "嘲讽；讥笑"
+            },
+            {
+              "word": "scorn",
+              "cn": "轻蔑；鄙视"
+            },
+            {
+              "word": "ridicule",
+              "cn": "奚落；嘲弄"
+            },
+            {
+              "word": "brag",
+              "cn": "吹嘘；自夸"
+            },
+            {
+              "word": "envious",
+              "cn": "嫉妒的；羡慕的"
+            },
+            {
+              "word": "aloof",
+              "cn": "冷淡的；超然疏离的"
+            }
+          ]
+        },
+        {
+          "id": "oms-009",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 09",
+          "episode": 9,
+          "title": "旧报纸上的棒球传奇",
+          "visualCue": "一老一少捧着皱巴巴的体育报大聊联赛冠军与偶像劲敌，兴奋得手舞足蹈",
+          "words": [
+            {
+              "word": "headline",
+              "cn": "大字标题；头条新闻"
+            },
+            {
+              "word": "league",
+              "cn": "联盟；联赛"
+            },
+            {
+              "word": "champion",
+              "cn": "冠军；捍卫者"
+            },
+            {
+              "word": "triumph",
+              "cn": "重大胜利；凯旋"
+            },
+            {
+              "word": "idol",
+              "cn": "偶像；崇拜对象"
+            },
+            {
+              "word": "rival",
+              "cn": "竞争对手；敌手"
+            },
+            {
+              "word": "renown",
+              "cn": "盛名；声望"
+            }
+          ]
+        },
+        {
+          "id": "oms-010",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 10",
+          "episode": 10,
+          "title": "忘年之交的暖心打趣",
+          "visualCue": "老渔夫与少年互相调侃打气，谦虚真诚地安慰彼此，情谊胜过亲人",
+          "words": [
+            {
+              "word": "comrade",
+              "cn": "伙伴；战友"
+            },
+            {
+              "word": "quip",
+              "cn": "妙语打趣；俏皮话"
+            },
+            {
+              "word": "modest",
+              "cn": "谦虚的；适度的"
+            },
+            {
+              "word": "sincere",
+              "cn": "真诚的；诚挚的"
+            },
+            {
+              "word": "console",
+              "cn": "安慰；抚慰"
+            },
+            {
+              "word": "reassure",
+              "cn": "使安心；打消疑虑"
+            },
+            {
+              "word": "kinship",
+              "cn": "亲密关系；血缘情谊"
+            }
+          ]
+        },
+        {
+          "id": "oms-011",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 11",
+          "episode": 11,
+          "title": "黎明前整备全套渔具",
+          "visualCue": "昏暗油灯下老人把粗绳盘成整齐线圈，仔细拼接麻绳、擦亮鱼叉与船桨",
+          "words": [
+            {
+              "word": "coil",
+              "cn": "盘绕；线圈"
+            },
+            {
+              "word": "splice",
+              "cn": "绞接；拼接绳索"
+            },
+            {
+              "word": "twine",
+              "cn": "麻绳；搓合的细绳"
+            },
+            {
+              "word": "harpoon",
+              "cn": "鱼叉；标枪"
+            },
+            {
+              "word": "gaff",
+              "cn": "大鱼钩；带钩长杆"
+            },
+            {
+              "word": "oar",
+              "cn": "船桨；橹"
+            },
+            {
+              "word": "stern",
+              "cn": "船尾；严厉的"
+            }
+          ]
+        },
+        {
+          "id": "oms-012",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 12",
+          "episode": 12,
+          "title": "潮冷晨雾笼罩渔港",
+          "visualCue": "薄雾弥漫的码头微风湿冷，老渔夫拉起铁锚推船离开摇晃的木栈桥",
+          "words": [
+            {
+              "word": "chilly",
+              "cn": "阴冷的；微寒的"
+            },
+            {
+              "word": "breeze",
+              "cn": "微风；和风"
+            },
+            {
+              "word": "briny",
+              "cn": "咸湿的；含盐的"
+            },
+            {
+              "word": "harbor",
+              "cn": "港口；港湾"
+            },
+            {
+              "word": "pier",
+              "cn": "码头；栈桥"
+            },
+            {
+              "word": "anchor",
+              "cn": "锚；抛锚"
+            },
+            {
+              "word": "shudder",
+              "cn": "战栗；发抖"
+            }
+          ]
+        },
+        {
+          "id": "oms-013",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 13",
+          "episode": 13,
+          "title": "有节奏地划离海岸",
+          "visualCue": "双桨有节拍地划开涟漪，船尾拖出银白尾流，海岸渐渐后退只剩宁静独处",
+          "words": [
+            {
+              "word": "rhythmic",
+              "cn": "有节奏的；合拍的"
+            },
+            {
+              "word": "paddle",
+              "cn": "短桨；划水"
+            },
+            {
+              "word": "ripple",
+              "cn": "涟漪；细浪"
+            },
+            {
+              "word": "outward",
+              "cn": "向外海的；离岸的"
+            },
+            {
+              "word": "recede",
+              "cn": "后退；逐渐远去"
+            },
+            {
+              "word": "solitude",
+              "cn": "独处；孤独"
+            },
+            {
+              "word": "depart",
+              "cn": "出发；启程"
+            }
+          ]
+        },
+        {
+          "id": "oms-014",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 14",
+          "episode": 14,
+          "title": "告别崖岸微弱灯火",
+          "visualCue": "悬崖上的渔村灯笼在黑夜里摇曳暗淡，勾勒出模糊剪影，孤舟正式启航",
+          "words": [
+            {
+              "word": "cliff",
+              "cn": "悬崖；峭壁"
+            },
+            {
+              "word": "lantern",
+              "cn": "灯笼；提灯"
+            },
+            {
+              "word": "flicker",
+              "cn": "闪烁；摇曳"
+            },
+            {
+              "word": "silhouette",
+              "cn": "剪影；轮廓"
+            },
+            {
+              "word": "farewell",
+              "cn": "告别；辞别"
+            },
+            {
+              "word": "embark",
+              "cn": "启程；登船；着手"
+            },
+            {
+              "word": "distant",
+              "cn": "遥远的；疏远的"
+            }
+          ]
+        },
+        {
+          "id": "oms-015",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 15",
+          "episode": 15,
+          "title": "琥珀朝霞铺满辽阔海面",
+          "visualCue": "绯红与琥珀色霞光铺满辽阔宁静的海面，浪尖泛起细碎金光",
+          "words": [
+            {
+              "word": "daybreak",
+              "cn": "破晓；黎明"
+            },
+            {
+              "word": "crimson",
+              "cn": "深红色；绯红"
+            },
+            {
+              "word": "amber",
+              "cn": "琥珀色；琥珀"
+            },
+            {
+              "word": "shimmer",
+              "cn": "微光闪烁；波光粼粼"
+            },
+            {
+              "word": "expanse",
+              "cn": "广阔区域；辽阔海面"
+            },
+            {
+              "word": "serene",
+              "cn": "安详的；澄澈平静的"
+            },
+            {
+              "word": "radiance",
+              "cn": "光辉；容光焕发"
+            }
+          ]
+        },
+        {
+          "id": "oms-016",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 16",
+          "episode": 16,
+          "title": "脆弱飞鱼与优雅海燕",
+          "visualCue": "纤弱海燕贴浪悬停滑翔，受惊飞鱼擦过水面优雅疾飞逃生",
+          "words": [
+            {
+              "word": "delicate",
+              "cn": "纤弱的；精致的"
+            },
+            {
+              "word": "fragile",
+              "cn": "脆弱的；易碎的"
+            },
+            {
+              "word": "skim",
+              "cn": "掠过；擦过水面"
+            },
+            {
+              "word": "flit",
+              "cn": "轻快飞掠；掠过"
+            },
+            {
+              "word": "glide",
+              "cn": "滑行；滑翔"
+            },
+            {
+              "word": "graceful",
+              "cn": "优雅的；优美的"
+            },
+            {
+              "word": "lithe",
+              "cn": "轻盈敏捷的"
+            }
+          ]
+        },
+        {
+          "id": "oms-017",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 17",
+          "episode": 17,
+          "title": "稳掌航向破浪直行",
+          "visualCue": "小艇船首笔直切浪，老船长凭罗盘与龙骨稳稳掌舵导航不偏一寸",
+          "words": [
+            {
+              "word": "compass",
+              "cn": "罗盘；指南针"
+            },
+            {
+              "word": "helm",
+              "cn": "船舵；掌舵"
+            },
+            {
+              "word": "navigate",
+              "cn": "航行；导航"
+            },
+            {
+              "word": "vessel",
+              "cn": "船只；器皿"
+            },
+            {
+              "word": "prow",
+              "cn": "船首；船头"
+            },
+            {
+              "word": "keel",
+              "cn": "船底龙骨"
+            },
+            {
+              "word": "steady",
+              "cn": "稳定的；沉稳的"
+            }
+          ]
+        },
+        {
+          "id": "oms-018",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 18",
+          "episode": 18,
+          "title": "驶入无垠靛蓝深渊",
+          "visualCue": "海色由浅绿突变为无边靛蓝深渊，深邃神秘的海洋国度在船底展开",
+          "words": [
+            {
+              "word": "indigo",
+              "cn": "靛蓝色；深蓝"
+            },
+            {
+              "word": "abyss",
+              "cn": "深渊；无底洞"
+            },
+            {
+              "word": "profound",
+              "cn": "深邃的；深刻的"
+            },
+            {
+              "word": "fathomless",
+              "cn": "深不可测的"
+            },
+            {
+              "word": "boundless",
+              "cn": "无边无际的"
+            },
+            {
+              "word": "realm",
+              "cn": "领域；王国"
+            },
+            {
+              "word": "mystery",
+              "cn": "奥秘；神秘事物"
+            }
+          ]
+        },
+        {
+          "id": "oms-019",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 19",
+          "episode": 19,
+          "title": "孤舟冒险凭直觉远航",
+          "visualCue": "老渔夫甩开其他谨小慎微的渔船独自冒险远航，全凭敏锐直觉押注好运",
+          "words": [
+            {
+              "word": "solitary",
+              "cn": "独自的；孤寂的"
+            },
+            {
+              "word": "venture",
+              "cn": "冒险前行；大胆尝试"
+            },
+            {
+              "word": "reckless",
+              "cn": "鲁莽的；不顾后果的"
+            },
+            {
+              "word": "prudent",
+              "cn": "谨慎的；精明的"
+            },
+            {
+              "word": "instinct",
+              "cn": "本能；天性"
+            },
+            {
+              "word": "intuition",
+              "cn": "直觉；直觉力"
+            },
+            {
+              "word": "fortune",
+              "cn": "运气；命运；财富"
+            }
+          ]
+        },
+        {
+          "id": "oms-020",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 20",
+          "episode": 20,
+          "title": "盐霜铜肤的坚韧老兵",
+          "visualCue": "咸海水在老人古铜色皮肤上结出白盐霜，他眯眼迎光，满身坚韧筋骨如钢铁",
+          "words": [
+            {
+              "word": "brine",
+              "cn": "咸海水；盐水"
+            },
+            {
+              "word": "squint",
+              "cn": "眯着眼看"
+            },
+            {
+              "word": "bronze",
+              "cn": "古铜色；青铜"
+            },
+            {
+              "word": "sinew",
+              "cn": "肌腱；筋骨；力量"
+            },
+            {
+              "word": "resilient",
+              "cn": "有韧性的；能迅速恢复的"
+            },
+            {
+              "word": "stalwart",
+              "cn": "健壮的；坚定的"
+            },
+            {
+              "word": "rugged",
+              "cn": "粗犷的；坚固粗糙的"
+            }
+          ]
+        },
+        {
+          "id": "oms-021",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 21",
+          "episode": 21,
+          "title": "浪峰浪谷间的摇摆平衡",
+          "visualCue": "轻盈小艇在浪峰与浪谷间左摇右晃猛然倾斜，老人像不倒翁一样稳住平衡",
+          "words": [
+            {
+              "word": "buoyant",
+              "cn": "有浮力的；轻快乐观的"
+            },
+            {
+              "word": "crest",
+              "cn": "浪峰；顶峰"
+            },
+            {
+              "word": "trough",
+              "cn": "浪谷；水槽"
+            },
+            {
+              "word": "sway",
+              "cn": "摇摆；晃动"
+            },
+            {
+              "word": "lurch",
+              "cn": "突然倾斜；蹒跚"
+            },
+            {
+              "word": "capsize",
+              "cn": "倾覆；翻船"
+            },
+            {
+              "word": "equilibrium",
+              "cn": "平衡；均衡状态"
+            }
+          ]
+        },
+        {
+          "id": "oms-022",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 22",
+          "episode": 22,
+          "title": "老海员的信念与吉兆",
+          "visualCue": "老人不信倒霉迷信，把海鸟盘旋当作吉兆，怀着笃定信念坚持第八十五天出海",
+          "words": [
+            {
+              "word": "superstition",
+              "cn": "迷信；盲信"
+            },
+            {
+              "word": "omen",
+              "cn": "预兆；征兆"
+            },
+            {
+              "word": "destiny",
+              "cn": "命运；天命"
+            },
+            {
+              "word": "ritual",
+              "cn": "仪式；惯例"
+            },
+            {
+              "word": "faith",
+              "cn": "信念；信任"
+            },
+            {
+              "word": "persist",
+              "cn": "坚持；执着持续"
+            },
+            {
+              "word": "perseverance",
+              "cn": "毅力；不屈不挠"
+            }
+          ]
+        },
+        {
+          "id": "oms-023",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 23",
+          "episode": 23,
+          "title": "升帆借风疾驰外海",
+          "visualCue": "清冽阵风鼓满高高升起的船帆，拉紧索具、推动船舵，小艇箭一般冲向外海",
+          "words": [
+            {
+              "word": "billow",
+              "cn": "鼓起；翻腾的巨浪"
+            },
+            {
+              "word": "draft",
+              "cn": "气流；风势"
+            },
+            {
+              "word": "hoist",
+              "cn": "升起；吊起"
+            },
+            {
+              "word": "rigging",
+              "cn": "船帆索具"
+            },
+            {
+              "word": "rudder",
+              "cn": "船舵；方向舵"
+            },
+            {
+              "word": "brisk",
+              "cn": "轻快的；清冽的"
+            },
+            {
+              "word": "impel",
+              "cn": "推动；驱使前进"
+            }
+          ]
+        },
+        {
+          "id": "oms-024",
+          "batch": "batch1",
+          "chapter": "第一幕 · 破晓启航",
+          "rime": "EP 24",
+          "episode": 24,
+          "title": "闯入富饶的墨西哥湾流",
+          "visualCue": "小艇跨过海流分界线，进入漩涡翻涌、鱼群丰饶的暖流渔场，前景一片大好",
+          "words": [
+            {
+              "word": "gulf",
+              "cn": "海湾；鸿沟"
+            },
+            {
+              "word": "boundary",
+              "cn": "边界；分界线"
+            },
+            {
+              "word": "swirl",
+              "cn": "打旋；漩涡"
+            },
+            {
+              "word": "eddy",
+              "cn": "小漩涡；逆流"
+            },
+            {
+              "word": "fertile",
+              "cn": "富饶的；肥沃的"
+            },
+            {
+              "word": "abundant",
+              "cn": "丰富的；充裕的"
+            },
+            {
+              "word": "promising",
+              "cn": "大有希望的；前景光明的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "batch2",
+      "act": 2,
+      "chapter": "第二幕 · 深海下饵",
+      "theme": "深海下饵等待",
+      "familyRange": "oms-025..oms-048",
+      "familyCount": 24,
+      "wordCount": 168,
+      "families": [
+        {
+          "id": "oms-025",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 25",
+          "episode": 25,
+          "title": "精准布线垂落深海",
+          "visualCue": "老人像钟表匠一样精准把四根钓线垂直对齐，重坠笔直下坠，松紧调得恰到好处",
+          "words": [
+            {
+              "word": "precise",
+              "cn": "精确的；精准的"
+            },
+            {
+              "word": "suspend",
+              "cn": "悬挂；悬浮；暂停"
+            },
+            {
+              "word": "depth",
+              "cn": "深度；深处"
+            },
+            {
+              "word": "plummet",
+              "cn": "垂直落下；暴跌"
+            },
+            {
+              "word": "slack",
+              "cn": "松弛的；懈怠的"
+            },
+            {
+              "word": "vertical",
+              "cn": "垂直的；竖直的"
+            },
+            {
+              "word": "align",
+              "cn": "对齐；排成一线"
+            }
+          ]
+        },
+        {
+          "id": "oms-026",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 26",
+          "episode": 26,
+          "title": "巧藏鱼钩香气诱敌",
+          "visualCue": "把带倒刺的鱼钩狡黠藏进鲜美沙丁鱼腹中，散发浓香诱惑深海大鱼上钩",
+          "words": [
+            {
+              "word": "skewer",
+              "cn": "串起；烤肉签"
+            },
+            {
+              "word": "barb",
+              "cn": "倒刺；尖刻的话"
+            },
+            {
+              "word": "conceal",
+              "cn": "隐藏；隐瞒"
+            },
+            {
+              "word": "aroma",
+              "cn": "香气；芳味"
+            },
+            {
+              "word": "tempt",
+              "cn": "诱惑；吸引"
+            },
+            {
+              "word": "entice",
+              "cn": "诱使；怂恿"
+            },
+            {
+              "word": "cunning",
+              "cn": "狡猾的；精巧的"
+            }
+          ]
+        },
+        {
+          "id": "oms-027",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 27",
+          "episode": 27,
+          "title": "险恶绚丽的毒水母",
+          "visualCue": "半透明虹彩球状水母拖着致命毒丝飘过船舷，外表迷人却暗藏剧痛毒刺",
+          "words": [
+            {
+              "word": "translucent",
+              "cn": "半透明的"
+            },
+            {
+              "word": "venom",
+              "cn": "毒液；恶意"
+            },
+            {
+              "word": "filament",
+              "cn": "细丝；丝状物"
+            },
+            {
+              "word": "bulbous",
+              "cn": "球茎状的；圆鼓鼓的"
+            },
+            {
+              "word": "iridescent",
+              "cn": "色彩斑斓的；闪虹彩的"
+            },
+            {
+              "word": "treacherous",
+              "cn": "暗藏危险的；背叛的"
+            },
+            {
+              "word": "potent",
+              "cn": "强效的；猛烈的"
+            }
+          ]
+        },
+        {
+          "id": "oms-028",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 28",
+          "episode": 28,
+          "title": "百毒不侵的贪吃海龟",
+          "visualCue": "背着厚硬龟甲的笨重大海龟免疫毒素，像吃果冻般嘎吱大嚼水母",
+          "words": [
+            {
+              "word": "carapace",
+              "cn": "龟壳；甲壳"
+            },
+            {
+              "word": "devour",
+              "cn": "狼吞虎咽；吞噬"
+            },
+            {
+              "word": "munch",
+              "cn": "大声咀嚼"
+            },
+            {
+              "word": "immune",
+              "cn": "免疫的；不受影响的"
+            },
+            {
+              "word": "clumsy",
+              "cn": "笨拙的；笨手笨脚的"
+            },
+            {
+              "word": "ponderous",
+              "cn": "沉重缓慢的；笨重的"
+            },
+            {
+              "word": "feast",
+              "cn": "盛宴；尽情享用"
+            }
+          ]
+        },
+        {
+          "id": "oms-029",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 29",
+          "episode": 29,
+          "title": "军舰鸟俯冲当侦察兵",
+          "visualCue": "黑羽军舰鸟瞪着敏锐利眼俯冲盘旋，伸出利爪抓捕猎物，宛如给渔夫招手指路",
+          "words": [
+            {
+              "word": "swoop",
+              "cn": "俯冲；猛扑"
+            },
+            {
+              "word": "astute",
+              "cn": "敏锐的；精明的"
+            },
+            {
+              "word": "prey",
+              "cn": "猎物；捕食"
+            },
+            {
+              "word": "scout",
+              "cn": "侦察；侦察兵"
+            },
+            {
+              "word": "beckon",
+              "cn": "招手示意；吸引"
+            },
+            {
+              "word": "talon",
+              "cn": "猛禽的利爪"
+            },
+            {
+              "word": "wheel",
+              "cn": "盘旋；回旋飞行"
+            }
+          ]
+        },
+        {
+          "id": "oms-030",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 30",
+          "episode": 30,
+          "title": "沸腾鱼群上演大追逐",
+          "visualCue": "密集鱼群把海面搅得白沫翻涌，受惊小鱼四散奔逃，捕食者疯狂追逐",
+          "words": [
+            {
+              "word": "shoal",
+              "cn": "鱼群；浅滩"
+            },
+            {
+              "word": "frenzy",
+              "cn": "狂乱；暴怒狂热"
+            },
+            {
+              "word": "churn",
+              "cn": "剧烈搅动；翻腾"
+            },
+            {
+              "word": "splash",
+              "cn": "溅起水花；泼溅"
+            },
+            {
+              "word": "scatter",
+              "cn": "驱散；四散奔逃"
+            },
+            {
+              "word": "pursue",
+              "cn": "追逐；追求"
+            },
+            {
+              "word": "frantic",
+              "cn": "慌乱的；发狂似的"
+            }
+          ]
+        },
+        {
+          "id": "oms-031",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 31",
+          "episode": 31,
+          "title": "翡翠鬼头刀凌空闪耀",
+          "visualCue": "翠绿泛金属光泽的鲯鳅鱼跃出水面，拖出鲜艳光带，动作迅猛矫健",
+          "words": [
+            {
+              "word": "emerald",
+              "cn": "翡翠绿；祖母绿"
+            },
+            {
+              "word": "luster",
+              "cn": "光泽；光彩"
+            },
+            {
+              "word": "vivid",
+              "cn": "鲜艳的；生动的"
+            },
+            {
+              "word": "metallic",
+              "cn": "金属般的；含金属的"
+            },
+            {
+              "word": "streak",
+              "cn": "条纹；疾驰"
+            },
+            {
+              "word": "rapid",
+              "cn": "迅猛的；快速的"
+            },
+            {
+              "word": "dazzle",
+              "cn": "使目眩；耀眼"
+            }
+          ]
+        },
+        {
+          "id": "oms-032",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 32",
+          "episode": 32,
+          "title": "速钓金枪鱼备干粮",
+          "visualCue": "钓线微抽，老人猛地一拽把颤抖活蹦的小金枪拖上甲板，准备留作营养口粮",
+          "words": [
+            {
+              "word": "twitch",
+              "cn": "抽动；猛拉一下"
+            },
+            {
+              "word": "yank",
+              "cn": "猛拉；用力一拽"
+            },
+            {
+              "word": "haul",
+              "cn": "用力拖拉；捕获量"
+            },
+            {
+              "word": "flop",
+              "cn": "扑通倒下；拍打"
+            },
+            {
+              "word": "dart",
+              "cn": "疾窜；猛然一动"
+            },
+            {
+              "word": "gunwale",
+              "cn": "船舷上缘"
+            },
+            {
+              "word": "nourish",
+              "cn": "滋养；提供营养"
+            }
+          ]
+        },
+        {
+          "id": "oms-033",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 33",
+          "episode": 33,
+          "title": "烈日炙烤无处躲藏",
+          "visualCue": "炽热太阳刺眼灼烤着无遮无挡的小船，老人唇干舌燥大汗淋漓",
+          "words": [
+            {
+              "word": "scorch",
+              "cn": "炙烤；烤焦"
+            },
+            {
+              "word": "glare",
+              "cn": "刺眼强光；怒视"
+            },
+            {
+              "word": "radiant",
+              "cn": "光芒四射的；容光焕发的"
+            },
+            {
+              "word": "blaze",
+              "cn": "熊熊燃烧；烈焰"
+            },
+            {
+              "word": "parch",
+              "cn": "使干枯；使极度口渴"
+            },
+            {
+              "word": "shelter",
+              "cn": "遮蔽处；庇护"
+            },
+            {
+              "word": "swelter",
+              "cn": "闷热难耐；酷热"
+            }
+          ]
+        },
+        {
+          "id": "oms-034",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 34",
+          "episode": 34,
+          "title": "酷暑静默中的守望",
+          "visualCue": "漫长单调的午间沉寂里，时间仿佛徘徊不动，老人安之若素地守望钓竿",
+          "words": [
+            {
+              "word": "patience",
+              "cn": "耐心；忍耐力"
+            },
+            {
+              "word": "vigil",
+              "cn": "守望；彻夜值守"
+            },
+            {
+              "word": "idle",
+              "cn": "闲置的；无所事事的"
+            },
+            {
+              "word": "monotonous",
+              "cn": "单调乏味的"
+            },
+            {
+              "word": "silence",
+              "cn": "寂静；沉寂"
+            },
+            {
+              "word": "stillness",
+              "cn": "静止；宁静"
+            },
+            {
+              "word": "linger",
+              "cn": "徘徊；久留不散"
+            }
+          ]
+        },
+        {
+          "id": "oms-035",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 35",
+          "episode": 35,
+          "title": "绿色浮标细微颤动",
+          "visualCue": "绑在船舷的绿树枝浮标突然微妙一点一沉，老人警觉绷神经屏息期待",
+          "words": [
+            {
+              "word": "twig",
+              "cn": "细树枝；嫩枝"
+            },
+            {
+              "word": "subtle",
+              "cn": "微妙的；不易察觉的"
+            },
+            {
+              "word": "tremor",
+              "cn": "轻微震动；颤栗"
+            },
+            {
+              "word": "alert",
+              "cn": "警觉的；机警的"
+            },
+            {
+              "word": "anticipate",
+              "cn": "预料；满怀期待"
+            },
+            {
+              "word": "token",
+              "cn": "征兆；标志"
+            },
+            {
+              "word": "observant",
+              "cn": "敏锐留神的；善于观察的"
+            }
+          ]
+        },
+        {
+          "id": "oms-036",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 36",
+          "episode": 36,
+          "title": "高耸积云如冰山华盖",
+          "visualCue": "远方高耸洁白的积云像雪山峰顶撑起天幕，湿热薄雾里老人静静观测天象",
+          "words": [
+            {
+              "word": "cumulus",
+              "cn": "积云"
+            },
+            {
+              "word": "lofty",
+              "cn": "高耸的；崇高的"
+            },
+            {
+              "word": "summit",
+              "cn": "顶峰；最高点"
+            },
+            {
+              "word": "forecast",
+              "cn": "预测；预报"
+            },
+            {
+              "word": "humid",
+              "cn": "潮湿闷热的"
+            },
+            {
+              "word": "haze",
+              "cn": "薄雾；烟霞"
+            },
+            {
+              "word": "canopy",
+              "cn": "华盖；天幕"
+            }
+          ]
+        },
+        {
+          "id": "oms-037",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 37",
+          "episode": 37,
+          "title": "海藻丛里的微型庇护所",
+          "visualCue": "纠结成团的金色马尾藻漂在浪间，成为伪装小虾繁衍生息的安全避难所",
+          "words": [
+            {
+              "word": "tangle",
+              "cn": "纠缠；混乱一团"
+            },
+            {
+              "word": "cluster",
+              "cn": "簇；群集"
+            },
+            {
+              "word": "refuge",
+              "cn": "避难所；庇护"
+            },
+            {
+              "word": "thrive",
+              "cn": "茁壮成长；繁荣"
+            },
+            {
+              "word": "camouflage",
+              "cn": "伪装；保护色"
+            },
+            {
+              "word": "miniature",
+              "cn": "微型的；缩影"
+            },
+            {
+              "word": "habitat",
+              "cn": "栖息地；生存环境"
+            }
+          ]
+        },
+        {
+          "id": "oms-038",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 38",
+          "episode": 38,
+          "title": "深渊之下的隐形巨影",
+          "visualCue": "幽暗船底深处潜伏着幽灵般庞大的巨兽，虽看不见却能敏锐感知它的存在",
+          "words": [
+            {
+              "word": "lurk",
+              "cn": "潜伏；埋伏"
+            },
+            {
+              "word": "beneath",
+              "cn": "在……下方"
+            },
+            {
+              "word": "specter",
+              "cn": "幽灵；鬼影"
+            },
+            {
+              "word": "colossal",
+              "cn": "极其庞大的；巨大的"
+            },
+            {
+              "word": "invisible",
+              "cn": "看不见的；无形的"
+            },
+            {
+              "word": "discern",
+              "cn": "辨别；敏锐察觉"
+            },
+            {
+              "word": "presence",
+              "cn": "存在；在场"
+            }
+          ]
+        },
+        {
+          "id": "oms-039",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 39",
+          "episode": 39,
+          "title": "小心翼翼的试探轻啄",
+          "visualCue": "海底巨物谨慎迟疑地轻咬诱饵，老人屏住脉搏在悬念中温柔轻哄它吞钩",
+          "words": [
+            {
+              "word": "nibble",
+              "cn": "小口咬；轻啄"
+            },
+            {
+              "word": "tentative",
+              "cn": "试探性的；犹豫的"
+            },
+            {
+              "word": "cautious",
+              "cn": "谨慎的；小心的"
+            },
+            {
+              "word": "hesitate",
+              "cn": "犹豫；迟疑"
+            },
+            {
+              "word": "pulse",
+              "cn": "脉搏；搏动"
+            },
+            {
+              "word": "suspense",
+              "cn": "悬念；紧张不安"
+            },
+            {
+              "word": "coax",
+              "cn": "轻哄；耐心诱导"
+            }
+          ]
+        },
+        {
+          "id": "oms-040",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 40",
+          "episode": 40,
+          "title": "克制从容的放线策略",
+          "visualCue": "面对巨物吞饵，老渔夫展现惊人自制力与从容气度，循序渐进放线不急不躁",
+          "words": [
+            {
+              "word": "yield",
+              "cn": "让步；屈服；产出"
+            },
+            {
+              "word": "gradual",
+              "cn": "逐渐的；渐进的"
+            },
+            {
+              "word": "concede",
+              "cn": "让步；承认"
+            },
+            {
+              "word": "prolong",
+              "cn": "延长；拉长"
+            },
+            {
+              "word": "strategy",
+              "cn": "策略；谋略"
+            },
+            {
+              "word": "poise",
+              "cn": "泰然自若；平衡姿态"
+            },
+            {
+              "word": "restraint",
+              "cn": "克制；约束"
+            }
+          ]
+        },
+        {
+          "id": "oms-041",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 41",
+          "episode": 41,
+          "title": "沉重一震确凿无疑",
+          "visualCue": "钓绳陡然传来如山岳般的分量与剧烈震动，老人笃定下面是个庞然大物",
+          "words": [
+            {
+              "word": "heft",
+              "cn": "重量；掂量分量"
+            },
+            {
+              "word": "substantial",
+              "cn": "相当大的；实质的"
+            },
+            {
+              "word": "thud",
+              "cn": "沉重闷响；重击"
+            },
+            {
+              "word": "gravity",
+              "cn": "重力；严肃性"
+            },
+            {
+              "word": "unmistakable",
+              "cn": "毫无疑问的；确凿的"
+            },
+            {
+              "word": "immense",
+              "cn": "巨大的；广大的"
+            },
+            {
+              "word": "decisive",
+              "cn": "决定性的；果断的"
+            }
+          ]
+        },
+        {
+          "id": "oms-042",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 42",
+          "episode": 42,
+          "title": "果断扬手深深刺钩",
+          "visualCue": "时机已到！老人双手齐发猛抽猛刺，让钢钩深深嵌入牢牢卡死在巨鱼嘴里",
+          "words": [
+            {
+              "word": "jerk",
+              "cn": "猛拉；急推"
+            },
+            {
+              "word": "thrust",
+              "cn": "猛刺；用力推"
+            },
+            {
+              "word": "embed",
+              "cn": "嵌入；深深扎入"
+            },
+            {
+              "word": "lodge",
+              "cn": "卡住；固定在；寄宿"
+            },
+            {
+              "word": "grip",
+              "cn": "紧握；抓牢"
+            },
+            {
+              "word": "secure",
+              "cn": "牢固的；固定住"
+            },
+            {
+              "word": "clench",
+              "cn": "紧咬；攥紧"
+            }
+          ]
+        },
+        {
+          "id": "oms-043",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 43",
+          "episode": 43,
+          "title": "急拴备用绳防断线",
+          "visualCue": "眼看主绳飞速绷直，老人手脚麻利打结系紧备用绳圈，加固防线留足后手",
+          "words": [
+            {
+              "word": "auxiliary",
+              "cn": "备用的；辅助的"
+            },
+            {
+              "word": "tether",
+              "cn": "拴绳；系牢"
+            },
+            {
+              "word": "fasten",
+              "cn": "系紧；扣牢"
+            },
+            {
+              "word": "reinforce",
+              "cn": "加固；增强"
+            },
+            {
+              "word": "reserve",
+              "cn": "储备；备用物"
+            },
+            {
+              "word": "knot",
+              "cn": "绳结；打结系牢"
+            },
+            {
+              "word": "nimble",
+              "cn": "灵巧的；敏捷的"
+            }
+          ]
+        },
+        {
+          "id": "oms-044",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 44",
+          "episode": 44,
+          "title": "巨鱼拖船势不可挡",
+          "visualCue": "看不见的巨兽拖着小艇犁开一道笔直水沟，势不可挡地持续向正北稳步前行",
+          "words": [
+            {
+              "word": "drag",
+              "cn": "拖拽；吃力拉动"
+            },
+            {
+              "word": "relentless",
+              "cn": "无情的；持续不懈的"
+            },
+            {
+              "word": "inexorable",
+              "cn": "势不可挡的；不可阻挡的"
+            },
+            {
+              "word": "onward",
+              "cn": "向前；前进地"
+            },
+            {
+              "word": "furrow",
+              "cn": "犁沟；船尾划出的水痕"
+            },
+            {
+              "word": "momentum",
+              "cn": "动量；冲势"
+            },
+            {
+              "word": "unyielding",
+              "cn": "不屈的；毫不退让的"
+            }
+          ]
+        },
+        {
+          "id": "oms-045",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 45",
+          "episode": 45,
+          "title": "僵持不下的深海决斗",
+          "visualCue": "一人一鱼隔着百米深水陷入势均力敌的僵局，紧张感如弓弦越拉越满",
+          "words": [
+            {
+              "word": "adversary",
+              "cn": "对手；劲敌"
+            },
+            {
+              "word": "duel",
+              "cn": "决斗；激烈较量"
+            },
+            {
+              "word": "contest",
+              "cn": "竞赛；争夺"
+            },
+            {
+              "word": "stalemate",
+              "cn": "僵局；势均力敌"
+            },
+            {
+              "word": "tension",
+              "cn": "紧张；拉力"
+            },
+            {
+              "word": "deadlock",
+              "cn": "僵持；死局"
+            },
+            {
+              "word": "equal",
+              "cn": "旗鼓相当的；平等的"
+            }
+          ]
+        },
+        {
+          "id": "oms-046",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 46",
+          "episode": 46,
+          "title": "午后骤风掀白浪",
+          "visualCue": "突如其来的海上骤风把浪头吹得颠簸汹涌，咸水飞沫接连拍打淋湿老人衣衫",
+          "words": [
+            {
+              "word": "choppy",
+              "cn": "波涛起伏的；波浪颠簸的"
+            },
+            {
+              "word": "spume",
+              "cn": "海浪白沫；飞沫"
+            },
+            {
+              "word": "turbulent",
+              "cn": "狂暴的；动荡的"
+            },
+            {
+              "word": "buffet",
+              "cn": "连续拍打；猛烈冲击"
+            },
+            {
+              "word": "squall",
+              "cn": "突如其来的海上暴风"
+            },
+            {
+              "word": "saturate",
+              "cn": "浸透；使湿透"
+            },
+            {
+              "word": "spray",
+              "cn": "水花；浪沫"
+            }
+          ]
+        },
+        {
+          "id": "oms-047",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 47",
+          "episode": 47,
+          "title": "大声自言自语驱孤单",
+          "visualCue": "茫茫大海上没人搭话，老渔夫干脆对着钓绳嘀咕独白，用声音宽慰自己",
+          "words": [
+            {
+              "word": "grumble",
+              "cn": "嘀咕；低声发牢骚"
+            },
+            {
+              "word": "murmur",
+              "cn": "低语；潺潺声"
+            },
+            {
+              "word": "whisper",
+              "cn": "耳语；沙沙声"
+            },
+            {
+              "word": "soliloquy",
+              "cn": "独白；自言自语"
+            },
+            {
+              "word": "echo",
+              "cn": "回声；回响"
+            },
+            {
+              "word": "companion",
+              "cn": "同伴；伴侣"
+            },
+            {
+              "word": "soothe",
+              "cn": "安抚；缓和"
+            }
+          ]
+        },
+        {
+          "id": "oms-048",
+          "batch": "batch2",
+          "chapter": "第二幕 · 深海下饵",
+          "rime": "EP 48",
+          "episode": 48,
+          "title": "紫红暮色庄严降临",
+          "visualCue": "黄昏暮色把辽阔洋面染成深紫，庄严壮丽的夜幕缓缓降临在一人一舟上",
+          "words": [
+            {
+              "word": "twilight",
+              "cn": "黄昏；暮光"
+            },
+            {
+              "word": "gloaming",
+              "cn": "薄暮；黄昏微光"
+            },
+            {
+              "word": "violet",
+              "cn": "紫罗兰色"
+            },
+            {
+              "word": "solemn",
+              "cn": "庄严的；肃穆的"
+            },
+            {
+              "word": "majestic",
+              "cn": "雄伟的；壮丽的"
+            },
+            {
+              "word": "descend",
+              "cn": "下降；夜幕降临"
+            },
+            {
+              "word": "crescent",
+              "cn": "新月；弯月"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "batch3",
+      "act": 3,
+      "chapter": "第三幕 · 巨鱼拉锯",
+      "theme": "巨鱼上钩拉锯",
+      "familyRange": "oms-049..oms-072",
+      "familyCount": 24,
+      "wordCount": 168,
+      "families": [
+        {
+          "id": "oms-049",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 49",
+          "episode": 49,
+          "title": "麻袋垫肩硬扛拉锯",
+          "visualCue": "粗糙麻绳把老渔夫肩头勒得生疼，他赶紧垫上破麻袋分担持续不断的巨力摩擦",
+          "words": [
+            {
+              "word": "burlap",
+              "cn": "粗麻布；麻袋布"
+            },
+            {
+              "word": "cushion",
+              "cn": "垫子；缓冲减轻"
+            },
+            {
+              "word": "chafe",
+              "cn": "擦伤；磨痛；恼火"
+            },
+            {
+              "word": "friction",
+              "cn": "摩擦；冲突"
+            },
+            {
+              "word": "burden",
+              "cn": "重担；负担"
+            },
+            {
+              "word": "incessant",
+              "cn": "不停息的；持续不断的"
+            },
+            {
+              "word": "posture",
+              "cn": "姿势；体态"
+            }
+          ]
+        },
+        {
+          "id": "oms-050",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 50",
+          "episode": 50,
+          "title": "星斗满天夜航不眠",
+          "visualCue": "璀璨星座挂满夜空像老朋友般陪伴，老人仰望天穹借星光辨明孤舟航向",
+          "words": [
+            {
+              "word": "constellation",
+              "cn": "星座；星群"
+            },
+            {
+              "word": "celestial",
+              "cn": "天空的；天体的"
+            },
+            {
+              "word": "luminous",
+              "cn": "发光的；明亮的"
+            },
+            {
+              "word": "twinkle",
+              "cn": "闪烁；眨眼"
+            },
+            {
+              "word": "nocturnal",
+              "cn": "夜间的；夜行的"
+            },
+            {
+              "word": "beacon",
+              "cn": "灯塔；指路明灯"
+            },
+            {
+              "word": "orient",
+              "cn": "确定方向；朝向"
+            }
+          ]
+        },
+        {
+          "id": "oms-051",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 51",
+          "episode": 51,
+          "title": "深夜突袭血流满颊",
+          "visualCue": "巨鱼半夜猛然狂窜，粗绳抽飞草帽并割裂老渔夫面颊，他慌忙擦血稳住阵脚",
+          "words": [
+            {
+              "word": "abrupt",
+              "cn": "突然的；唐突的"
+            },
+            {
+              "word": "lunge",
+              "cn": "猛冲；突刺"
+            },
+            {
+              "word": "incision",
+              "cn": "切口；割伤划痕"
+            },
+            {
+              "word": "searing",
+              "cn": "灼痛的；剧烈的"
+            },
+            {
+              "word": "stumble",
+              "cn": "绊倒；跌跌撞撞"
+            },
+            {
+              "word": "wince",
+              "cn": "痛得退缩；畏缩"
+            },
+            {
+              "word": "composed",
+              "cn": "镇定的；沉着的"
+            }
+          ]
+        },
+        {
+          "id": "oms-052",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 52",
+          "episode": 52,
+          "title": "海水洗伤痛彻心扉",
+          "visualCue": "老人把割破的手掌浸入咸海水止血消毒，火辣刺痛让他倒吸一口凉气却毫不退缩",
+          "words": [
+            {
+              "word": "rinse",
+              "cn": "冲洗；漂洗"
+            },
+            {
+              "word": "saline",
+              "cn": "含盐的；盐水"
+            },
+            {
+              "word": "clot",
+              "cn": "凝结；血块"
+            },
+            {
+              "word": "throb",
+              "cn": "阵阵抽痛；剧烈跳动"
+            },
+            {
+              "word": "blister",
+              "cn": "水泡；起泡"
+            },
+            {
+              "word": "raw",
+              "cn": "破皮生疼的；生的"
+            },
+            {
+              "word": "flinch",
+              "cn": "畏缩；退缩"
+            }
+          ]
+        },
+        {
+          "id": "oms-053",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 53",
+          "episode": 53,
+          "title": "两只海豚月下嬉戏",
+          "visualCue": "一对海豚在月光下成双跃起喷气叹息，温柔依恋的模样让孤单老头心生怜惜",
+          "words": [
+            {
+              "word": "porpoise",
+              "cn": "鼠海豚；海豚"
+            },
+            {
+              "word": "frolic",
+              "cn": "嬉戏；欢跃"
+            },
+            {
+              "word": "exhale",
+              "cn": "呼气；长长吐气"
+            },
+            {
+              "word": "tender",
+              "cn": "温柔的；触痛的"
+            },
+            {
+              "word": "amiable",
+              "cn": "和蔼亲切的；温顺的"
+            },
+            {
+              "word": "pity",
+              "cn": "怜悯；同情"
+            },
+            {
+              "word": "sympathy",
+              "cn": "同情；共鸣"
+            }
+          ]
+        },
+        {
+          "id": "oms-054",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 54",
+          "episode": 54,
+          "title": "往事回忆雄鱼护妻",
+          "visualCue": "老人想起曾见过一条悲痛的雄马林鱼不离不弃守着被捕配偶，至今满心愧疚",
+          "words": [
+            {
+              "word": "recollect",
+              "cn": "回忆起；想起"
+            },
+            {
+              "word": "devoted",
+              "cn": "忠贞不渝的；全心全意的"
+            },
+            {
+              "word": "sorrow",
+              "cn": "悲伤；哀痛"
+            },
+            {
+              "word": "despair",
+              "cn": "绝望；丧失信心"
+            },
+            {
+              "word": "forsake",
+              "cn": "抛弃；背弃"
+            },
+            {
+              "word": "remorse",
+              "cn": "懊悔；自责"
+            },
+            {
+              "word": "haunt",
+              "cn": "萦绕心头；常出没"
+            }
+          ]
+        },
+        {
+          "id": "oms-055",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 55",
+          "episode": 55,
+          "title": "次日破晓巨鱼首跃",
+          "visualCue": "第二日清晨，身披紫色条纹的庞大马林鱼破水腾空，壮观身影令天地失色",
+          "words": [
+            {
+              "word": "leviathan",
+              "cn": "海中巨兽；庞然大物"
+            },
+            {
+              "word": "leap",
+              "cn": "腾跃；一跃而出"
+            },
+            {
+              "word": "erupt",
+              "cn": "喷发；突然爆发"
+            },
+            {
+              "word": "towering",
+              "cn": "高耸巍峨的；巨大的"
+            },
+            {
+              "word": "splendor",
+              "cn": "壮丽；辉煌"
+            },
+            {
+              "word": "awe",
+              "cn": "敬畏；惊叹"
+            },
+            {
+              "word": "astonish",
+              "cn": "使大为震惊"
+            }
+          ]
+        },
+        {
+          "id": "oms-056",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 56",
+          "episode": 56,
+          "title": "长剑鱼吻银紫战甲",
+          "visualCue": "巨鱼吻部如骑士长剑般锋利，宽阔紫银侧腹与镰刀尾鳍拍出漫天水柱",
+          "words": [
+            {
+              "word": "javelin",
+              "cn": "标枪；投矛"
+            },
+            {
+              "word": "flank",
+              "cn": "侧腹；侧面"
+            },
+            {
+              "word": "scythe",
+              "cn": "大镰刀"
+            },
+            {
+              "word": "plumage",
+              "cn": "羽衣般绚丽光泽"
+            },
+            {
+              "word": "formidable",
+              "cn": "令人生畏的；强大的"
+            },
+            {
+              "word": "magnificent",
+              "cn": "宏伟的；壮观的"
+            },
+            {
+              "word": "armor",
+              "cn": "盔甲；装甲"
+            }
+          ]
+        },
+        {
+          "id": "oms-057",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 57",
+          "episode": 57,
+          "title": "既是死敌又是兄弟",
+          "visualCue": "老渔夫望着高贵从容的巨鱼油然生出敬意与悲悯，称它为并肩搏命的兄弟",
+          "words": [
+            {
+              "word": "noble",
+              "cn": "高贵的；崇高的"
+            },
+            {
+              "word": "compassion",
+              "cn": "同情；怜悯之心"
+            },
+            {
+              "word": "reverence",
+              "cn": "崇敬；敬意"
+            },
+            {
+              "word": "brethren",
+              "cn": "兄弟；同胞"
+            },
+            {
+              "word": "paradox",
+              "cn": "悖论；自相矛盾"
+            },
+            {
+              "word": "esteem",
+              "cn": "敬重；高度评价"
+            },
+            {
+              "word": "worthy",
+              "cn": "值得敬佩的；配得上的"
+            }
+          ]
+        },
+        {
+          "id": "oms-058",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 58",
+          "episode": 58,
+          "title": "细嚼生鱼强撑体能",
+          "visualCue": "为了不在拔河中倒下，老人强忍腥味咀嚼生鱼片，把每一口蛋白变成燃料",
+          "words": [
+            {
+              "word": "fillet",
+              "cn": "鱼片；去骨鱼肉"
+            },
+            {
+              "word": "chew",
+              "cn": "咀嚼；细嚼"
+            },
+            {
+              "word": "insipid",
+              "cn": "寡淡无味的；乏味的"
+            },
+            {
+              "word": "sustain",
+              "cn": "维持；支撑"
+            },
+            {
+              "word": "stamina",
+              "cn": "耐力；持久力"
+            },
+            {
+              "word": "vitality",
+              "cn": "活力；生命力"
+            },
+            {
+              "word": "replenish",
+              "cn": "补充；重新装满"
+            }
+          ]
+        },
+        {
+          "id": "oms-059",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 59",
+          "episode": 59,
+          "title": "酷热中珍惜每滴淡水",
+          "visualCue": "水瓶只剩浅浅一底，老人克制干渴只敢轻啜一小口，细心省着以防脱水",
+          "words": [
+            {
+              "word": "quench",
+              "cn": "解渴；止渴"
+            },
+            {
+              "word": "scarce",
+              "cn": "稀缺的；不足的"
+            },
+            {
+              "word": "conserve",
+              "cn": "节约；保存"
+            },
+            {
+              "word": "thirst",
+              "cn": "口渴；渴望"
+            },
+            {
+              "word": "dehydrate",
+              "cn": "脱水；使干燥"
+            },
+            {
+              "word": "frugal",
+              "cn": "节俭的；省吃俭用的"
+            },
+            {
+              "word": "precious",
+              "cn": "珍贵的；宝贵的"
+            }
+          ]
+        },
+        {
+          "id": "oms-060",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 60",
+          "episode": 60,
+          "title": "斗智斗勇不拼蛮力",
+          "visualCue": "巨鱼力大无穷却缺计谋，老渔夫笑着指指脑袋，靠智慧技巧与经验化解蛮力",
+          "words": [
+            {
+              "word": "intellect",
+              "cn": "智力；才智"
+            },
+            {
+              "word": "craft",
+              "cn": "技艺；手艺；小船"
+            },
+            {
+              "word": "tactic",
+              "cn": "战术；手段"
+            },
+            {
+              "word": "outwit",
+              "cn": "以智取胜；智胜"
+            },
+            {
+              "word": "savage",
+              "cn": "野蛮的；凶猛蛮力"
+            },
+            {
+              "word": "leverage",
+              "cn": "杠杆作用；优势手段"
+            },
+            {
+              "word": "ingenuity",
+              "cn": "巧思；足智多谋"
+            }
+          ]
+        },
+        {
+          "id": "oms-061",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 61",
+          "episode": 61,
+          "title": "寸步不让的意志拉锯",
+          "visualCue": "只要巨鱼稍缓半步，老人立刻咬紧牙关一点点收回钓绳，执拗得像块磐石",
+          "words": [
+            {
+              "word": "tenacious",
+              "cn": "顽强的；紧握不放的"
+            },
+            {
+              "word": "obstinate",
+              "cn": "固执的；倔强的"
+            },
+            {
+              "word": "reclaim",
+              "cn": "收回；夺回"
+            },
+            {
+              "word": "inch",
+              "cn": "缓慢移动；英寸"
+            },
+            {
+              "word": "grit",
+              "cn": "毅力；胆识；粗砂"
+            },
+            {
+              "word": "steadfast",
+              "cn": "坚定不移的"
+            },
+            {
+              "word": "unwavering",
+              "cn": "毫不动摇的"
+            }
+          ]
+        },
+        {
+          "id": "oms-062",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 62",
+          "episode": 62,
+          "title": "钓线斜升显露转机",
+          "visualCue": "一直笔直垂入深海的钓线角度终于缓缓变平，表明疲惫巨鱼正在浮向浅层",
+          "words": [
+            {
+              "word": "slant",
+              "cn": "倾斜；斜面"
+            },
+            {
+              "word": "slope",
+              "cn": "斜度；倾斜线"
+            },
+            {
+              "word": "ascend",
+              "cn": "上升；浮升"
+            },
+            {
+              "word": "surface",
+              "cn": "浮出水面；表面"
+            },
+            {
+              "word": "shallow",
+              "cn": "浅的；浅水区"
+            },
+            {
+              "word": "indication",
+              "cn": "迹象；指示"
+            },
+            {
+              "word": "shift",
+              "cn": "转变；移动"
+            }
+          ]
+        },
+        {
+          "id": "oms-063",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 63",
+          "episode": 63,
+          "title": "烈风掠过海面生白沫",
+          "visualCue": "东北信风稳稳吹来，海面泛起锯齿状浪脊，老渔夫庆幸顺风有利于返航",
+          "words": [
+            {
+              "word": "dominant",
+              "cn": "占主导的；盛行的"
+            },
+            {
+              "word": "jagged",
+              "cn": "锯齿状的；参差不齐的"
+            },
+            {
+              "word": "consistent",
+              "cn": "持续稳定的；始终如一的"
+            },
+            {
+              "word": "favorable",
+              "cn": "有利的；顺风的"
+            },
+            {
+              "word": "assist",
+              "cn": "协助；帮助"
+            },
+            {
+              "word": "velocity",
+              "cn": "速度；速率"
+            },
+            {
+              "word": "bearing",
+              "cn": "方位；举止"
+            }
+          ]
+        },
+        {
+          "id": "oms-064",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 64",
+          "episode": 64,
+          "title": "连环飞跃挣扎脱钩",
+          "visualCue": "受惊巨鱼接连十几次疯狂翻腾跃出水面，水花四溅企图甩掉铁钩，小艇剧烈颠簸",
+          "words": [
+            {
+              "word": "thrash",
+              "cn": "剧烈拍打；翻腾挣扎"
+            },
+            {
+              "word": "vault",
+              "cn": "腾跃；撑跳"
+            },
+            {
+              "word": "convulse",
+              "cn": "剧烈抽搐；震动"
+            },
+            {
+              "word": "dislodge",
+              "cn": "甩脱；使移位"
+            },
+            {
+              "word": "violent",
+              "cn": "剧烈的；猛烈的"
+            },
+            {
+              "word": "cascade",
+              "cn": "倾泻；瀑布般溅落"
+            },
+            {
+              "word": "turmoil",
+              "cn": "混乱；骚动"
+            }
+          ]
+        },
+        {
+          "id": "oms-065",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 65",
+          "episode": 65,
+          "title": "烈日与海雾交替袭来",
+          "visualCue": "刺目阳光与诡异海市蜃楼交替出现，远方海面浮现虚幻云影令人目眩",
+          "words": [
+            {
+              "word": "mirage",
+              "cn": "海市蜃楼；幻景"
+            },
+            {
+              "word": "illusion",
+              "cn": "错觉；幻想"
+            },
+            {
+              "word": "distort",
+              "cn": "扭曲；使变形"
+            },
+            {
+              "word": "vapor",
+              "cn": "水汽；蒸汽"
+            },
+            {
+              "word": "shroud",
+              "cn": "笼罩；遮蔽物"
+            },
+            {
+              "word": "eerie",
+              "cn": "诡异的；令人毛骨悚然的"
+            },
+            {
+              "word": "bewilder",
+              "cn": "使困惑；使迷惘"
+            }
+          ]
+        },
+        {
+          "id": "oms-066",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 66",
+          "episode": 66,
+          "title": "深海冷暖流的暗中博弈",
+          "visualCue": "船底涌动着错综复杂的深海暗流，老人细心感受水纹变化防止钓线缠绞断裂",
+          "words": [
+            {
+              "word": "undertow",
+              "cn": "暗流；底流"
+            },
+            {
+              "word": "entangle",
+              "cn": "缠绕；使纠结"
+            },
+            {
+              "word": "snap",
+              "cn": "啪地折断；猛咬"
+            },
+            {
+              "word": "fray",
+              "cn": "磨损；磨破边缘"
+            },
+            {
+              "word": "peril",
+              "cn": "险境；极大危险"
+            },
+            {
+              "word": "hazard",
+              "cn": "隐患；危险"
+            },
+            {
+              "word": "safeguard",
+              "cn": "保护；防范措施"
+            }
+          ]
+        },
+        {
+          "id": "oms-067",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 67",
+          "episode": 67,
+          "title": "强撑困意对抗昏沉",
+          "visualCue": "四十小时没合眼的老渔夫眼皮打架，赶紧拍打冷水驱散困倦守住清醒神智",
+          "words": [
+            {
+              "word": "drowsy",
+              "cn": "昏昏欲睡的；困倦的"
+            },
+            {
+              "word": "slumber",
+              "cn": "沉睡；安眠"
+            },
+            {
+              "word": "lethargy",
+              "cn": "昏沉；倦怠无力"
+            },
+            {
+              "word": "awaken",
+              "cn": "唤醒；振作警醒"
+            },
+            {
+              "word": "lucid",
+              "cn": "神志清醒的；明晰的"
+            },
+            {
+              "word": "fatigue",
+              "cn": "极度疲惫；劳累"
+            },
+            {
+              "word": "beware",
+              "cn": "当心；谨防"
+            }
+          ]
+        },
+        {
+          "id": "oms-068",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 68",
+          "episode": 68,
+          "title": "第二夜的孤寂守望",
+          "visualCue": "第二轮夜色吞没孤舟，寒露打湿船板，老人借着微弱星辉数着自己的心跳度夜",
+          "words": [
+            {
+              "word": "engulf",
+              "cn": "吞没；淹没"
+            },
+            {
+              "word": "somber",
+              "cn": "阴沉的；凄凉暗淡的"
+            },
+            {
+              "word": "frigid",
+              "cn": "寒冷的；严寒的"
+            },
+            {
+              "word": "desolate",
+              "cn": "荒无人烟的；凄凉的"
+            },
+            {
+              "word": "dreary",
+              "cn": "凄凉阴郁的；沉闷漫长的"
+            },
+            {
+              "word": "melancholy",
+              "cn": "忧郁的；淡淡哀愁"
+            },
+            {
+              "word": "fortitude",
+              "cn": "刚毅；坚忍不拔"
+            }
+          ]
+        },
+        {
+          "id": "oms-069",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 69",
+          "episode": 69,
+          "title": "鱼群磷光照亮船舷",
+          "visualCue": "午夜船底浮游生物亮起梦幻荧光，小鱼游过拖出奇异冷光宛如银河坠海",
+          "words": [
+            {
+              "word": "phosphorescent",
+              "cn": "发磷光的；发荧光的"
+            },
+            {
+              "word": "plankton",
+              "cn": "浮游生物"
+            },
+            {
+              "word": "ethereal",
+              "cn": "空灵的；缥缈超凡的"
+            },
+            {
+              "word": "spectral",
+              "cn": "幽灵般的；光谱的"
+            },
+            {
+              "word": "marvel",
+              "cn": "奇迹；惊叹不已"
+            },
+            {
+              "word": "enchant",
+              "cn": "使着迷；施魔力"
+            },
+            {
+              "word": "glint",
+              "cn": "微光一闪；闪烁"
+            }
+          ]
+        },
+        {
+          "id": "oms-070",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 70",
+          "episode": 70,
+          "title": "短暂小憩梦回非洲",
+          "visualCue": "老渔夫把钓绳牢牢绕在掌心打个小盹，脑海里立刻浮现昔日金色海岸的鲜活梦境",
+          "words": [
+            {
+              "word": "reverie",
+              "cn": "白日梦；幻想"
+            },
+            {
+              "word": "snooze",
+              "cn": "打个小盹；小睡"
+            },
+            {
+              "word": "nostalgia",
+              "cn": "怀旧；乡愁"
+            },
+            {
+              "word": "vision",
+              "cn": "清晰画面；脑海幻象"
+            },
+            {
+              "word": "glimpse",
+              "cn": "一瞥；短暂看见"
+            },
+            {
+              "word": "serenity",
+              "cn": "宁静；安详"
+            },
+            {
+              "word": "rejuvenate",
+              "cn": "恢复活力；重焕生机"
+            }
+          ]
+        },
+        {
+          "id": "oms-071",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 71",
+          "episode": 71,
+          "title": "巨兽惊醒再次狂奔",
+          "visualCue": "睡梦被骤然拉紧的绳索打断，马林鱼积蓄力气再度疯狂暴冲，险些把老人拖入海中",
+          "words": [
+            {
+              "word": "startle",
+              "cn": "惊吓；猛然惊醒"
+            },
+            {
+              "word": "bolt",
+              "cn": "猛然狂奔；突然窜逃"
+            },
+            {
+              "word": "frenzied",
+              "cn": "狂乱的；发狂似的"
+            },
+            {
+              "word": "furious",
+              "cn": "狂怒的；猛烈的"
+            },
+            {
+              "word": "recoil",
+              "cn": "猛然弹回；退缩"
+            },
+            {
+              "word": "unbridled",
+              "cn": "脱缰的；不受约束的"
+            },
+            {
+              "word": "desperate",
+              "cn": "拼命的；绝望的"
+            }
+          ]
+        },
+        {
+          "id": "oms-072",
+          "batch": "batch3",
+          "chapter": "第三幕 · 巨鱼拉锯",
+          "rime": "EP 72",
+          "episode": 72,
+          "title": "双手磨破仍紧攥不松",
+          "visualCue": "飞速抽动的钓线把老人掌心勒出深痕，他忍住剧痛死死攥住，寸寸稳住败局",
+          "words": [
+            {
+              "word": "lacerate",
+              "cn": "撕裂；割伤"
+            },
+            {
+              "word": "agony",
+              "cn": "极大痛苦；剧痛"
+            },
+            {
+              "word": "anguish",
+              "cn": "极度痛苦；煎熬"
+            },
+            {
+              "word": "clasp",
+              "cn": "紧握；扣紧"
+            },
+            {
+              "word": "forbid",
+              "cn": "禁止；不许"
+            },
+            {
+              "word": "relinquish",
+              "cn": "放弃；松手交出"
+            },
+            {
+              "word": "resolute",
+              "cn": "坚决的；果断不移的"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "batch4",
+      "act": 4,
+      "chapter": "第四幕 · 极限回忆",
+      "theme": "体力极限与回忆",
+      "familyRange": "oms-073..oms-096",
+      "familyCount": 24,
+      "wordCount": 168,
+      "families": [
+        {
+          "id": "oms-073",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 73",
+          "episode": 73,
+          "title": "不听使唤的僵硬左手",
+          "visualCue": "寒冷湿气让老人的左手蜷成僵硬鹰爪，他气恼地痛骂背叛自己的抽筋手指",
+          "words": [
+            {
+              "word": "spasm",
+              "cn": "痉挛；抽筋"
+            },
+            {
+              "word": "cramped",
+              "cn": "抽筋僵紧的；局促的"
+            },
+            {
+              "word": "rigid",
+              "cn": "僵硬的；死板的"
+            },
+            {
+              "word": "stiff",
+              "cn": "僵硬的；酸痛僵直的"
+            },
+            {
+              "word": "betray",
+              "cn": "背叛；辜负"
+            },
+            {
+              "word": "scold",
+              "cn": "责骂；训斥"
+            },
+            {
+              "word": "humiliate",
+              "cn": "羞辱；使丢脸"
+            }
+          ]
+        },
+        {
+          "id": "oms-074",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 74",
+          "episode": 74,
+          "title": "晒暖揉搓舒缓痉挛",
+          "visualCue": "老人把蜷缩左手摊在膝头晒太阳，细心按摩舒展，盼着僵硬指节慢慢恢复灵活",
+          "words": [
+            {
+              "word": "limber",
+              "cn": "灵活柔软的；舒展筋骨"
+            },
+            {
+              "word": "knead",
+              "cn": "揉捏；按摩"
+            },
+            {
+              "word": "uncurl",
+              "cn": "舒展开；伸直"
+            },
+            {
+              "word": "supple",
+              "cn": "柔软灵活的"
+            },
+            {
+              "word": "alleviate",
+              "cn": "缓解；减轻痛苦"
+            },
+            {
+              "word": "remedy",
+              "cn": "补救办法；疗法"
+            },
+            {
+              "word": "restore",
+              "cn": "恢复；修复"
+            }
+          ]
+        },
+        {
+          "id": "oms-075",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 75",
+          "episode": 75,
+          "title": "迷途小莺歇在钓线上",
+          "visualCue": "一只精疲力竭的小鸣禽颤巍巍落在紧绷钓线上歇脚，老渔夫轻声招呼这位小客人",
+          "words": [
+            {
+              "word": "warbler",
+              "cn": "莺；鸣禽"
+            },
+            {
+              "word": "perch",
+              "cn": "栖息；停落"
+            },
+            {
+              "word": "exhausted",
+              "cn": "筋疲力尽的"
+            },
+            {
+              "word": "feathered",
+              "cn": "长羽毛的"
+            },
+            {
+              "word": "timid",
+              "cn": "胆怯的；羞怯的"
+            },
+            {
+              "word": "hawk",
+              "cn": "鹰；隼"
+            },
+            {
+              "word": "sanctuary",
+              "cn": "庇护所；圣地"
+            }
+          ]
+        },
+        {
+          "id": "oms-076",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 76",
+          "episode": 76,
+          "title": "头晕目眩强压黑斑",
+          "visualCue": "烈日与饥饿袭来，老人眼前突然冒出黑斑天旋地转，急忙深呼吸压住眩晕",
+          "words": [
+            {
+              "word": "dizzy",
+              "cn": "头晕目眩的"
+            },
+            {
+              "word": "vertigo",
+              "cn": "眩晕；晕头转向"
+            },
+            {
+              "word": "blur",
+              "cn": "模糊；变昏暗"
+            },
+            {
+              "word": "nausea",
+              "cn": "恶心；反胃"
+            },
+            {
+              "word": "falter",
+              "cn": "动摇；踉跄停顿"
+            },
+            {
+              "word": "dim",
+              "cn": "昏暗的；视线模糊的"
+            },
+            {
+              "word": "composure",
+              "cn": "镇定；沉着自若"
+            }
+          ]
+        },
+        {
+          "id": "oms-077",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 77",
+          "episode": 77,
+          "title": "非洲海滩上的金色雄狮",
+          "visualCue": "老人闭眼回想起少年当水手时见过的非洲白色沙滩，幼狮像小猫在暮色里嬉闹",
+          "words": [
+            {
+              "word": "strand",
+              "cn": "海滩；海岸沙地"
+            },
+            {
+              "word": "surf",
+              "cn": "拍岸浪花；海浪"
+            },
+            {
+              "word": "whelp",
+              "cn": "幼兽；小狮子"
+            },
+            {
+              "word": "romp",
+              "cn": "欢闹；嬉戏打滚"
+            },
+            {
+              "word": "tawny",
+              "cn": "黄褐色的；棕黄的"
+            },
+            {
+              "word": "youthful",
+              "cn": "年轻的；充满青春活力的"
+            },
+            {
+              "word": "cherish",
+              "cn": "珍爱；怀念"
+            }
+          ]
+        },
+        {
+          "id": "oms-078",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 78",
+          "episode": 78,
+          "title": "卡萨布兰卡扳手腕大战",
+          "visualCue": "煤油灯照亮热闹码头酒馆，年轻时的老人与大力士码头工扳手腕僵持一整昼夜",
+          "words": [
+            {
+              "word": "wrestle",
+              "cn": "摔跤；搏斗；较量"
+            },
+            {
+              "word": "brawl",
+              "cn": "激烈争斗；吵架"
+            },
+            {
+              "word": "gamble",
+              "cn": "打赌；冒险押注"
+            },
+            {
+              "word": "spectator",
+              "cn": "旁观者；观众"
+            },
+            {
+              "word": "knuckle",
+              "cn": "指关节"
+            },
+            {
+              "word": "endless",
+              "cn": "无休止的；漫长的"
+            },
+            {
+              "word": "reputation",
+              "cn": "名声；声望"
+            }
+          ]
+        },
+        {
+          "id": "oms-079",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 79",
+          "episode": 79,
+          "title": "力压劲敌赢得冠军美名",
+          "visualCue": "黎明时分老渔夫骤然发力压倒对手手背，酒馆欢呼雷动，从此博得“冠军”威名",
+          "words": [
+            {
+              "word": "opponent",
+              "cn": "对手；反对者"
+            },
+            {
+              "word": "unleash",
+              "cn": "释放；倾泻力量"
+            },
+            {
+              "word": "overpower",
+              "cn": "压倒；制服"
+            },
+            {
+              "word": "applause",
+              "cn": "掌声；喝彩"
+            },
+            {
+              "word": "acclaim",
+              "cn": "赞誉；欢呼称赞"
+            },
+            {
+              "word": "prestige",
+              "cn": "威望；声誉"
+            },
+            {
+              "word": "legendary",
+              "cn": "传奇般的；极著名的"
+            }
+          ]
+        },
+        {
+          "id": "oms-080",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 80",
+          "episode": 80,
+          "title": "带伤拼搏的球场偶像",
+          "visualCue": "老人想起忍着脚跟骨刺剧痛挥棒的棒球名将，深感自己这点伤痛根本不算什么",
+          "words": [
+            {
+              "word": "spur",
+              "cn": "骨刺；激励；马刺"
+            },
+            {
+              "word": "afflict",
+              "cn": "折磨；使痛苦"
+            },
+            {
+              "word": "handicap",
+              "cn": "障碍；不利条件"
+            },
+            {
+              "word": "exemplary",
+              "cn": "典范的；可作楷模的"
+            },
+            {
+              "word": "emulate",
+              "cn": "效仿；赶超"
+            },
+            {
+              "word": "inspire",
+              "cn": "激励；鼓舞"
+            },
+            {
+              "word": "valor",
+              "cn": "英勇；勇猛"
+            }
+          ]
+        },
+        {
+          "id": "oms-081",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 81",
+          "episode": 81,
+          "title": "骄傲与谦卑的自我拷问",
+          "visualCue": "老人反思出海是不是因为傲慢虚荣，明白真正高傲从不丢掉谦卑与职业敬畏",
+          "words": [
+            {
+              "word": "pride",
+              "cn": "自豪；骄傲"
+            },
+            {
+              "word": "humility",
+              "cn": "谦卑；谦逊"
+            },
+            {
+              "word": "conceit",
+              "cn": "自负；虚荣心"
+            },
+            {
+              "word": "arrogance",
+              "cn": "傲慢；自大"
+            },
+            {
+              "word": "conscience",
+              "cn": "良心；道德心"
+            },
+            {
+              "word": "vocation",
+              "cn": "天职；使命职业"
+            },
+            {
+              "word": "ethics",
+              "cn": "伦理；职业准则"
+            }
+          ]
+        },
+        {
+          "id": "oms-082",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 82",
+          "episode": 82,
+          "title": "向苍穹许下朴素誓愿",
+          "visualCue": "不算虔诚的老渔夫仰望海天默念祈祷，许诺若能捕获巨鱼就去圣地虔诚朝圣",
+          "words": [
+            {
+              "word": "devout",
+              "cn": "虔诚的；衷心的"
+            },
+            {
+              "word": "prayer",
+              "cn": "祈祷；祷告"
+            },
+            {
+              "word": "vow",
+              "cn": "发誓；庄严誓言"
+            },
+            {
+              "word": "pilgrimage",
+              "cn": "朝圣；长途跋涉"
+            },
+            {
+              "word": "implore",
+              "cn": "恳求；哀求"
+            },
+            {
+              "word": "mercy",
+              "cn": "仁慈；宽恕"
+            },
+            {
+              "word": "blessing",
+              "cn": "祝福；幸事"
+            }
+          ]
+        },
+        {
+          "id": "oms-083",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 83",
+          "episode": 83,
+          "title": "生死相依的自然法则",
+          "visualCue": "老人看着海鸟捕鱼、大鱼吃小鱼，豁然领悟天地万物生杀循环的宏大秩序",
+          "words": [
+            {
+              "word": "rhythm",
+              "cn": "节律；自然规律"
+            },
+            {
+              "word": "cycle",
+              "cn": "循环；周期"
+            },
+            {
+              "word": "predator",
+              "cn": "捕食者；掠食动物"
+            },
+            {
+              "word": "mortal",
+              "cn": "凡人的；终有一死的"
+            },
+            {
+              "word": "inevitable",
+              "cn": "不可避免的；必然的"
+            },
+            {
+              "word": "harmony",
+              "cn": "和谐；融洽"
+            },
+            {
+              "word": "coexist",
+              "cn": "共存；和平共处"
+            }
+          ]
+        },
+        {
+          "id": "oms-084",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 84",
+          "episode": 84,
+          "title": "酷烈饥肠与能量告急",
+          "visualCue": "胃袋饿得咕咕抗议，老人切下几条生鲯鳅肉闭眼吞下，硬着头皮给身体充电",
+          "words": [
+            {
+              "word": "famine",
+              "cn": "饥荒；极度饥饿"
+            },
+            {
+              "word": "pang",
+              "cn": "剧烈阵痛；饥饿痛"
+            },
+            {
+              "word": "appetite",
+              "cn": "食欲；胃口"
+            },
+            {
+              "word": "nauseous",
+              "cn": "令人作呕的；恶心的"
+            },
+            {
+              "word": "swallow",
+              "cn": "吞咽；忍受"
+            },
+            {
+              "word": "digest",
+              "cn": "消化；领悟"
+            },
+            {
+              "word": "fuel",
+              "cn": "燃料；补充能量"
+            }
+          ]
+        },
+        {
+          "id": "oms-085",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 85",
+          "episode": 85,
+          "title": "想念少年的得力援手",
+          "visualCue": "老人一遍遍念叨要是小徒弟在船上帮忙打水揉手多好，思念化作温暖支撑",
+          "words": [
+            {
+              "word": "yearn",
+              "cn": "渴望；深切思念"
+            },
+            {
+              "word": "absence",
+              "cn": "缺席；不在场"
+            },
+            {
+              "word": "partner",
+              "cn": "搭档；并肩伙伴"
+            },
+            {
+              "word": "reliable",
+              "cn": "可靠的；值得信赖的"
+            },
+            {
+              "word": "encumber",
+              "cn": "拖累；沉重压迫"
+            },
+            {
+              "word": "solace",
+              "cn": "安慰；精神慰藉"
+            },
+            {
+              "word": "bond",
+              "cn": "纽带；深厚情谊"
+            }
+          ]
+        },
+        {
+          "id": "oms-086",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 86",
+          "episode": 86,
+          "title": "极度疲乏逼近崩溃边缘",
+          "visualCue": "老渔夫双腿打颤、骨节咯吱作响，身体仿佛随时散架，却硬靠神智吊住一口气",
+          "words": [
+            {
+              "word": "brink",
+              "cn": "边缘；临界点"
+            },
+            {
+              "word": "collapse",
+              "cn": "倒塌；崩溃昏倒"
+            },
+            {
+              "word": "stagger",
+              "cn": "摇晃；蹒跚而行"
+            },
+            {
+              "word": "tremble",
+              "cn": "颤抖；战栗"
+            },
+            {
+              "word": "drained",
+              "cn": "精疲力竭的；耗尽的"
+            },
+            {
+              "word": "ordeal",
+              "cn": "严峻考验；苦难折磨"
+            },
+            {
+              "word": "threshold",
+              "cn": "门槛；极限阈值"
+            }
+          ]
+        },
+        {
+          "id": "oms-087",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 87",
+          "episode": 87,
+          "title": "濒临幻觉仍死守清明",
+          "visualCue": "脑海嗡嗡作响仿佛快要出现幻听，老人大声呵斥大脑必须保持冷静清晰",
+          "words": [
+            {
+              "word": "hallucinate",
+              "cn": "产生幻觉"
+            },
+            {
+              "word": "delirium",
+              "cn": "神志不清；谵妄"
+            },
+            {
+              "word": "foggy",
+              "cn": "昏沉模糊的；多雾的"
+            },
+            {
+              "word": "clarity",
+              "cn": "清晰；头脑清醒"
+            },
+            {
+              "word": "command",
+              "cn": "命令；掌控"
+            },
+            {
+              "word": "rational",
+              "cn": "理智的；理性的"
+            },
+            {
+              "word": "focus",
+              "cn": "专注；聚焦"
+            }
+          ]
+        },
+        {
+          "id": "oms-088",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 88",
+          "episode": 88,
+          "title": "向疼痛下达最后通牒",
+          "visualCue": "老人把浑身剧痛当成微不足道的小喽啰，傲然宣称男子汉从不向疼痛低头",
+          "words": [
+            {
+              "word": "torment",
+              "cn": "折磨；痛苦煎熬"
+            },
+            {
+              "word": "trivial",
+              "cn": "微不足道的；琐碎的"
+            },
+            {
+              "word": "defy",
+              "cn": "违抗；藐视挑战"
+            },
+            {
+              "word": "stoic",
+              "cn": "坚忍淡泊的；隐忍的"
+            },
+            {
+              "word": "subdue",
+              "cn": "克制；制服"
+            },
+            {
+              "word": "conquer",
+              "cn": "征服；克服"
+            },
+            {
+              "word": "tenacity",
+              "cn": "顽强毅力；执着韧性"
+            }
+          ]
+        },
+        {
+          "id": "oms-089",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 89",
+          "episode": 89,
+          "title": "远航飞机掠过苍穹",
+          "visualCue": "一架银色客机高高掠过蓝天，老人好奇机上旅客俯瞰碧海时能否看见巨鱼影子",
+          "words": [
+            {
+              "word": "aircraft",
+              "cn": "飞机；飞行器"
+            },
+            {
+              "word": "altitude",
+              "cn": "海拔；高空高度"
+            },
+            {
+              "word": "mount",
+              "cn": "攀升；跃升至高空"
+            },
+            {
+              "word": "overlook",
+              "cn": "俯瞰；忽略"
+            },
+            {
+              "word": "speck",
+              "cn": "微小斑点；微粒"
+            },
+            {
+              "word": "perspective",
+              "cn": "视角；观察角度"
+            },
+            {
+              "word": "wondrous",
+              "cn": "奇妙的；令人惊叹的"
+            }
+          ]
+        },
+        {
+          "id": "oms-090",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 90",
+          "episode": 90,
+          "title": "海面如镜暗藏蓄势",
+          "visualCue": "大战前夜海风暂歇、水面平如镜面，反常的死寂预示着终极摊牌即将来临",
+          "words": [
+            {
+              "word": "interlude",
+              "cn": "短暂平静；间歇插曲"
+            },
+            {
+              "word": "uncanny",
+              "cn": "异乎寻常的；不可思议的"
+            },
+            {
+              "word": "prelude",
+              "cn": "序幕；前奏"
+            },
+            {
+              "word": "imminent",
+              "cn": "迫在眉睫的；即将发生的"
+            },
+            {
+              "word": "latent",
+              "cn": "潜伏的；暗中积蓄的"
+            },
+            {
+              "word": "climax",
+              "cn": "高潮；顶点"
+            },
+            {
+              "word": "foreboding",
+              "cn": "不祥预感；山雨欲来"
+            }
+          ]
+        },
+        {
+          "id": "oms-091",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 91",
+          "episode": 91,
+          "title": "巨鱼开始绕船画大圈",
+          "visualCue": "不再笔直逃窜的马林鱼开始围着小艇缓缓盘绕大圈，老渔夫大喜过望知晓决战已近",
+          "words": [
+            {
+              "word": "revolve",
+              "cn": "盘旋；绕行旋转"
+            },
+            {
+              "word": "arc",
+              "cn": "弧线；圆弧"
+            },
+            {
+              "word": "perimeter",
+              "cn": "周长；外围边界"
+            },
+            {
+              "word": "narrow",
+              "cn": "收窄；缩小范围"
+            },
+            {
+              "word": "converge",
+              "cn": "汇合；向中心靠拢"
+            },
+            {
+              "word": "tireless",
+              "cn": "不知疲倦的"
+            },
+            {
+              "word": "gyre",
+              "cn": "螺旋；回旋打圈"
+            }
+          ]
+        },
+        {
+          "id": "oms-092",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 92",
+          "episode": 92,
+          "title": "调动体内最后一口潜能",
+          "visualCue": "老渔夫深吸一口咸海风，唤醒沉睡在枯瘦身躯里的全部残余勇气与力量",
+          "words": [
+            {
+              "word": "summon",
+              "cn": "鼓起（勇气）；召唤"
+            },
+            {
+              "word": "marshal",
+              "cn": "集结；调动整理"
+            },
+            {
+              "word": "dormant",
+              "cn": "休眠的；蛰伏的"
+            },
+            {
+              "word": "remnant",
+              "cn": "残余部分；剩余"
+            },
+            {
+              "word": "courage",
+              "cn": "勇气；胆量"
+            },
+            {
+              "word": "fervor",
+              "cn": "热忱；炽热激情"
+            },
+            {
+              "word": "muster",
+              "cn": "鼓起（勇气）；集结"
+            }
+          ]
+        },
+        {
+          "id": "oms-093",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 93",
+          "episode": 93,
+          "title": "擦亮鱼叉静待决胜一瞬",
+          "visualCue": "老人把沉重铁叉放在触手可及处，捋顺叉绳，目光如鹰锁定越来越近的水下巨影",
+          "words": [
+            {
+              "word": "tense",
+              "cn": "紧绷蓄势的；紧张的"
+            },
+            {
+              "word": "lethal",
+              "cn": "致命的；毁灭性的"
+            },
+            {
+              "word": "shaft",
+              "cn": "长柄；杆身"
+            },
+            {
+              "word": "uncoil",
+              "cn": "松开盘绕的绳索"
+            },
+            {
+              "word": "readiness",
+              "cn": "准备就绪；敏捷"
+            },
+            {
+              "word": "intent",
+              "cn": "专注的；意图"
+            },
+            {
+              "word": "marksmanship",
+              "cn": "精准投射技艺"
+            }
+          ]
+        },
+        {
+          "id": "oms-094",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 94",
+          "episode": 94,
+          "title": "两强相持耗尽气力",
+          "visualCue": "一圈又一圈拉锯中，人与鱼都在彼此消磨体力，谁先多撑半秒就能锁定胜局",
+          "words": [
+            {
+              "word": "attrition",
+              "cn": "消耗战；逐渐磨损"
+            },
+            {
+              "word": "deplete",
+              "cn": "耗尽；使枯竭"
+            },
+            {
+              "word": "erode",
+              "cn": "侵蚀；逐渐消磨"
+            },
+            {
+              "word": "outlast",
+              "cn": "比……撑得更久"
+            },
+            {
+              "word": "grudge",
+              "cn": "怨恨；勉强退让"
+            },
+            {
+              "word": "verge",
+              "cn": "边缘；临界线"
+            },
+            {
+              "word": "crucial",
+              "cn": "至关重要的；决定性的"
+            }
+          ]
+        },
+        {
+          "id": "oms-095",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 95",
+          "episode": 95,
+          "title": "银影逼近触手可及",
+          "visualCue": "幽蓝水下终于浮现比小艇还长的巨型银影，巨鱼侧身滑过船底掀起暗涌",
+          "words": [
+            {
+              "word": "emerge",
+              "cn": "浮现；破水显现"
+            },
+            {
+              "word": "gargantuan",
+              "cn": "庞大无比的"
+            },
+            {
+              "word": "streamlined",
+              "cn": "流线型的；光滑流畅的"
+            },
+            {
+              "word": "shadowy",
+              "cn": "隐约的；阴暗的"
+            },
+            {
+              "word": "underneath",
+              "cn": "在正下方"
+            },
+            {
+              "word": "breadth",
+              "cn": "宽度；广度"
+            },
+            {
+              "word": "stunning",
+              "cn": "令人惊叹的；绝美的"
+            }
+          ]
+        },
+        {
+          "id": "oms-096",
+          "batch": "batch4",
+          "chapter": "第四幕 · 极限回忆",
+          "rime": "EP 96",
+          "episode": 96,
+          "title": "绝不屈服的宣言",
+          "visualCue": "老人顶着眩晕高喊：人可以被毁灭，但绝不能被打败！豪迈气魄响彻海空",
+          "words": [
+            {
+              "word": "proclaim",
+              "cn": "宣告；郑重声明"
+            },
+            {
+              "word": "destroy",
+              "cn": "毁灭；摧毁"
+            },
+            {
+              "word": "vanquish",
+              "cn": "彻底击败；征服"
+            },
+            {
+              "word": "invincible",
+              "cn": "不可战胜的；无敌的"
+            },
+            {
+              "word": "creed",
+              "cn": "信条；人生信念"
+            },
+            {
+              "word": "indomitable",
+              "cn": "不屈不挠的；不可驯服的"
+            },
+            {
+              "word": "spirit",
+              "cn": "精神；意志"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "batch5",
+      "act": 5,
+      "chapter": "第五幕 · 决战鲨群",
+      "theme": "决战跃起与鲨群突袭",
+      "familyRange": "oms-097..oms-120",
+      "familyCount": 24,
+      "wordCount": 168,
+      "families": [
+        {
+          "id": "oms-097",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 97",
+          "episode": 97,
+          "title": "收紧最后一圈决胜局",
+          "visualCue": "巨鱼旋转的圆圈越缩越小，老渔夫倾尽全身力气死拽钓绳迫使它翻出银腹",
+          "words": [
+            {
+              "word": "spiral",
+              "cn": "螺旋；盘旋收紧"
+            },
+            {
+              "word": "tighten",
+              "cn": "收紧；勒紧"
+            },
+            {
+              "word": "compel",
+              "cn": "迫使；强迫"
+            },
+            {
+              "word": "exert",
+              "cn": "竭力施展；发力"
+            },
+            {
+              "word": "expose",
+              "cn": "暴露；露出"
+            },
+            {
+              "word": "vulnerable",
+              "cn": "脆弱的；易受攻击的"
+            },
+            {
+              "word": "pivotal",
+              "cn": "关键的；枢轴般的"
+            }
+          ]
+        },
+        {
+          "id": "oms-098",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 98",
+          "episode": 98,
+          "title": "高举鱼叉致命一击",
+          "visualCue": "老渔夫高举铁叉如战神降临，瞄准巨鱼胸鳍后方倾注全部体重狠狠刺下",
+          "words": [
+            {
+              "word": "brandish",
+              "cn": "挥舞（武器）"
+            },
+            {
+              "word": "level",
+              "cn": "对准；放平瞄准"
+            },
+            {
+              "word": "pierce",
+              "cn": "刺穿；穿透"
+            },
+            {
+              "word": "stab",
+              "cn": "猛刺；刺入"
+            },
+            {
+              "word": "vital",
+              "cn": "致命要害的；至关重要的"
+            },
+            {
+              "word": "mighty",
+              "cn": "强有力的；威猛的"
+            },
+            {
+              "word": "strike",
+              "cn": "猛击；刺中"
+            }
+          ]
+        },
+        {
+          "id": "oms-099",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 99",
+          "episode": 99,
+          "title": "谢幕一跃漫天绯红",
+          "visualCue": "中叉的马林鱼爆发最后生机凌空定格，随即轰然落海，绯红血雾在蔚蓝中绽放",
+          "words": [
+            {
+              "word": "apex",
+              "cn": "最高点；顶点"
+            },
+            {
+              "word": "aloft",
+              "cn": "高悬空中；在半空中"
+            },
+            {
+              "word": "tumble",
+              "cn": "翻滚坠落；轰然倒下"
+            },
+            {
+              "word": "bloom",
+              "cn": "绽放；血雾扩散"
+            },
+            {
+              "word": "scarlet",
+              "cn": "猩红色；鲜红"
+            },
+            {
+              "word": "motionless",
+              "cn": "静止不动的"
+            },
+            {
+              "word": "finality",
+              "cn": "终结；尘埃落定"
+            }
+          ]
+        },
+        {
+          "id": "oms-100",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 100",
+          "episode": 100,
+          "title": "船舷并绑海上战利品",
+          "visualCue": "马林鱼太大装不进小船，老人用粗绳把它像巨型边车一样牢牢绑在船舷外侧",
+          "words": [
+            {
+              "word": "strap",
+              "cn": "用绳索捆紧；绑牢"
+            },
+            {
+              "word": "alongside",
+              "cn": "并排靠着；在旁边"
+            },
+            {
+              "word": "trophy",
+              "cn": "战利品；奖杯"
+            },
+            {
+              "word": "truss",
+              "cn": "捆绑固定；扎紧"
+            },
+            {
+              "word": "bulky",
+              "cn": "庞大的；占地方的"
+            },
+            {
+              "word": "laurel",
+              "cn": "桂冠；胜利荣誉"
+            },
+            {
+              "word": "victor",
+              "cn": "胜利者；得胜者"
+            }
+          ]
+        },
+        {
+          "id": "oms-101",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 101",
+          "episode": 101,
+          "title": "满载凯旋扬帆返航",
+          "visualCue": "老人拉起补丁风帆顺着暖风驶向西南，一时分不清究竟是自己带鱼回家还是鱼拖着船",
+          "words": [
+            {
+              "word": "homeward",
+              "cn": "向家方向；归途的"
+            },
+            {
+              "word": "jubilant",
+              "cn": "欢欣鼓舞的；喜气洋洋的"
+            },
+            {
+              "word": "voyage",
+              "cn": "航程；航海旅行"
+            },
+            {
+              "word": "bounty",
+              "cn": "丰厚收获；慷慨赏赐"
+            },
+            {
+              "word": "prosper",
+              "cn": "兴旺；丰收获利"
+            },
+            {
+              "word": "elated",
+              "cn": "兴高采烈的；欢欣鼓舞的"
+            },
+            {
+              "word": "gratified",
+              "cn": "欣慰的；心满意足的"
+            }
+          ]
+        },
+        {
+          "id": "oms-102",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 102",
+          "episode": 102,
+          "title": "血迹引来不祥背鳍",
+          "visualCue": "船尾散开的暗红血迹还没散尽，一道刀锋般的青灰背鳍突然切开平静浪面",
+          "words": [
+            {
+              "word": "dorsal",
+              "cn": "背部的；背鳍的"
+            },
+            {
+              "word": "ominous",
+              "cn": "不祥的；凶兆的"
+            },
+            {
+              "word": "scent",
+              "cn": "气味；循味追踪"
+            },
+            {
+              "word": "trail",
+              "cn": "踪迹；血痕尾迹"
+            },
+            {
+              "word": "cleave",
+              "cn": "劈开；切开水面"
+            },
+            {
+              "word": "apprehension",
+              "cn": "忧虑；恐惧不安"
+            },
+            {
+              "word": "menace",
+              "cn": "威胁；危险分子"
+            }
+          ]
+        },
+        {
+          "id": "oms-103",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 103",
+          "episode": 103,
+          "title": "尖吻鲭鲨闪电突袭",
+          "visualCue": "体态流线的尖吻鲭鲨如蓝色鱼雷飞速逼近，张开锯齿利牙凶狠扑向马林鱼尾",
+          "words": [
+            {
+              "word": "mako",
+              "cn": "鲭鲨"
+            },
+            {
+              "word": "ambush",
+              "cn": "伏击；突袭"
+            },
+            {
+              "word": "ferocious",
+              "cn": "凶猛的；残暴的"
+            },
+            {
+              "word": "fang",
+              "cn": "尖牙；利齿"
+            },
+            {
+              "word": "serrated",
+              "cn": "锯齿状的"
+            },
+            {
+              "word": "ravenous",
+              "cn": "贪婪饥饿的；凶猛掠食的"
+            },
+            {
+              "word": "ruthless",
+              "cn": "无情的；冷酷的"
+            }
+          ]
+        },
+        {
+          "id": "oms-104",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 104",
+          "episode": 104,
+          "title": "迎头痛击却失鱼叉",
+          "visualCue": "老人眼疾手快把鱼叉狠扎进鲭鲨眉心，鲨鱼翻滚沉海却顺手扯断绳子带走了鱼叉",
+          "words": [
+            {
+              "word": "impale",
+              "cn": "刺穿；戳透"
+            },
+            {
+              "word": "skull",
+              "cn": "头骨；颅骨"
+            },
+            {
+              "word": "writhe",
+              "cn": "剧烈扭动翻滚"
+            },
+            {
+              "word": "flail",
+              "cn": "疯狂乱甩；猛烈拍打"
+            },
+            {
+              "word": "founder",
+              "cn": "沉没；下沉海底"
+            },
+            {
+              "word": "costly",
+              "cn": "代价高昂的"
+            },
+            {
+              "word": "disarm",
+              "cn": "解除武装；缴械"
+            }
+          ]
+        },
+        {
+          "id": "oms-105",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 105",
+          "episode": 105,
+          "title": "四十磅鱼肉惨遭撕裂",
+          "visualCue": "望着被撕去一大块的银亮马林鱼身，老人痛惜得仿佛自己身上被咬掉一块肉",
+          "words": [
+            {
+              "word": "mutilate",
+              "cn": "毁坏；残忍撕毁"
+            },
+            {
+              "word": "gouge",
+              "cn": "挖出；凿出大口子"
+            },
+            {
+              "word": "slab",
+              "cn": "厚大一块；大片"
+            },
+            {
+              "word": "ruin",
+              "cn": "毁坏；废墟"
+            },
+            {
+              "word": "grieve",
+              "cn": "悲痛；深感痛惜"
+            },
+            {
+              "word": "blemish",
+              "cn": "瑕疵；污损"
+            },
+            {
+              "word": "irreversible",
+              "cn": "不可逆转的；无法挽回的"
+            }
+          ]
+        },
+        {
+          "id": "oms-106",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 106",
+          "episode": 106,
+          "title": "木桨绑刀自制长矛",
+          "visualCue": "失去鱼叉绝不坐以待毙！老人掏出小刀死死绑在船桨顶端，临场造出简易长矛",
+          "words": [
+            {
+              "word": "improvise",
+              "cn": "即兴制造；临时凑合"
+            },
+            {
+              "word": "dagger",
+              "cn": "匕首；短刀"
+            },
+            {
+              "word": "wrap",
+              "cn": "缠绕；紧裹捆扎"
+            },
+            {
+              "word": "makeshift",
+              "cn": "临时的；权宜的"
+            },
+            {
+              "word": "weapon",
+              "cn": "武器；兵器"
+            },
+            {
+              "word": "resourceful",
+              "cn": "足智多谋的；机智的"
+            },
+            {
+              "word": "defend",
+              "cn": "保卫；抵御"
+            }
+          ]
+        },
+        {
+          "id": "oms-107",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 107",
+          "episode": 107,
+          "title": "双鲨并进贪婪围猎",
+          "visualCue": "两头丑陋的犁头鲨闻血而来，像贪婪清道夫一样左右夹击、摇头晃脑撕扯鱼身",
+          "words": [
+            {
+              "word": "scavenger",
+              "cn": "食腐动物；清道夫"
+            },
+            {
+              "word": "vicious",
+              "cn": "凶恶的；恶毒的"
+            },
+            {
+              "word": "greedy",
+              "cn": "贪婪的；贪吃的"
+            },
+            {
+              "word": "swarm",
+              "cn": "蜂拥而至；成群"
+            },
+            {
+              "word": "snout",
+              "cn": "吻部；长鼻嘴"
+            },
+            {
+              "word": "feral",
+              "cn": "凶残野性的；狂野的"
+            },
+            {
+              "word": "assault",
+              "cn": "猛烈袭击；攻击"
+            }
+          ]
+        },
+        {
+          "id": "oms-108",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 108",
+          "episode": 108,
+          "title": "白刃格斗连退恶鲨",
+          "visualCue": "老人挥舞绑刀船桨左刺右捅，精准击退两头凶恶掠食者，海水被搅得翻江倒海",
+          "words": [
+            {
+              "word": "prod",
+              "cn": "猛戳；捅刺"
+            },
+            {
+              "word": "repel",
+              "cn": "击退；驱逐"
+            },
+            {
+              "word": "deflect",
+              "cn": "格挡；偏转攻势"
+            },
+            {
+              "word": "combat",
+              "cn": "格斗；战斗"
+            },
+            {
+              "word": "fierce",
+              "cn": "凶猛的；激烈的"
+            },
+            {
+              "word": "retreat",
+              "cn": "撤退；退却"
+            },
+            {
+              "word": "valiant",
+              "cn": "英勇无畏的"
+            }
+          ]
+        },
+        {
+          "id": "oms-109",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 109",
+          "episode": 109,
+          "title": "刀刃崩断陷入绝境",
+          "visualCue": "一声清脆爆响，绑在桨头的钢刀竟咔嚓折断在恶鲨颚骨里，老人手握光杆木桨傻眼",
+          "words": [
+            {
+              "word": "shatter",
+              "cn": "粉碎；骤然折断"
+            },
+            {
+              "word": "fracture",
+              "cn": "断裂；骨折"
+            },
+            {
+              "word": "brittle",
+              "cn": "脆的；易碎的"
+            },
+            {
+              "word": "hilt",
+              "cn": "刀柄；剑柄"
+            },
+            {
+              "word": "helpless",
+              "cn": "无助的；束手无策的"
+            },
+            {
+              "word": "perilous",
+              "cn": "极其凶险的；危急的"
+            },
+            {
+              "word": "predicament",
+              "cn": "困境；窘境"
+            }
+          ]
+        },
+        {
+          "id": "oms-110",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 110",
+          "episode": 110,
+          "title": "抄起短棍死守尊严",
+          "visualCue": "没了刀枪还有短木棒！老渔夫高举沉重船棍怒吼，拼尽气力照着鲨鱼鼻子猛砸",
+          "words": [
+            {
+              "word": "truncheon",
+              "cn": "粗短木棒；警棍"
+            },
+            {
+              "word": "cudgel",
+              "cn": "短粗棒；棍打"
+            },
+            {
+              "word": "stout",
+              "cn": "粗壮结实的；坚毅的"
+            },
+            {
+              "word": "smash",
+              "cn": "猛砸；击碎"
+            },
+            {
+              "word": "batter",
+              "cn": "连续猛击；痛打"
+            },
+            {
+              "word": "fury",
+              "cn": "暴怒；狂怒"
+            },
+            {
+              "word": "unbowed",
+              "cn": "不屈服的；绝不低头的"
+            }
+          ]
+        },
+        {
+          "id": "oms-111",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 111",
+          "episode": 111,
+          "title": "残酷现实击碎美梦",
+          "visualCue": "日落时分马林鱼已残缺半边，老人强忍心碎却仍不放弃，盼望至少带回前半截",
+          "words": [
+            {
+              "word": "harsh",
+              "cn": "残酷的；严厉的"
+            },
+            {
+              "word": "dismal",
+              "cn": "惨淡阴郁的；令人沮丧的"
+            },
+            {
+              "word": "salvage",
+              "cn": "抢救；打捞挽回"
+            },
+            {
+              "word": "diminish",
+              "cn": "减少；缩小"
+            },
+            {
+              "word": "cling",
+              "cn": "紧抓不放；坚持"
+            },
+            {
+              "word": "forlorn",
+              "cn": "凄凉孤苦的；渺茫的"
+            },
+            {
+              "word": "aspiration",
+              "cn": "期盼；强烈愿望"
+            }
+          ]
+        },
+        {
+          "id": "oms-112",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 112",
+          "episode": 112,
+          "title": "暗夜鲨群倾巢狂咬",
+          "visualCue": "午夜漆黑海面涌来一整群疯癫恶鲨，小船被撞得咔咔摇晃，黑暗中只闻撕咬声",
+          "words": [
+            {
+              "word": "horde",
+              "cn": "蜂拥一大群；匪群"
+            },
+            {
+              "word": "ravage",
+              "cn": "洗劫；猛烈破坏"
+            },
+            {
+              "word": "murk",
+              "cn": "漆黑；昏暗不明"
+            },
+            {
+              "word": "chaos",
+              "cn": "一片混乱；无序"
+            },
+            {
+              "word": "snarl",
+              "cn": "咆哮；缠结"
+            },
+            {
+              "word": "plunder",
+              "cn": "掠夺；劫掠"
+            },
+            {
+              "word": "overwhelm",
+              "cn": "淹没；彻底压垮"
+            }
+          ]
+        },
+        {
+          "id": "oms-113",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 113",
+          "episode": 113,
+          "title": "拔下舵柄做最后武器",
+          "visualCue": "短棍也被鲨鱼叼走，老渔夫索性拔出硬木船舵柄双手挥砸，直砸得木柄啪嗒断裂",
+          "words": [
+            {
+              "word": "tiller",
+              "cn": "舵柄；舵杆"
+            },
+            {
+              "word": "wield",
+              "cn": "挥舞；行使"
+            },
+            {
+              "word": "splinter",
+              "cn": "裂成碎片；木刺"
+            },
+            {
+              "word": "ragged",
+              "cn": "参差破损的；衣衫褴褛的"
+            },
+            {
+              "word": "stump",
+              "cn": "残桩；断节"
+            },
+            {
+              "word": "futile",
+              "cn": "徒劳的；无用的"
+            },
+            {
+              "word": "gallant",
+              "cn": "英勇的；豪侠的"
+            }
+          ]
+        },
+        {
+          "id": "oms-114",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 114",
+          "episode": 114,
+          "title": "惨烈掠夺啃光只剩白骨",
+          "visualCue": "疯狂鲨群终于心满意足散去，船侧曾经耀眼的海洋霸主竟被啃得只剩雪白骨架",
+          "words": [
+            {
+              "word": "carcass",
+              "cn": "动物残骸；躯壳"
+            },
+            {
+              "word": "skeleton",
+              "cn": "骨架；骨骼"
+            },
+            {
+              "word": "strip",
+              "cn": "剥光；啃净"
+            },
+            {
+              "word": "hollow",
+              "cn": "空洞的；中空的"
+            },
+            {
+              "word": "devastate",
+              "cn": "彻底摧毁；使悲痛欲绝"
+            },
+            {
+              "word": "disperse",
+              "cn": "散开；消散"
+            },
+            {
+              "word": "aftermath",
+              "cn": "劫后余波；惨痛后果"
+            }
+          ]
+        },
+        {
+          "id": "oms-115",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 115",
+          "episode": 115,
+          "title": "口含铜腥吐向漆黑大海",
+          "visualCue": "精疲力竭的老人咳出一口带着铁锈味的咸唾沫吐入海里，咒骂恶鲨夺不走他的骨气",
+          "words": [
+            {
+              "word": "coppery",
+              "cn": "铜腥味的；红铜色的"
+            },
+            {
+              "word": "acrid",
+              "cn": "辛辣苦涩的；刺鼻的"
+            },
+            {
+              "word": "curse",
+              "cn": "咒骂；诅咒"
+            },
+            {
+              "word": "rancor",
+              "cn": "深仇敌意；怨恨"
+            },
+            {
+              "word": "contempt",
+              "cn": "蔑视；鄙夷不屑"
+            },
+            {
+              "word": "unbroken",
+              "cn": "未折断的；不屈的"
+            },
+            {
+              "word": "integrity",
+              "cn": "完整；气节尊严"
+            }
+          ]
+        },
+        {
+          "id": "oms-116",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 116",
+          "episode": 116,
+          "title": "轻舟减负如释重负",
+          "visualCue": "没了千斤鱼肉拖累，小木艇反倒轻快地顺风滑行，讽刺的轻松里透着深沉酸楚",
+          "words": [
+            {
+              "word": "irony",
+              "cn": "讽刺；反讽"
+            },
+            {
+              "word": "lighten",
+              "cn": "减轻；变轻松"
+            },
+            {
+              "word": "unencumbered",
+              "cn": "无负担的；轻装的"
+            },
+            {
+              "word": "poignant",
+              "cn": "令人心酸的；凄切的"
+            },
+            {
+              "word": "sardonic",
+              "cn": "嘲讽苦笑的；冷嘲的"
+            },
+            {
+              "word": "resign",
+              "cn": "顺从接受；辞去"
+            },
+            {
+              "word": "sobering",
+              "cn": "令人清醒反思的"
+            }
+          ]
+        },
+        {
+          "id": "oms-117",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 117",
+          "episode": 117,
+          "title": "自省驶出太远招来灾祸",
+          "visualCue": "老人在夜风中低声反思：错不在任何人，只因自己驶得太远打破了边界",
+          "words": [
+            {
+              "word": "reflect",
+              "cn": "反思；映照"
+            },
+            {
+              "word": "presumption",
+              "cn": "傲慢越界；狂妄自大"
+            },
+            {
+              "word": "transgress",
+              "cn": "越界；违背"
+            },
+            {
+              "word": "reckon",
+              "cn": "清算；思量估计"
+            },
+            {
+              "word": "accountable",
+              "cn": "应负责任的"
+            },
+            {
+              "word": "apologize",
+              "cn": "道歉；致歉"
+            },
+            {
+              "word": "reconcile",
+              "cn": "和解；释怀接受"
+            }
+          ]
+        },
+        {
+          "id": "oms-118",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 118",
+          "episode": 118,
+          "title": "战败后的异常宁静",
+          "visualCue": "拼尽所有手段后的彻底败北，反而卸下了三天三夜的重压，让心境回归奇异安宁",
+          "words": [
+            {
+              "word": "mellow",
+              "cn": "柔和宁静的；温润平和的"
+            },
+            {
+              "word": "reprieve",
+              "cn": "暂缓；如释重负的喘息"
+            },
+            {
+              "word": "surrender",
+              "cn": "交出；放弃抵抗"
+            },
+            {
+              "word": "detached",
+              "cn": "超然的；抽离的"
+            },
+            {
+              "word": "placid",
+              "cn": "平静的；温和的"
+            },
+            {
+              "word": "calmness",
+              "cn": "沉静；平和"
+            },
+            {
+              "word": "accept",
+              "cn": "接纳；坦然接受"
+            }
+          ]
+        },
+        {
+          "id": "oms-119",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 119",
+          "episode": 119,
+          "title": "远眺哈瓦那灯火红晕",
+          "visualCue": "漆黑海平面尽头终于映出哈瓦那城区的温暖光晕，久违的人间烟火指引归航",
+          "words": [
+            {
+              "word": "halo",
+              "cn": "光晕；红晕光环"
+            },
+            {
+              "word": "afield",
+              "cn": "在远方；离家远行"
+            },
+            {
+              "word": "aura",
+              "cn": "光环；氛围气息"
+            },
+            {
+              "word": "coast",
+              "cn": "海岸；沿海地带"
+            },
+            {
+              "word": "landmark",
+              "cn": "地标；航标"
+            },
+            {
+              "word": "inviting",
+              "cn": "诱人的；温暖召唤的"
+            },
+            {
+              "word": "homeland",
+              "cn": "家园；故乡"
+            }
+          ]
+        },
+        {
+          "id": "oms-120",
+          "batch": "batch5",
+          "chapter": "第五幕 · 决战鲨群",
+          "rime": "EP 120",
+          "episode": 120,
+          "title": "稳稳驶回静谧海湾",
+          "visualCue": "借着顺风滑入防波堤环抱的熟悉小湾，海浪顿时平息，漂泊三日的孤舟终于回家",
+          "words": [
+            {
+              "word": "cove",
+              "cn": "小海湾；澳"
+            },
+            {
+              "word": "leeward",
+              "cn": "背风的；避风一侧的"
+            },
+            {
+              "word": "berth",
+              "cn": "泊位；靠岸停泊"
+            },
+            {
+              "word": "slip",
+              "cn": "悄然滑入；轻滑"
+            },
+            {
+              "word": "haven",
+              "cn": "避风港；安全港"
+            },
+            {
+              "word": "return",
+              "cn": "归来；返回"
+            },
+            {
+              "word": "completion",
+              "cn": "终结；圆满完成"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "batch": "batch6",
+      "act": 6,
+      "chapter": "第六幕 · 残骸归港",
+      "theme": "残骸归港余韵",
+      "familyRange": "oms-121..oms-144",
+      "familyCount": 24,
+      "wordCount": 168,
+      "families": [
+        {
+          "id": "oms-121",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 121",
+          "episode": 121,
+          "title": "孤舟冲滩系绳礁石",
+          "visualCue": "无人迎接的深夜海滩上，老人拼着余力把小木艇拖上鹅卵石滩，牢牢拴在岩石上",
+          "words": [
+            {
+              "word": "pebble",
+              "cn": "鹅卵石；砾石"
+            },
+            {
+              "word": "boulder",
+              "cn": "巨石；大卵石"
+            },
+            {
+              "word": "scrape",
+              "cn": "刮擦；摩擦作响"
+            },
+            {
+              "word": "unstep",
+              "cn": "卸下（船桅）"
+            },
+            {
+              "word": "dismantle",
+              "cn": "拆卸；拆开"
+            },
+            {
+              "word": "quietude",
+              "cn": "幽静；万籁俱寂"
+            },
+            {
+              "word": "deserted",
+              "cn": "空无一人的；荒凉的"
+            }
+          ]
+        },
+        {
+          "id": "oms-122",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 122",
+          "episode": 122,
+          "title": "肩扛沉重桅杆蹒跚上坡",
+          "visualCue": "老渔夫把沉重船桅扛在伤痕累累的肩头，一步一喘攀爬通往草棚的陡峭土坡",
+          "words": [
+            {
+              "word": "shoulder",
+              "cn": "扛起；承担"
+            },
+            {
+              "word": "incline",
+              "cn": "斜坡；倾斜"
+            },
+            {
+              "word": "slog",
+              "cn": "步履沉重地跋涉"
+            },
+            {
+              "word": "plod",
+              "cn": "吃力缓行"
+            },
+            {
+              "word": "halt",
+              "cn": "停下；歇脚"
+            },
+            {
+              "word": "exhaustion",
+              "cn": "精疲力竭；虚脱"
+            },
+            {
+              "word": "ascent",
+              "cn": "攀登；上坡路"
+            }
+          ]
+        },
+        {
+          "id": "oms-123",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 123",
+          "episode": 123,
+          "title": "五次歇脚方抵家门",
+          "visualCue": "短短一段村路老人竟跪坐歇息五回，才终于踉跄推开简陋木门靠墙放下桅杆",
+          "words": [
+            {
+              "word": "kneel",
+              "cn": "跪下；屈膝"
+            },
+            {
+              "word": "respite",
+              "cn": "片刻喘息；暂歇"
+            },
+            {
+              "word": "gasp",
+              "cn": "喘息；倒抽气"
+            },
+            {
+              "word": "feeble",
+              "cn": "虚弱无力的"
+            },
+            {
+              "word": "recline",
+              "cn": "斜倚；靠坐歇息"
+            },
+            {
+              "word": "hasp",
+              "cn": "门扣；插销搭扣"
+            },
+            {
+              "word": "arrive",
+              "cn": "抵达；终于到达"
+            }
+          ]
+        },
+        {
+          "id": "oms-124",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 124",
+          "episode": 124,
+          "title": "倒头沉睡报纸床垫",
+          "visualCue": "连毯子都顾不上盖好，老人俯卧在垫着旧报纸的木板床上，掌心朝上瞬间酣睡",
+          "words": [
+            {
+              "word": "mattress",
+              "cn": "床垫；褥垫"
+            },
+            {
+              "word": "prone",
+              "cn": "俯卧的；易于……的"
+            },
+            {
+              "word": "blanket",
+              "cn": "毛毯；覆盖"
+            },
+            {
+              "word": "prostrate",
+              "cn": "俯卧的；精疲力尽倒下的"
+            },
+            {
+              "word": "slump",
+              "cn": "瘫倒；重重倒下"
+            },
+            {
+              "word": "oblivion",
+              "cn": "忘却；深度昏睡"
+            },
+            {
+              "word": "unconscious",
+              "cn": "失去知觉的；熟睡的"
+            }
+          ]
+        },
+        {
+          "id": "oms-125",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 125",
+          "episode": 125,
+          "title": "清晨潮水中晃动的巨骨",
+          "visualCue": "天亮后雪白巨大的脊骨连着巍峨尾鳍在浅水潮汐中轻轻摇曳，宛如海神遗迹",
+          "words": [
+            {
+              "word": "spine",
+              "cn": "脊骨；脊椎"
+            },
+            {
+              "word": "vertebra",
+              "cn": "椎骨；脊椎节"
+            },
+            {
+              "word": "bleached",
+              "cn": "泛白的；漂白的"
+            },
+            {
+              "word": "tide",
+              "cn": "潮汐；潮水"
+            },
+            {
+              "word": "relic",
+              "cn": "遗迹；残存圣物"
+            },
+            {
+              "word": "monument",
+              "cn": "丰碑；纪念碑"
+            },
+            {
+              "word": "stark",
+              "cn": "鲜明触目的；光秃的"
+            }
+          ]
+        },
+        {
+          "id": "oms-126",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 126",
+          "episode": 126,
+          "title": "围观渔民拉尺惊叹",
+          "visualCue": "全村渔民惊呆了，围着小艇团团转，有人急忙拉起麻绳量出足足十八英尺的传奇身长",
+          "words": [
+            {
+              "word": "flock",
+              "cn": "蜂拥聚集；人群"
+            },
+            {
+              "word": "gawk",
+              "cn": "目瞪口呆地凝视"
+            },
+            {
+              "word": "measure",
+              "cn": "测量；量度"
+            },
+            {
+              "word": "span",
+              "cn": "跨度；全长"
+            },
+            {
+              "word": "wonder",
+              "cn": "惊叹；奇观"
+            },
+            {
+              "word": "feat",
+              "cn": "壮举；惊人功绩"
+            },
+            {
+              "word": "unprecedented",
+              "cn": "史无前例的；空前的"
+            }
+          ]
+        },
+        {
+          "id": "oms-127",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 127",
+          "episode": 127,
+          "title": "少年探望伤手落泪",
+          "visualCue": "小徒弟清晨推门瞧见老渔夫满是深疤的双手，心疼得再也忍不住红着眼眶大哭",
+          "words": [
+            {
+              "word": "stare",
+              "cn": "凝视；盯着看"
+            },
+            {
+              "word": "bruise",
+              "cn": "淤青；青肿"
+            },
+            {
+              "word": "weep",
+              "cn": "哭泣；流泪"
+            },
+            {
+              "word": "lament",
+              "cn": "痛哭；悲痛哀叹"
+            },
+            {
+              "word": "heartache",
+              "cn": "心痛；悲伤"
+            },
+            {
+              "word": "mourn",
+              "cn": "哀痛；悲伤悼念"
+            },
+            {
+              "word": "empathy",
+              "cn": "共情；感同身受"
+            }
+          ]
+        },
+        {
+          "id": "oms-128",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 128",
+          "episode": 128,
+          "title": "滚烫咖啡温暖重逢",
+          "visualCue": "少年一路小跑从酒馆端来一大罐冒着热气的甜咖啡，守在床边等老渔夫醒来喝下",
+          "words": [
+            {
+              "word": "kettle",
+              "cn": "水壶；煮水铁壶"
+            },
+            {
+              "word": "brew",
+              "cn": "冲泡；煮制"
+            },
+            {
+              "word": "canister",
+              "cn": "金属罐；圆筒罐"
+            },
+            {
+              "word": "arouse",
+              "cn": "唤醒；唤起"
+            },
+            {
+              "word": "comfort",
+              "cn": "慰藉；使舒适"
+            },
+            {
+              "word": "warmth",
+              "cn": "温暖；温情"
+            },
+            {
+              "word": "reunion",
+              "cn": "重逢；团聚"
+            }
+          ]
+        },
+        {
+          "id": "oms-129",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 129",
+          "episode": 129,
+          "title": "涂抹药膏悉心疗伤",
+          "visualCue": "少年找来干净衬衫、清凉药膏和热饭菜，郑重嘱咐老头好好养伤把伤口治好",
+          "words": [
+            {
+              "word": "ointment",
+              "cn": "药膏；软膏"
+            },
+            {
+              "word": "soothing",
+              "cn": "舒缓镇痛的"
+            },
+            {
+              "word": "bandage",
+              "cn": "绷带；包扎"
+            },
+            {
+              "word": "salve",
+              "cn": "药膏；抚慰疗伤"
+            },
+            {
+              "word": "nurse",
+              "cn": "悉心照料；护理康复"
+            },
+            {
+              "word": "recuperate",
+              "cn": "休养；康复"
+            },
+            {
+              "word": "attentive",
+              "cn": "细心体贴的；周到的"
+            }
+          ]
+        },
+        {
+          "id": "oms-130",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 130",
+          "episode": 130,
+          "title": "赠送长剑作为纪念",
+          "visualCue": "老人把马林鱼锋利长吻送给少年留作珍贵纪念，村里搜救队也为找到老人松了口气",
+          "words": [
+            {
+              "word": "keepsake",
+              "cn": "纪念品；信物"
+            },
+            {
+              "word": "bequeath",
+              "cn": "遗赠；郑重传给"
+            },
+            {
+              "word": "rescue",
+              "cn": "营救；搜救"
+            },
+            {
+              "word": "patrol",
+              "cn": "巡逻队；海上搜救巡逻"
+            },
+            {
+              "word": "scour",
+              "cn": "彻底搜寻；遍寻"
+            },
+            {
+              "word": "gladness",
+              "cn": "欣慰；由衷喜悦"
+            },
+            {
+              "word": "heartening",
+              "cn": "令人鼓舞欣慰的"
+            }
+          ]
+        },
+        {
+          "id": "oms-131",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 131",
+          "episode": 131,
+          "title": "师徒誓约再度出海",
+          "visualCue": "少年拍胸脯宣布以后不管家人反对都要跟着师傅出海，约定一起打造更锋利的新鱼叉",
+          "words": [
+            {
+              "word": "pledge",
+              "cn": "发誓；庄严保证"
+            },
+            {
+              "word": "flout",
+              "cn": "无视反对；公然违抗"
+            },
+            {
+              "word": "forge",
+              "cn": "锻造；缔造"
+            },
+            {
+              "word": "alliance",
+              "cn": "结盟；同盟搭档"
+            },
+            {
+              "word": "mentor",
+              "cn": "导师；良师"
+            },
+            {
+              "word": "legacy",
+              "cn": "传承；精神遗产"
+            },
+            {
+              "word": "renew",
+              "cn": "重焕；重新开始"
+            }
+          ]
+        },
+        {
+          "id": "oms-132",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 132",
+          "episode": 132,
+          "title": "露台游客闹出大乌龙",
+          "visualCue": "岸边露台上的外地游客指着漂浮的巨型马林鱼骨架，竟误认成大鲨鱼，令人啼笑皆非",
+          "words": [
+            {
+              "word": "terrace",
+              "cn": "露台；阳台"
+            },
+            {
+              "word": "tourist",
+              "cn": "游客；观光客"
+            },
+            {
+              "word": "blunder",
+              "cn": "大错；愚蠢乌龙"
+            },
+            {
+              "word": "ignorant",
+              "cn": "无知的；不了解的"
+            },
+            {
+              "word": "oblivious",
+              "cn": "浑然不觉的；未察觉的"
+            },
+            {
+              "word": "misinterpret",
+              "cn": "误解；曲解"
+            },
+            {
+              "word": "absurd",
+              "cn": "荒谬的；可笑的"
+            }
+          ]
+        },
+        {
+          "id": "oms-133",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 133",
+          "episode": 133,
+          "title": "侍者欲言又止的叹息",
+          "visualCue": "餐馆侍者本想解释那条巨鱼遭鲨群撕咬的悲壮始末，却词不达意只剩一声无奈叹息",
+          "words": [
+            {
+              "word": "waiter",
+              "cn": "侍者；服务员"
+            },
+            {
+              "word": "gesture",
+              "cn": "比划；手势"
+            },
+            {
+              "word": "convey",
+              "cn": "传达；表达"
+            },
+            {
+              "word": "misunderstand",
+              "cn": "误会；听错"
+            },
+            {
+              "word": "superficial",
+              "cn": "肤浅的；流于表面的"
+            },
+            {
+              "word": "indifference",
+              "cn": "冷漠；漠不关心"
+            },
+            {
+              "word": "unaware",
+              "cn": "未意识到的"
+            }
+          ]
+        },
+        {
+          "id": "oms-134",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 134",
+          "episode": 134,
+          "title": "风浪无情见证硬汉风骨",
+          "visualCue": "海风依旧不知疲倦地吹过港口，渔村里人人私下赞叹老人展现的罕见硬汉气魄",
+          "words": [
+            {
+              "word": "admire",
+              "cn": "钦佩；赞美"
+            },
+            {
+              "word": "respect",
+              "cn": "尊敬；敬重"
+            },
+            {
+              "word": "stature",
+              "cn": "声望；精神高度"
+            },
+            {
+              "word": "mettle",
+              "cn": "气概；勇气韧性"
+            },
+            {
+              "word": "testament",
+              "cn": "明证；有力证明"
+            },
+            {
+              "word": "heroic",
+              "cn": "英雄般的；英勇的"
+            },
+            {
+              "word": "indelible",
+              "cn": "难以磨灭的；永志不忘的"
+            }
+          ]
+        },
+        {
+          "id": "oms-135",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 135",
+          "episode": 135,
+          "title": "渔村流言一扫而空",
+          "visualCue": "从前笑话老人倒霉透顶的渔民如今全闭上了嘴，眼神里透出由衷愧疚与敬佩",
+          "words": [
+            {
+              "word": "rumor",
+              "cn": "流言；谣言"
+            },
+            {
+              "word": "dispel",
+              "cn": "驱散；消除"
+            },
+            {
+              "word": "skeptic",
+              "cn": "怀疑论者；质疑者"
+            },
+            {
+              "word": "vindicate",
+              "cn": "证明清白；雪耻正名"
+            },
+            {
+              "word": "abashed",
+              "cn": "羞愧难安的；局促不安的"
+            },
+            {
+              "word": "contrite",
+              "cn": "愧疚懊悔的"
+            },
+            {
+              "word": "redeem",
+              "cn": "挽回声誉；弥补"
+            }
+          ]
+        },
+        {
+          "id": "oms-136",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 136",
+          "episode": 136,
+          "title": "破损渔具重修待发",
+          "visualCue": "院子里摊开磨毛的钓绳、折断的舵柄与新铁片，修补匠叮当敲打准备下一段征程",
+          "words": [
+            {
+              "word": "repair",
+              "cn": "修复；修缮"
+            },
+            {
+              "word": "overhaul",
+              "cn": "彻底检修；大修"
+            },
+            {
+              "word": "whittle",
+              "cn": "削木；细心雕琢"
+            },
+            {
+              "word": "temper",
+              "cn": "淬火锻炼；脾气"
+            },
+            {
+              "word": "durable",
+              "cn": "耐用的；持久的"
+            },
+            {
+              "word": "equip",
+              "cn": "装备；配备"
+            },
+            {
+              "word": "prepare",
+              "cn": "筹备；准备"
+            }
+          ]
+        },
+        {
+          "id": "oms-137",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 137",
+          "episode": 137,
+          "title": "沧海桑田间的渺小与伟大",
+          "visualCue": "辽阔大海吞没了无数渔船与鱼骨，却永远吞不掉老渔夫渺小身躯里那团炽热尊严",
+          "words": [
+            {
+              "word": "finite",
+              "cn": "有限的"
+            },
+            {
+              "word": "infinite",
+              "cn": "无限的；无穷的"
+            },
+            {
+              "word": "insignificant",
+              "cn": "微不足道的；渺小的"
+            },
+            {
+              "word": "grandeur",
+              "cn": "宏伟；庄严崇高"
+            },
+            {
+              "word": "transcend",
+              "cn": "超越；胜过"
+            },
+            {
+              "word": "conquest",
+              "cn": "征服；精神凯旋"
+            },
+            {
+              "word": "immortal",
+              "cn": "不朽的；永垂不朽的"
+            }
+          ]
+        },
+        {
+          "id": "oms-138",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 138",
+          "episode": 138,
+          "title": "与失败和解的真正赢家",
+          "visualCue": "虽未带回半两鱼肉，但老渔夫在极限搏斗中超越了自我，收获了无可剥夺的精神凯旋",
+          "words": [
+            {
+              "word": "setback",
+              "cn": "挫折；受挫"
+            },
+            {
+              "word": "adversity",
+              "cn": "逆境；困境"
+            },
+            {
+              "word": "prevail",
+              "cn": "获胜；占据上风"
+            },
+            {
+              "word": "moral",
+              "cn": "道德的；精神上的"
+            },
+            {
+              "word": "merit",
+              "cn": "价值；功绩品德"
+            },
+            {
+              "word": "unconquered",
+              "cn": "未被征服的"
+            },
+            {
+              "word": "dignified",
+              "cn": "有尊严的；庄重的"
+            }
+          ]
+        },
+        {
+          "id": "oms-139",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 139",
+          "episode": 139,
+          "title": "两代人的无声传承",
+          "visualCue": "少年坐在草棚门边静静守护熟睡的老人，海员的勇气与善良正悄然传递到下一代手中",
+          "words": [
+            {
+              "word": "successor",
+              "cn": "继承人；接班人"
+            },
+            {
+              "word": "inherit",
+              "cn": "继承；传承"
+            },
+            {
+              "word": "guardian",
+              "cn": "守护者；监护人"
+            },
+            {
+              "word": "stewardship",
+              "cn": "守护职责；管理传承"
+            },
+            {
+              "word": "continuity",
+              "cn": "延续性；薪火相传"
+            },
+            {
+              "word": "dedicate",
+              "cn": "奉献；全心倾注"
+            },
+            {
+              "word": "nurture",
+              "cn": "培养；滋养"
+            }
+          ]
+        },
+        {
+          "id": "oms-140",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 140",
+          "episode": 140,
+          "title": "潮水退去留下洁白余韵",
+          "visualCue": "退潮后的海滩平静如初，唯有被浪花反复冲刷的雪白残骸无声诉说着三天三夜史诗",
+          "words": [
+            {
+              "word": "ebb",
+              "cn": "退潮；衰退"
+            },
+            {
+              "word": "fleeting",
+              "cn": "转瞬即逝的；消逝的"
+            },
+            {
+              "word": "epic",
+              "cn": "史诗般的；宏大传奇"
+            },
+            {
+              "word": "chronicle",
+              "cn": "编年史；记录传奇"
+            },
+            {
+              "word": "fading",
+              "cn": "渐隐的；淡去的"
+            },
+            {
+              "word": "eloquent",
+              "cn": "雄辩的；无声胜有声的"
+            },
+            {
+              "word": "resonate",
+              "cn": "共鸣；回响"
+            }
+          ]
+        },
+        {
+          "id": "oms-141",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 141",
+          "episode": 141,
+          "title": "老渔夫的极简人生哲学",
+          "visualCue": "茅棚四壁空空却满屋清风，老渔夫以克制极简的生活姿态，活出比富豪更丰盈的心灵",
+          "words": [
+            {
+              "word": "austere",
+              "cn": "朴素简朴的；严峻的"
+            },
+            {
+              "word": "spartan",
+              "cn": "简朴克己的；斯巴达式的"
+            },
+            {
+              "word": "contentment",
+              "cn": "知足；满足感"
+            },
+            {
+              "word": "essence",
+              "cn": "本质；精髓"
+            },
+            {
+              "word": "authentic",
+              "cn": "真实的；纯粹的"
+            },
+            {
+              "word": "wisdom",
+              "cn": "智慧；人生哲理"
+            },
+            {
+              "word": "sobriety",
+              "cn": "清醒克制；朴素庄重"
+            }
+          ]
+        },
+        {
+          "id": "oms-142",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 142",
+          "episode": 142,
+          "title": "信风再起吹响新季序曲",
+          "visualCue": "港湾外东北季风再度呼啸，卷起洁白浪花，预示着新一季更丰盛的远洋渔汛即将到来",
+          "words": [
+            {
+              "word": "era",
+              "cn": "时代；新周期"
+            },
+            {
+              "word": "herald",
+              "cn": "预示；先驱"
+            },
+            {
+              "word": "vigorous",
+              "cn": "精力充沛的；强劲的"
+            },
+            {
+              "word": "prospect",
+              "cn": "前景；展望"
+            },
+            {
+              "word": "vista",
+              "cn": "远景；壮阔展望"
+            },
+            {
+              "word": "rekindle",
+              "cn": "重燃（希望、斗志）"
+            },
+            {
+              "word": "odyssey",
+              "cn": "史诗远航；漫长历险"
+            }
+          ]
+        },
+        {
+          "id": "oms-143",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 143",
+          "episode": 143,
+          "title": "梦境滤去伤痛唯留美好",
+          "visualCue": "老渔夫的梦里没有血腥恶鲨，也没有疲惫风浪，只有金色海岸与柔和海风抚慰心灵",
+          "words": [
+            {
+              "word": "banish",
+              "cn": "驱逐；抛开烦恼"
+            },
+            {
+              "word": "nightmare",
+              "cn": "噩梦；可怕经历"
+            },
+            {
+              "word": "lullaby",
+              "cn": "摇篮曲；安抚之声"
+            },
+            {
+              "word": "repose",
+              "cn": "安息；宁静休息"
+            },
+            {
+              "word": "bliss",
+              "cn": "极乐；欣喜安宁"
+            },
+            {
+              "word": "untroubled",
+              "cn": "无忧无虑的；安详的"
+            },
+            {
+              "word": "fantasy",
+              "cn": "幻想；美妙梦境"
+            }
+          ]
+        },
+        {
+          "id": "oms-144",
+          "batch": "batch6",
+          "chapter": "第六幕 · 残骸归港",
+          "rime": "EP 144",
+          "episode": 144,
+          "title": "大结局：老人梦见了狮子",
+          "visualCue": "午后斜阳洒进茅草棚，少年安静守在床畔，熟睡的老渔夫嘴角含笑，又梦见了海岸上的狮子",
+          "words": [
+            {
+              "word": "golden",
+              "cn": "金色的；辉煌美好的"
+            },
+            {
+              "word": "ardor",
+              "cn": "炽热激情；热忱"
+            },
+            {
+              "word": "timeless",
+              "cn": "永恒的；超越时代的"
+            },
+            {
+              "word": "emblem",
+              "cn": "象征；徽章"
+            },
+            {
+              "word": "zeal",
+              "cn": "热忱；满腔生机"
+            },
+            {
+              "word": "everlasting",
+              "cn": "永恒的；长存的"
+            },
+            {
+              "word": "lionhearted",
+              "cn": "勇敢如狮的；胆大无畏的"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

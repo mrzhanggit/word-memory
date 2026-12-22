@@ -48,7 +48,7 @@ export default function InfoTip({ text, label = '说明', align = 'left' }: Info
       {open && (
         <div
           role="tooltip"
-          className={`absolute top-full mt-2 z-50 w-64 sm:w-72 rounded-2xl surface-card-sm p-3.5 text-xs leading-relaxed text-muted font-normal ${
+          className={`absolute top-full mt-2 z-50 w-64 sm:w-72 max-w-[calc(100vw-2rem)] rounded-2xl surface-card-sm p-3.5 text-xs leading-relaxed text-muted font-normal whitespace-pre-line ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >

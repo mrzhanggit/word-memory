@@ -24,8 +24,9 @@ export function resolveYoudaoAudioUrl(text: string, accent: Accent = 'us'): stri
 
 /**
  * 返回按优先级排序的音频候选 URL 列表：
- * 1. 自持音频（VITE_AUDIO_BASE 或本地 public/audio，仅单词）
- * 2. 有道在线固定发音（高音质真人/固定音源，自持 404 时无缝回退）
+ * 1. 远端自持音频（若配置了 VITE_AUDIO_BASE，仅单词）
+ * 2. 本地静态音频（`${BASE_URL}audio/...`，作为远端 404 或本地新资产的无缝回退）
+ * 3. 有道在线固定发音（高音质真人/固定音源，自持 404 时无缝回退）
  */
 export function resolveAudioCandidates(text: string, accent: Accent = 'us'): string[] {
   const t = text.trim();
@@ -37,10 +38,16 @@ export function resolveAudioCandidates(text: string, accent: Accent = 'us'): str
   const localBase = ((import.meta.env?.BASE_URL as string | undefined) || '/').replace(/\/+$/, '');
 
   if (isSingleWord) {
+    const file = audioFileName(t, accent);
+    const localUrl = `${localBase}/audio/${file}`;
     if (envBase) {
-      urls.push(`${envBase}/${audioFileName(t, accent)}`);
+      const remoteUrl = `${envBase}/${file}`;
+      urls.push(remoteUrl);
+      if (localUrl !== remoteUrl) {
+        urls.push(localUrl);
+      }
     } else {
-      urls.push(`${localBase}/audio/${audioFileName(t, accent)}`);
+      urls.push(localUrl);
     }
   }
 

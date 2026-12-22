@@ -104,7 +104,10 @@ export default function Stats() {
     { icon: BookOpenText, label: '今日已练', value: `${todayCount}/${meta.dailyGoal}`, sub: `到期 ${dueWords.length} 词`, color: '#7a5c9e' },
   ];
 
-  const totalUnique = 1831;
+  const totalUnique = useMemo(
+    () => Math.max(1, new Set(allWords.map((w) => w.word.toLowerCase())).size),
+    [],
+  );
   const stageBars = [
     { label: '已掌握', count: stageCounts.mastered, color: 'var(--ok)' },
     { label: '复习巩固', count: stageCounts.review, color: '#4a6fa5' },

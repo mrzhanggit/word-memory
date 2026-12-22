@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * 词库与媒体资产自动化体检脚本。
- * 校验：词族 ID 唯一、场景插画 100% 存在、每个单词在故事中有高亮关联、
- * 词典覆盖率、以及是否有明显脏数据。
+ * 校验：词族 ID 唯一、packId 与 mode 合法性、场景插画 100% 存在、
+ * 每个单词在故事中有高亮关联、词典覆盖率、各词包族数/词数统计以及脏数据检查。
  */
 import esbuild from 'esbuild';
 import fs from 'node:fs';
@@ -12,17 +12,31 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-const built = await esbuild.build({
-  entryPoints: [path.join(ROOT, 'src/data/families.ts')],
-  bundle: true,
-  write: false,
-  format: 'esm',
-});
+async function loadTs(relPath) {
+  const built = await esbuild.build({
+    entryPoints: [path.join(ROOT, relPath)],
+    bundle: true,
+    write: false,
+    format: 'esm',
+  });
+  return import('data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].text).toString('base64'));
+}
 
-const mod = await import(
-  'data:text/javascript;base64,' + Buffer.from(built.outputFiles[0].text).toString('base64')
-);
-const { families, allWords, totalWordCount } = mod;
+const [{ families, totalWordCount }, packsMod] = await Promise.all([
+  loadTs('src/data/families.ts'),
+  loadTs('src/data/packs.ts'),
+]);
+
+const {
+  wordPacks,
+  packById,
+  VALID_FAMILY_MODES,
+  getFamilyPackId,
+  getFamilyMode,
+  getAllPackStats,
+} = packsMod;
+
+const validModeSet = new Set(VALID_FAMILY_MODES);
 
 const sceneDir = path.join(ROOT, 'public/scenes');
 const scenes = new Set(
@@ -40,6 +54,20 @@ const uniqueWords = new Set();
 for (const f of families) {
   if (seenFamilyIds.has(f.id)) errors.push(`重复词族 ID: ${f.id}`);
   seenFamilyIds.add(f.id);
+
+  // 校验 packId 与 mode 合法性
+  const resolvedPackId = getFamilyPackId(f);
+  if (!packById.has(resolvedPackId)) {
+    errors.push(`非法词包 packId: ${f.id} -> ${f.packId}`);
+  }
+  if (f.mode !== undefined && !validModeSet.has(f.mode)) {
+    errors.push(`非法成族模式 mode: ${f.id} -> ${f.mode}`);
+  } else {
+    const resolvedMode = getFamilyMode(f);
+    if (!validModeSet.has(resolvedMode)) {
+      errors.push(`解析后的成族模式非法: ${f.id} -> ${resolvedMode}`);
+    }
+  }
 
   if (!f.scene) {
     errors.push(`词族缺少场景图: ${f.id}`);
@@ -75,9 +103,17 @@ if (Number(dictPct) < 90) {
   warnings.push(`词典覆盖率偏低: ${dictCovered}/${uniqueWords.size} (${dictPct}%)`);
 }
 
+const packStats = getAllPackStats(families);
+
 console.log(
-  `✓ 词族 ${families.length} | 词位 ${totalWordCount} | 独立词 ${uniqueWords.size} | 词典覆盖 ${dictCovered}/${uniqueWords.size} (${dictPct}%)`,
+  `✓ 总计：词族 ${families.length} | 词位 ${totalWordCount} | 独立词 ${uniqueWords.size} | 词典覆盖 ${dictCovered}/${uniqueWords.size} (${dictPct}%)`,
 );
+for (const pack of wordPacks) {
+  const st = packStats[pack.id];
+  console.log(
+    `  · [${pack.id}] ${pack.name} (${pack.mode}): ${st.familyCount} 组 | ${st.wordSlotCount} 词位 | ${st.uniqueWordCount} 独立词`,
+  );
+}
 if (warnings.length) {
   console.warn(`! 警告 (${warnings.length}):`);
   for (const w of warnings) console.warn('  -', w);

@@ -2,9 +2,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { ArrowRight, Layers, Search, Volume2, X } from 'lucide-react';
 import { allWords, families } from '../data/families';
+import { filterFamiliesByPack, getWordPack } from '../data/packs';
 import { formatRimeLabel } from '../lib/format';
 import { speak } from '../lib/audioPlayer';
 import { useProgressCtx } from '../hooks/progressContext';
+import { useActivePack } from '../hooks/useActivePack';
+import type { ActivePackId } from '../types';
+import PackSwitcher from './PackSwitcher';
 
 interface CommandSearchProps {
   open: boolean;
@@ -13,15 +17,27 @@ interface CommandSearchProps {
 
 export default function CommandSearch({ open, onClose }: CommandSearchProps) {
   const [query, setQuery] = useState('');
+  const [overridePack, setOverridePack] = useState<ActivePackId | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const navigate = useNavigate();
   const { progress } = useProgressCtx();
+  const { activePack } = useActivePack();
+
+  const searchPack = overridePack ?? activePack;
+
+  const handleClose = () => {
+    setOverridePack(null);
+    onClose();
+  };
 
   useEffect(() => {
     if (!open) return;
     const t = setTimeout(() => inputRef.current?.focus(), 30);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') {
+        setOverridePack(null);
+        onClose();
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => {
@@ -30,23 +46,30 @@ export default function CommandSearch({ open, onClose }: CommandSearchProps) {
     };
   }, [open, onClose]);
 
+  const scopedFamilies = useMemo(() => filterFamiliesByPack(families, searchPack), [searchPack]);
+  const scopedWords = useMemo(
+    () => (searchPack === 'all' ? allWords : allWords.filter((w) => w.packId === searchPack)),
+    [searchPack],
+  );
+
   const { matchedWords, matchedFamilies } = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
       return {
         matchedWords: [],
-        matchedFamilies: families.slice(0, 6),
+        matchedFamilies: scopedFamilies.slice(0, 6),
       };
     }
 
     const words = [];
     const seen = new Set<string>();
-    for (const w of allWords) {
+    for (const w of scopedWords) {
       if (seen.has(w.word)) continue;
       if (
         w.word.toLowerCase().includes(q) ||
         w.cn.toLowerCase().includes(q) ||
-        w.rime.toLowerCase().includes(q)
+        w.rime.toLowerCase().includes(q) ||
+        (w.note && w.note.toLowerCase().includes(q))
       ) {
         seen.add(w.word);
         words.push(w);
@@ -54,31 +77,34 @@ export default function CommandSearch({ open, onClose }: CommandSearchProps) {
       }
     }
 
-    const fams = families
+    const fams = scopedFamilies
       .filter(
         (f) =>
           f.rime.toLowerCase().includes(q) ||
           f.title.toLowerCase().includes(q) ||
           f.subtitle.toLowerCase().includes(q) ||
+          (f.chapter && f.chapter.toLowerCase().includes(q)) ||
           f.id.toLowerCase().includes(q),
       )
       .slice(0, 8);
 
     return { matchedWords: words, matchedFamilies: fams };
-  }, [query]);
+  }, [query, scopedFamilies, scopedWords]);
 
   if (!open) return null;
 
   const goFamily = (id: string) => {
     setQuery('');
-    onClose();
+    handleClose();
     navigate(`/family/${id}`);
   };
+
+  const emptyPackMeta = searchPack !== 'all' ? getWordPack(searchPack) : undefined;
 
   return (
     <div
       className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-start justify-center p-4 pt-12 sm:pt-20"
-      onClick={onClose}
+      onClick={handleClose}
     >
       <div
         className="w-full max-w-xl rounded-3xl surface-card overflow-hidden"
@@ -90,7 +116,7 @@ export default function CommandSearch({ open, onClose }: CommandSearchProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜英文单词、中文意思、词根（如 shark / 鲨鱼 / ARK）"
+            placeholder="搜单词、中文、词根或章节（如 shark / 鲨鱼 / EP 01）"
             className="flex-1 bg-transparent text-base font-medium outline-none placeholder:text-subtle"
           />
           {query && (
@@ -105,14 +131,33 @@ export default function CommandSearch({ open, onClose }: CommandSearchProps) {
           )}
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="px-2 py-1 rounded-lg text-xs font-bold surface-soft text-muted"
           >
             ESC
           </button>
         </div>
 
-        <div className="max-h-[62vh] overflow-y-auto p-3 space-y-4">
+        <div className="px-4 py-2 border-b border-[var(--ink-line)] surface-soft">
+          <PackSwitcher compact value={searchPack} onChange={setOverridePack} />
+        </div>
+
+        <div className="max-h-[58vh] overflow-y-auto p-3 space-y-4">
+          {scopedFamilies.length === 0 ? (
+            <div className="py-10 text-center space-y-3">
+              <p className="text-sm font-bold text-muted">
+                「{emptyPackMeta?.shortName ?? searchPack}」词包内容即将上线
+              </p>
+              <button
+                type="button"
+                onClick={() => setOverridePack('all')}
+                className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--ink)] text-[var(--paper)] text-xs font-bold"
+              >
+                切换到全部词包搜索
+              </button>
+            </div>
+          ) : (
+            <>
           {matchedWords.length > 0 && (
             <div>
               <p className="px-2 pb-1.5 text-xs font-bold text-subtle">单词结果 ({matchedWords.length})</p>
@@ -196,6 +241,8 @@ export default function CommandSearch({ open, onClose }: CommandSearchProps) {
             <div className="py-10 text-center text-sm text-muted">
               未找到与「{query}」匹配的单词或词族
             </div>
+          )}
+            </>
           )}
         </div>
       </div>

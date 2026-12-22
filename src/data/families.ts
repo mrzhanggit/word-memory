@@ -8,6 +8,8 @@ import { familiesBatch6 } from './families-batch6';
 import { familiesBatch7 } from './families-batch7';
 import { familiesBatch8 } from './families-batch8';
 import { familiesBatch9 } from './families-batch9';
+import { oldManSeaFamilies } from './old-man-sea';
+import { getFamilyMode, getFamilyPackId } from './packs';
 import { syncedScenes } from './synced-scenes';
 
 // 数据来自《图像英文记忆法》：X轴Y轴记忆法 + 荒谬故事串联
@@ -328,7 +330,7 @@ const baseFamilies: WordFamily[] = [
   },
 ];
 
-// 总词族 = 原有9族 + 后续各批次
+// 总词族 = 经典 378 族 + 进阶词包挂载点
 const familyData: WordFamily[] = [
   ...baseFamilies,
   ...familiesBatch1,
@@ -340,6 +342,7 @@ const familyData: WordFamily[] = [
   ...familiesBatch7,
   ...familiesBatch8,
   ...familiesBatch9,
+  ...oldManSeaFamilies,
 ];
 
 export const families: WordFamily[] = familyData.map((family) => ({
@@ -349,6 +352,17 @@ export const families: WordFamily[] = familyData.map((family) => ({
 
 export const totalWordCount = families.reduce((s, f) => s + f.words.length, 0);
 
-export const allWords = families.flatMap((f) =>
-  f.words.map((w) => ({ ...w, familyId: f.id, familyTitle: f.title, rime: f.rime, color: f.color }))
-);
+export const allWords = families.flatMap((f) => {
+  const packId = getFamilyPackId(f);
+  const mode = getFamilyMode(f);
+  return f.words.map((w) => ({
+    ...w,
+    familyId: f.id,
+    familyTitle: f.title,
+    rime: f.rime,
+    color: f.color,
+    packId,
+    mode,
+    chapter: f.chapter,
+  }));
+});

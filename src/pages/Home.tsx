@@ -5,6 +5,7 @@ import {
   Axis3d,
   BookOpenText,
   ChevronDown,
+  Compass,
   Flame,
   Image as ImageIcon,
   Layers,
@@ -15,11 +16,12 @@ import {
   Sparkles,
   Swords,
 } from 'lucide-react';
-import { families, totalWordCount } from '../data/families';
 import { useProgressCtx } from '../hooks/progressContext';
-import { formatRimeLabel } from '../lib/format';
+import { useActivePack } from '../hooks/useActivePack';
+import { formatFamilyBadge, formatRimeLabel } from '../lib/format';
 import SceneImage from '../components/SceneImage';
 import InfoTip from '../components/InfoTip';
+import PackSwitcher from '../components/PackSwitcher';
 
 const methods = [
   {
@@ -61,29 +63,60 @@ const methods = [
 ];
 
 export default function Home() {
-  const { progress, masteredCount, seenCount, dueWords, todayCount, streak, meta } = useProgressCtx();
+  const { progress, seenCount, dueWords, todayCount, streak, meta } = useProgressCtx();
+  const { activePack, setActivePack, activePackMeta, packFamilies, packWordSlotCount, packWordSet } = useActivePack();
   const [showMethods, setShowMethods] = useState(() => seenCount === 0);
 
+  const packDueWords = useMemo(
+    () => (activePack === 'all' ? dueWords : dueWords.filter((w) => packWordSet.has(w.toLowerCase()))),
+    [activePack, dueWords, packWordSet],
+  );
+
+  const packMasteredCount = useMemo(() => {
+    let count = 0;
+    for (const w of packWordSet) {
+      if (progress[w]?.mastered) count++;
+    }
+    return count;
+  }, [packWordSet, progress]);
+
   const { nextFamily, nextIndex, previewFamilies } = useMemo(() => {
-    const unfinished: { family: (typeof families)[number]; index: number }[] = [];
-    families.forEach((f, index) => {
+    if (!packFamilies.length) {
+      return { nextFamily: null, nextIndex: 0, previewFamilies: [] as typeof packFamilies };
+    }
+    const unfinished: { family: (typeof packFamilies)[number]; index: number }[] = [];
+    packFamilies.forEach((f, index) => {
       const done = f.words.length > 0 && f.words.every((w) => progress[w.word]?.mastered);
       if (!done) unfinished.push({ family: f, index });
     });
-    const first = unfinished[0] ?? { family: families[0], index: 0 };
+    const first = unfinished[0] ?? { family: packFamilies[0], index: 0 };
     return {
       nextFamily: first.family,
       nextIndex: first.index,
-      previewFamilies: (unfinished.length ? unfinished.map((u) => u.family) : families).slice(0, 6),
+      previewFamilies: (unfinished.length ? unfinished.map((u) => u.family) : packFamilies).slice(0, 6),
     };
-  }, [progress]);
+  }, [packFamilies, progress]);
 
   const dailyGoal = meta.dailyGoal || 20;
   const dailyPct = Math.min(100, Math.round((todayCount / dailyGoal) * 100));
-  const totalPct = totalWordCount ? Math.round((masteredCount / totalWordCount) * 100) : 0;
+  const packUniqueCount = packWordSet.size;
+  const totalPct = packUniqueCount ? Math.round((packMasteredCount / packUniqueCount) * 100) : 0;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-8 sm:space-y-10">
+      {/* 全站词包切换条 */}
+      <div className="flex items-center justify-between gap-2 flex-wrap">
+        <PackSwitcher showInfoTip />
+        {activePackMeta && (
+          <span
+            className="text-xs font-black px-2.5 py-1 rounded-full text-white ink-border"
+            style={{ backgroundColor: activePackMeta.color }}
+          >
+            {activePackMeta.badge}
+          </span>
+        )}
+      </div>
+
       {/* Hero + 今日学习指挥台 */}
       <section className="grid lg:grid-cols-12 gap-6 items-center">
         <div className="lg:col-span-7 space-y-5">
@@ -127,67 +160,109 @@ export default function Home() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-3">
-              {dueWords.length > 0 ? (
+              {packDueWords.length > 0 ? (
                 <Link
                   to="/study?mode=review"
                   className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
                   <RefreshCw className="w-4 h-4" />
-                  复习到期词（{dueWords.length}）
+                  复习到期词（{packDueWords.length}）
                 </Link>
-              ) : (
+              ) : nextFamily ? (
                 <Link
                   to={`/study?family=${nextFamily.id}`}
                   className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
                   <BookOpenText className="w-4 h-4" />
-                  学下一族：{nextFamily.title}
+                  <span className="truncate">学下一组：{nextFamily.title}</span>
                 </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActivePack('classic')}
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                >
+                  <Layers className="w-4 h-4" />
+                  前往经典 378 族
+                </button>
               )}
 
-              <Link
-                to={dueWords.length > 0 ? `/family/${nextFamily.id}` : '/families'}
-                className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
-              >
-                {dueWords.length > 0 ? `新学第 ${nextIndex + 1} 族` : '浏览全部词族'}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+              {nextFamily ? (
+                <Link
+                  to={packDueWords.length > 0 ? `/family/${nextFamily.id}` : '/families'}
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                >
+                  {packDueWords.length > 0 ? `新学第 ${nextIndex + 1} 组` : '浏览当前词包'}
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setActivePack('all')}
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                >
+                  查看全部词包
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
         </div>
 
         {/* 右侧：当前待学词族实景剧场预览 */}
         <div className="lg:col-span-5">
-          <Link
-            to={`/family/${nextFamily.id}`}
-            className="block group surface-card rounded-3xl overflow-hidden hover:-translate-y-1 transition-transform"
-          >
-            <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
-              <SceneImage
-                src={nextFamily.scene}
-                alt={nextFamily.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <span
-                className="absolute top-3 left-3 text-xs font-black px-2.5 py-1 rounded-full text-white ink-border"
-                style={{ backgroundColor: nextFamily.color }}
-              >
-                {formatRimeLabel(nextFamily)} 家族 · {nextFamily.words.length} 词
-              </span>
-              <span className="absolute top-3 right-3 text-xs font-black px-2.5 py-1 rounded-full bg-black/65 text-white tabular-nums">
-                #{nextIndex + 1}
-              </span>
-            </div>
-            <div className="p-4 flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-black text-base truncate">{nextFamily.title}</p>
-                <p className="story-font text-sm text-muted truncate mt-0.5">
-                  {nextFamily.words.map((w) => w.cn).join(' · ')}
-                </p>
+          {nextFamily ? (
+            <Link
+              to={`/family/${nextFamily.id}`}
+              className="block group surface-card rounded-3xl overflow-hidden hover:-translate-y-1 transition-transform"
+            >
+              <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
+                <SceneImage
+                  src={nextFamily.scene}
+                  alt={nextFamily.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span
+                  className="absolute top-3 left-3 text-xs font-black px-2.5 py-1 rounded-full text-white ink-border"
+                  style={{ backgroundColor: nextFamily.color }}
+                >
+                  {formatFamilyBadge(nextFamily)} · {nextFamily.words.length} 词
+                </span>
+                <span className="absolute top-3 right-3 text-xs font-black px-2.5 py-1 rounded-full bg-black/65 text-white tabular-nums">
+                  #{nextIndex + 1}
+                </span>
               </div>
-              <ArrowRight className="w-5 h-5 text-subtle shrink-0 group-hover:translate-x-1 transition-transform" />
+              <div className="p-4 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-black text-base truncate">{nextFamily.title}</p>
+                  <p className="story-font text-sm text-muted truncate mt-0.5">
+                    {nextFamily.words.map((w) => w.cn).join(' · ')}
+                  </p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-subtle shrink-0 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+          ) : (
+            <div className="surface-card rounded-3xl p-7 text-center space-y-4">
+              <span
+                className="w-12 h-12 mx-auto rounded-2xl text-white ink-border flex items-center justify-center"
+                style={{ backgroundColor: activePackMeta?.color ?? 'var(--brand)' }}
+              >
+                <Compass className="w-6 h-6" />
+              </span>
+              <div className="space-y-1">
+                <p className="font-black text-lg">{activePackMeta?.name ?? '词包'}</p>
+                <p className="text-xs font-bold text-muted">词包内容即将上线</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActivePack('classic')}
+                className="min-h-[42px] px-4 py-2 rounded-xl bg-[var(--ink)] text-[var(--paper)] text-xs font-bold"
+              >
+                先学经典 378 族
+              </button>
             </div>
-          </Link>
+          )}
         </div>
       </section>
 
@@ -202,22 +277,22 @@ export default function Home() {
           </div>
           <p className="font-black text-sm sm:text-base">词族广场</p>
           <p className="text-xs text-muted tabular-nums mt-0.5">
-            {families.length} 族 · {totalWordCount} 词位
+            {packFamilies.length} 组 · {packWordSlotCount} 词位
           </p>
         </Link>
 
         <Link
-          to={dueWords.length > 0 ? '/study?mode=review' : '/study'}
+          to={packDueWords.length > 0 ? '/study?mode=review' : '/study'}
           className="surface-card-sm rounded-2xl p-4 hover:-translate-y-0.5 transition-transform"
         >
           <div className="flex items-center justify-between mb-2">
             <span className="w-9 h-9 rounded-xl bg-[var(--brand)] text-white ink-border flex items-center justify-center">
               <RefreshCw className="w-4 h-4" />
             </span>
-            <span className="text-xs font-black text-[var(--brand)] tabular-nums">{dueWords.length} 待复</span>
+            <span className="text-xs font-black text-[var(--brand)] tabular-nums">{packDueWords.length} 待复</span>
           </div>
           <p className="font-black text-sm sm:text-base">SRS 记忆卡</p>
-          <p className="text-xs text-muted tabular-nums mt-0.5">已掌握 {masteredCount} 词</p>
+          <p className="text-xs text-muted tabular-nums mt-0.5">已掌握 {packMasteredCount} 词</p>
         </Link>
 
         <Link to="/quiz" className="surface-card-sm rounded-2xl p-4 hover:-translate-y-0.5 transition-transform">
@@ -249,7 +324,7 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <h2 className="text-xl sm:text-2xl font-black">推荐词族</h2>
             <span className="text-xs font-bold px-2 py-0.5 rounded-full surface-soft text-muted tabular-nums">
-              {families.length} 出好戏
+              {packFamilies.length} 出好戏
             </span>
           </div>
           <Link to="/families" className="text-sm font-bold text-[var(--brand)] hover:underline shrink-0">
@@ -257,42 +332,57 @@ export default function Home() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
-          {previewFamilies.map((f) => {
-            const m = f.words.filter((w) => progress[w.word]?.mastered).length;
-            return (
-              <Link
-                key={f.id}
-                to={`/family/${f.id}`}
-                className="group surface-card-sm rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform"
-              >
-                <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
-                  <SceneImage
-                    src={f.scene}
-                    alt={f.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    loading="lazy"
-                  />
-                  <span
-                    className="absolute top-2.5 left-2.5 text-[11px] font-black px-2 py-0.5 rounded-full text-white ink-border"
-                    style={{ backgroundColor: f.color }}
-                  >
-                    {formatRimeLabel(f)}
-                  </span>
-                </div>
-                <div className="p-3 sm:p-4">
-                  <p className="font-black text-sm sm:text-base leading-snug truncate">{f.title}</p>
-                  <div className="flex items-center justify-between text-xs text-muted mt-1.5 tabular-nums">
-                    <span>{f.words.length} 个单词</span>
-                    <span>
-                      {m}/{f.words.length} 掌握
+        {previewFamilies.length === 0 ? (
+          <div className="surface-card-sm rounded-3xl p-8 text-center space-y-3">
+            <p className="font-black text-base">
+              「{activePackMeta?.shortName ?? '当前词包'}」暂无可学内容
+            </p>
+            <button
+              type="button"
+              onClick={() => setActivePack('classic')}
+              className="min-h-[40px] px-4 py-2 rounded-xl bg-[var(--brand)] text-white text-xs font-bold ink-border hard-shadow-sm"
+            >
+              切换到经典 378 族
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
+            {previewFamilies.map((f) => {
+              const m = f.words.filter((w) => progress[w.word]?.mastered).length;
+              return (
+                <Link
+                  key={f.id}
+                  to={`/family/${f.id}`}
+                  className="group surface-card-sm rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform"
+                >
+                  <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
+                    <SceneImage
+                      src={f.scene}
+                      alt={f.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      loading="lazy"
+                    />
+                    <span
+                      className="absolute top-2.5 left-2.5 text-[11px] font-black px-2 py-0.5 rounded-full text-white ink-border"
+                      style={{ backgroundColor: f.color }}
+                    >
+                      {formatRimeLabel(f)}
                     </span>
                   </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+                  <div className="p-3 sm:p-4">
+                    <p className="font-black text-sm sm:text-base leading-snug truncate">{f.title}</p>
+                    <div className="flex items-center justify-between text-xs text-muted mt-1.5 tabular-nums">
+                      <span>{f.words.length} 个单词</span>
+                      <span>
+                        {m}/{f.words.length} 掌握
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {/* 方法六式（可折叠：新手默认展开，老用户一键折叠不占屏） */}

@@ -1,10 +1,82 @@
 import type { FamilyWord, StorySegment, WordFamily } from '../types';
+import { getFamilyMode } from '../data/packs';
 
-/** 统一格式化词族韵脚/词根徽章（兼容词首、词尾、混合三类词族） */
-export function formatRimeLabel(family: Pick<WordFamily, 'rime' | 'rimePosition'>): string {
-  if (family.rimePosition === 'start') return `${family.rime}-`;
-  if (family.rimePosition === 'mixed') return family.rime;
-  return `-${family.rime}`;
+/**
+ * 统一格式化词族短标签：
+ * - rime 模式：沿用词首/词尾/混合规则（如 `-ARK`、`BEE-`）
+ * - root 模式：支持显式前后缀位置或居中词根（如 `SPECT`、`-PORT`、`PRE-`）
+ * - scene 模式：直接展示干净章节/剧集编号（如 `EP 01`，不硬加伪韵脚连字符）
+ */
+export function formatRimeLabel(
+  family: Pick<WordFamily, 'rime' | 'rimePosition' | 'mode' | 'packId'>,
+): string {
+  const mode = getFamilyMode(family);
+  const clean = family.rime.trim();
+  if (mode === 'scene') return clean;
+  if (mode === 'root') {
+    if (family.rimePosition === 'start') return `${clean}-`;
+    if (family.rimePosition === 'end') return `-${clean}`;
+    return clean;
+  }
+  if (family.rimePosition === 'start') return `${clean}-`;
+  if (family.rimePosition === 'mixed') return clean;
+  return `-${clean}`;
+}
+
+/**
+ * 格式化完整徽章文案（适配卡片角标、详情页主徽章与测验提示）：
+ * - rime：`-ARK 家族`
+ * - root：`SPECT 词根`
+ * - scene：`EP 01`（开启 withChapter 且含 chapter 时为 `EP 01 · 第一幕 · 破晓启航`）
+ */
+export function formatFamilyBadge(
+  family: Pick<WordFamily, 'rime' | 'rimePosition' | 'mode' | 'packId' | 'chapter'>,
+  options?: { withChapter?: boolean },
+): string {
+  const mode = getFamilyMode(family);
+  const label = formatRimeLabel(family);
+  if (mode === 'scene') {
+    if (options?.withChapter && family.chapter) {
+      return `${label} · ${family.chapter}`;
+    }
+    return label;
+  }
+  if (mode === 'root') {
+    return `${label} 词根`;
+  }
+  return `${label} 家族`;
+}
+
+export interface WordRootHighlight {
+  before: string;
+  match: string;
+  after: string;
+  matched: boolean;
+}
+
+/**
+ * root 模式下的词根高亮拆解：在单词中精准定位共同词根（不区分大小写）。
+ */
+export function splitWordRoot(
+  word: Pick<FamilyWord, 'display' | 'rimePosition'>,
+  family: Pick<WordFamily, 'rime' | 'rimePosition'>,
+): WordRootHighlight {
+  const full = word.display.toUpperCase();
+  const root = family.rime.trim().toUpperCase();
+  if (!root) {
+    return { before: full, match: '', after: '', matched: false };
+  }
+  const preferEnd = (word.rimePosition ?? family.rimePosition) === 'end';
+  const idx = preferEnd ? full.lastIndexOf(root) : full.indexOf(root);
+  if (idx < 0) {
+    return { before: full, match: '', after: '', matched: false };
+  }
+  return {
+    before: full.slice(0, idx),
+    match: full.slice(idx, idx + root.length),
+    after: full.slice(idx + root.length),
+    matched: true,
+  };
 }
 
 export interface WordMatrixParts {
@@ -54,7 +126,7 @@ export function splitWordMatrix(word: FamilyWord, family: WordFamily): WordMatri
 
   // 少数变体词（如 art 族里的 war、zzz 族里的 doze）按原始位置优雅展示
   const rimeAtStart = (word.rimePosition ?? family.rimePosition) === 'start';
-  const cleanOnset = word.onset.replace(/ø\+/g, '').replace(/\+ø/g, '').replace(/^ø$/, '—').toUpperCase();
+  const cleanOnset = (word.onset ?? '').replace(/ø\+/g, '').replace(/\+ø/g, '').replace(/^ø$/, '—').toUpperCase();
   if (rimeAtStart) {
     return { left: rime, right: cleanOnset || '—', leftIsRime: true, rightIsRime: false };
   }

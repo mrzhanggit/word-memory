@@ -5,6 +5,7 @@ import {
   Bookmark,
   Check,
   ChevronDown,
+  Compass,
   Eye,
   HelpCircle,
   Quote,
@@ -17,14 +18,17 @@ import {
   X,
 } from 'lucide-react';
 import { allWords, families } from '../data/families';
+import { getFamilyMode } from '../data/packs';
 import type { FamilyWord, ReviewRating, WordFamily } from '../types';
 import { speak } from '../lib/audioPlayer';
-import { formatRimeLabel, segmentCustomStory } from '../lib/format';
+import { formatRimeLabel, segmentCustomStory, splitWordRoot } from '../lib/format';
 import { formatNextInterval } from '../lib/srs';
 import { getCachedDictionary, loadDictionary, lookup, type Dictionary } from '../lib/dictionary';
 import { useProgressCtx } from '../hooks/progressContext';
+import { useActivePack } from '../hooks/useActivePack';
 import SceneImage from '../components/SceneImage';
 import InfoTip from '../components/InfoTip';
+import PackSwitcher from '../components/PackSwitcher';
 
 type Step = 'scene' | 'cards' | 'done';
 
@@ -40,24 +44,73 @@ export default function Study() {
   const modeParam = params.get('mode');
   const familyParam = params.get('family');
   const { progress, dueWords } = useProgressCtx();
+  const { activePack, setActivePack, activePackMeta, packFamilies, packWordSet } = useActivePack();
 
-  // 默认定位到首个未完成词族，而不是永远停在第一个词族
+  const packDueWords = useMemo(
+    () => (activePack === 'all' ? dueWords : dueWords.filter((w) => packWordSet.has(w.toLowerCase()))),
+    [activePack, dueWords, packWordSet],
+  );
+
+  // 优先响应直达 URL 的 ?family=，否则在当前选中词包内定位首个未完成词族
   const defaultFamilyId = useMemo(() => {
     if (familyParam && familyById.has(familyParam)) return familyParam;
-    const unfinished = families.find((f) => !f.words.every((w) => progress[w.word]?.mastered));
-    return (unfinished ?? families[0]).id;
-  }, [familyParam, progress]);
+    if (!packFamilies.length) return null;
+    const unfinished = packFamilies.find((f) => !f.words.every((w) => progress[w.word]?.mastered));
+    return (unfinished ?? packFamilies[0]).id;
+  }, [familyParam, packFamilies, progress]);
 
   const isReviewMode = modeParam === 'review';
-  const sessionKey = isReviewMode ? `review-${dueWords.length > 0 ? 'due' : 'empty'}` : `fam-${defaultFamilyId}`;
+
+  if (!defaultFamilyId && !isReviewMode) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+        <PackSwitcher showInfoTip />
+        <div className="surface-card rounded-3xl p-10 sm:p-14 text-center space-y-4">
+          <span
+            className="w-12 h-12 mx-auto rounded-2xl text-white ink-border flex items-center justify-center"
+            style={{ backgroundColor: activePackMeta?.color ?? 'var(--brand)' }}
+          >
+            <Compass className="w-6 h-6" />
+          </span>
+          <div className="space-y-1">
+            <h1 className="text-xl font-black">{activePackMeta?.name ?? '当前词包'}</h1>
+            <p className="text-xs font-bold text-muted">词包内容即将上线，暂可先学习其他词包</p>
+          </div>
+          <div className="flex items-center justify-center gap-2.5 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setActivePack('classic')}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--brand)] text-white text-sm font-bold ink-border hard-shadow-sm"
+            >
+              学习经典 378 族
+            </button>
+            <button
+              type="button"
+              onClick={() => setActivePack('all')}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--surface)] text-sm font-bold ink-border hard-shadow-sm"
+            >
+              查看全部词包
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const sessionKey = isReviewMode
+    ? `review-${activePack}-${packDueWords.length > 0 ? 'due' : 'empty'}`
+    : `fam-${activePack}-${defaultFamilyId}`;
 
   return (
     <StudySession
       key={sessionKey}
       isReviewMode={isReviewMode}
       familyId={defaultFamilyId}
+      packFamilies={packFamilies}
+      packDueWords={packDueWords}
       onSelectFamily={(id) => setParams({ family: id })}
       onSelectReview={() => setParams({ mode: 'review' })}
+      onClearFamily={() => setParams({})}
     />
   );
 }
@@ -65,34 +118,42 @@ export default function Study() {
 function StudySession({
   isReviewMode,
   familyId,
+  packFamilies,
+  packDueWords,
   onSelectFamily,
   onSelectReview,
+  onClearFamily,
 }: {
   isReviewMode: boolean;
-  familyId: string;
+  familyId: string | null;
+  packFamilies: WordFamily[];
+  packDueWords: string[];
   onSelectFamily: (id: string) => void;
   onSelectReview: () => void;
+  onClearFamily: () => void;
 }) {
   const {
     progress,
     stories,
     meta,
-    dueWords,
     autoPlay,
     setAutoPlay,
     markReview,
     toggleBookmark,
   } = useProgressCtx();
+  const { activePack, setActivePack, packWords } = useActivePack();
 
-  const family = familyById.get(familyId) ?? families[0];
+  const family = (familyId ? familyById.get(familyId) : undefined) ?? packFamilies[0] ?? families[0];
+  const unitLabel = getFamilyMode(family) === 'scene' ? '幕' : '族';
 
-  // 构建学习队列：复习模式取到期词（连带所属词族插画与故事），词族模式取本族全词
+  // 构建学习队列：复习模式取当前词包到期词（连带所属词族插画与故事），词族模式取本族全词
   const initialQueue = useMemo<StudyItem[]>(() => {
     if (isReviewMode) {
-      const targetWords = dueWords.slice(0, 20);
+      const targetWords = packDueWords.slice(0, 20);
+      const sourceWords = activePack === 'all' ? allWords : packWords;
       const items: StudyItem[] = [];
       for (const wKey of targetWords) {
-        const hit = allWords.find((x) => x.word === wKey);
+        const hit = sourceWords.find((x) => x.word === wKey) ?? allWords.find((x) => x.word === wKey);
         if (!hit) continue;
         const fam = familyById.get(hit.familyId);
         if (!fam) continue;
@@ -100,8 +161,8 @@ function StudySession({
       }
       return items;
     }
-    return family.words.map((w) => ({ word: w, family }));
-  }, [isReviewMode, dueWords, family]);
+    return family ? family.words.map((w) => ({ word: w, family })) : [];
+  }, [isReviewMode, packDueWords, activePack, packWords, family]);
 
   const [queue, setQueue] = useState<StudyItem[]>(initialQueue);
   const [step, setStep] = useState<Step>(() => (isReviewMode ? 'cards' : 'scene'));
@@ -134,14 +195,18 @@ function StudySession({
     [customStory, family],
   );
 
-  // 下一族未完成
+  // 下一族未完成（优先当前词包内推进）
   const nextUnfinished = useMemo(() => {
-    const curIdx = families.findIndex((f) => f.id === family.id);
-    return families
+    const scopeList = packFamilies.length ? packFamilies : families;
+    const curIdx = scopeList.findIndex((f) => f.id === family.id);
+    if (curIdx < 0) {
+      return scopeList.find((f) => !f.words.every((w) => progress[w.word]?.mastered));
+    }
+    return scopeList
       .slice(curIdx + 1)
-      .concat(families.slice(0, curIdx))
+      .concat(scopeList.slice(0, curIdx))
       .find((f) => !f.words.every((w) => progress[w.word]?.mastered));
-  }, [family.id, progress]);
+  }, [packFamilies, family.id, progress]);
 
   const flipCard = useCallback(() => {
     setFlipped((prev) => {
@@ -196,16 +261,17 @@ function StudySession({
 
   const filteredFamilies = useMemo(() => {
     const q = pickerQuery.trim().toLowerCase();
-    if (!q) return families.slice(0, 30);
-    return families
+    if (!q) return packFamilies.slice(0, 30);
+    return packFamilies
       .filter(
         (f) =>
           f.title.toLowerCase().includes(q) ||
           f.rime.toLowerCase().includes(q) ||
+          (f.chapter && f.chapter.toLowerCase().includes(q)) ||
           f.words.some((w) => w.word.toLowerCase().includes(q) || w.cn.toLowerCase().includes(q)),
       )
       .slice(0, 30);
-  }, [pickerQuery]);
+  }, [packFamilies, pickerQuery]);
 
   const missedItems = useMemo(
     () => queue.filter((item) => results[item.word.word] === 'again' || results[item.word.word] === 'hard'),
@@ -214,7 +280,15 @@ function StudySession({
   const goodCount = queue.filter((item) => results[item.word.word] === 'good').length;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+    <div className="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-5">
+      {/* 全站词包切换条 */}
+      <PackSwitcher
+        onChange={(nextPack) => {
+          setActivePack(nextPack);
+          if (!isReviewMode) onClearFamily();
+        }}
+      />
+
       {/* 顶部模式栏（取代原本 378 个横向滚动按钮） */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
@@ -233,14 +307,14 @@ function StudySession({
             <ChevronDown className="w-4 h-4 text-muted shrink-0" />
           </button>
 
-          {!isReviewMode && dueWords.length > 0 && (
+          {!isReviewMode && packDueWords.length > 0 && (
             <button
               type="button"
               onClick={onSelectReview}
               className="min-h-[42px] inline-flex items-center gap-1.5 px-3 py-2 rounded-2xl surface-soft text-xs font-black text-[var(--brand)] hover:opacity-85 tabular-nums"
             >
               <RefreshCw className="w-3.5 h-3.5" />
-              去复习 {dueWords.length} 词
+              去复习 {packDueWords.length} 词
             </button>
           )}
         </div>
@@ -267,22 +341,34 @@ function StudySession({
         <div className="surface-card rounded-3xl p-10 text-center space-y-4">
           <div className="text-4xl">✨</div>
           <h2 className="text-xl font-black">今日到期词已全部清空</h2>
-          <p className="text-sm text-muted">趁记忆新鲜，去解锁下一组新词族吧。</p>
-          <button
-            type="button"
-            onClick={() => onSelectFamily(family.id)}
-            className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm"
-          >
-            继续学：{family.title} <ArrowRight className="w-4 h-4" />
-          </button>
+          {packFamilies.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => onSelectFamily((packFamilies[0] ?? family).id)}
+              className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm"
+            >
+              继续学：{(packFamilies[0] ?? family).title} <ArrowRight className="w-4 h-4" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setActivePack('classic');
+                onClearFamily();
+              }}
+              className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm"
+            >
+              学习经典 378 族 <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
         </div>
       )}
 
       {/* 第一步：场景成像 */}
       {step === 'scene' && !isReviewMode && (
         <div className="grid md:grid-cols-12 gap-6 items-start">
-          <div className="md:col-span-6 rounded-3xl overflow-hidden surface-card">
-            <SceneImage src={family.scene} alt={family.title} className="w-full h-auto block" zoomable />
+          <div className="md:col-span-6 aspect-[3/2] rounded-3xl overflow-hidden surface-card">
+            <SceneImage src={family.scene} alt={family.title} className="w-full h-full object-cover block" zoomable />
           </div>
           <div className="md:col-span-6 space-y-4">
             <div className="flex items-center gap-2 flex-wrap">
@@ -292,6 +378,11 @@ function StudySession({
               >
                 第 1 步 · 画面成像
               </span>
+              {family.chapter && (
+                <span className="text-xs font-bold px-2.5 py-1 rounded-full surface-soft text-muted">
+                  {family.chapter}
+                </span>
+              )}
               {customStory.trim() && (
                 <span className="text-xs font-bold px-2.5 py-1 rounded-full surface-soft text-[var(--ok)]">
                   正使用你的自编故事
@@ -405,12 +496,27 @@ function StudySession({
                   {isReviewMode ? 'SRS 到期复习 · 回忆英文' : '看中文 · 回忆英文'}
                 </span>
                 <p className="text-3xl sm:text-4xl font-black mb-3 leading-snug">{current.word.cn}</p>
-                <p className="text-xs sm:text-sm text-muted mb-6">
-                  来自「{current.family.title}」 · 共同词根{' '}
-                  <span className="font-mono font-black px-1.5 py-0.5 rounded surface-soft">
-                    {current.family.rime}
-                  </span>
-                </p>
+                {(() => {
+                  const curMode = getFamilyMode(current.family);
+                  if (curMode === 'scene') {
+                    return (
+                      <p className="text-xs sm:text-sm text-muted mb-6 flex items-center justify-center gap-1.5 flex-wrap">
+                        <span>来自「{current.family.title}」</span>
+                        <span className="font-mono font-black px-2 py-0.5 rounded surface-soft">
+                          {current.family.chapter ?? formatRimeLabel(current.family)}
+                        </span>
+                      </p>
+                    );
+                  }
+                  return (
+                    <p className="text-xs sm:text-sm text-muted mb-6">
+                      来自「{current.family.title}」 · {curMode === 'root' ? '词根' : '共同词根'}{' '}
+                      <span className="font-mono font-black px-1.5 py-0.5 rounded surface-soft">
+                        {current.family.rime}
+                      </span>
+                    </p>
+                  );
+                })()}
                 <span className="text-xs px-3.5 py-1.5 rounded-full surface-soft font-bold text-muted">
                   点击卡片翻面
                 </span>
@@ -438,7 +544,21 @@ function StudySession({
                 </button>
 
                 <p className="font-mono font-black text-3xl sm:text-5xl tracking-wide mb-2 break-all max-w-full">
-                  {current.word.display}
+                  {(() => {
+                    if (getFamilyMode(current.family) === 'root') {
+                      const rp = splitWordRoot(current.word, current.family);
+                      if (rp.matched) {
+                        return (
+                          <>
+                            <span className="opacity-80">{rp.before}</span>
+                            <span className="underline decoration-2 underline-offset-4">{rp.match}</span>
+                            <span className="opacity-80">{rp.after}</span>
+                          </>
+                        );
+                      }
+                    }
+                    return current.word.display;
+                  })()}
                 </p>
 
                 <div className="flex items-center justify-center gap-3 text-white/90 text-sm font-mono mb-1.5 flex-wrap">
@@ -448,7 +568,11 @@ function StudySession({
 
                 <p className="text-white/90 font-bold text-base mb-1">{current.word.cn}</p>
 
-                {current.word.note && <p className="text-white/80 text-xs mb-2">{current.word.note}</p>}
+                {current.word.note && (
+                  <p className="text-white/90 text-xs mb-2 bg-black/15 px-3 py-1 rounded-xl max-w-md">
+                    {current.word.note}
+                  </p>
+                )}
 
                 {entry?.ex?.[0] && (
                   <p className="text-white/85 text-xs leading-relaxed max-w-md line-clamp-2 mt-1 mb-3 bg-black/15 px-3 py-1.5 rounded-xl">
@@ -535,7 +659,7 @@ function StudySession({
         <div className="max-w-xl mx-auto text-center surface-card rounded-3xl p-6 sm:p-8 space-y-5">
           <div className="text-5xl">{goodCount === queue.length ? '🎉' : '💪'}</div>
           <div>
-            <h2 className="text-2xl font-black">{isReviewMode ? '本轮复习完成' : '本族翻卡完成'}</h2>
+            <h2 className="text-2xl font-black">{isReviewMode ? '本轮复习完成' : `本${unitLabel}翻卡完成`}</h2>
             <p className="text-sm text-muted mt-1 tabular-nums">
               共 {queue.length} 词，清晰回忆 {goodCount} 词
               {missedItems.length > 0 ? `，需加强 ${missedItems.length} 词` : ''}
@@ -600,7 +724,7 @@ function StudySession({
                 className="min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 style={{ backgroundColor: family.color }}
               >
-                <Swords className="w-4 h-4" /> 立即测这族
+                <Swords className="w-4 h-4" /> 立即测这{unitLabel}
               </Link>
             ) : (
               <Link
@@ -618,7 +742,8 @@ function StudySession({
               onClick={() => onSelectFamily(nextUnfinished.id)}
               className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-2xl surface-soft font-bold text-sm hover:opacity-85"
             >
-              直接学下一族未学：{nextUnfinished.title} <ArrowRight className="w-4 h-4" />
+              直接学下一{getFamilyMode(nextUnfinished) === 'scene' ? '幕' : '族'}未学：{nextUnfinished.title}{' '}
+              <ArrowRight className="w-4 h-4" />
             </button>
           )}
         </div>
@@ -652,7 +777,7 @@ function StudySession({
               </button>
             </div>
             <div className="max-h-[60vh] overflow-y-auto p-3 space-y-1.5">
-              {dueWords.length > 0 && (
+              {packDueWords.length > 0 && (
                 <button
                   type="button"
                   onClick={() => {
@@ -664,34 +789,38 @@ function StudySession({
                   <span className="inline-flex items-center gap-2">
                     <RefreshCw className="w-4 h-4" /> SRS 到期复习队列
                   </span>
-                  <span className="tabular-nums">{dueWords.length} 词</span>
+                  <span className="tabular-nums">{packDueWords.length} 词</span>
                 </button>
               )}
-              {filteredFamilies.map((f) => {
-                const m = f.words.filter((w) => progress[w.word]?.mastered).length;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => {
-                      setPickerOpen(false);
-                      onSelectFamily(f.id);
-                    }}
-                    className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-left transition-colors ${
-                      !isReviewMode && f.id === family.id ? 'surface-soft font-black' : 'hover:bg-[var(--surface-soft)]'
-                    }`}
-                  >
-                    <span className="min-w-0 flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: f.color }} />
-                      <span className="text-xs font-mono font-black text-muted shrink-0">{formatRimeLabel(f)}</span>
-                      <span className="text-sm font-bold truncate">{f.title}</span>
-                    </span>
-                    <span className="text-xs text-subtle tabular-nums shrink-0">
-                      {m}/{f.words.length}
-                    </span>
-                  </button>
-                );
-              })}
+              {filteredFamilies.length === 0 ? (
+                <p className="py-6 text-center text-xs font-bold text-muted">当前词包下没有匹配的条目</p>
+              ) : (
+                filteredFamilies.map((f) => {
+                  const m = f.words.filter((w) => progress[w.word]?.mastered).length;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => {
+                        setPickerOpen(false);
+                        onSelectFamily(f.id);
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-left transition-colors ${
+                        !isReviewMode && f.id === family.id ? 'surface-soft font-black' : 'hover:bg-[var(--surface-soft)]'
+                      }`}
+                    >
+                      <span className="min-w-0 flex items-center gap-2">
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: f.color }} />
+                        <span className="text-xs font-mono font-black text-muted shrink-0">{formatRimeLabel(f)}</span>
+                        <span className="text-sm font-bold truncate">{f.title}</span>
+                      </span>
+                      <span className="text-xs text-subtle tabular-nums shrink-0">
+                        {m}/{f.words.length}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>
