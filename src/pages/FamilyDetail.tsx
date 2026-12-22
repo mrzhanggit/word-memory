@@ -177,12 +177,12 @@ function FamilyDetailBody({ family }: { family: WordFamily }) {
       </div>
 
       {/* 头部：场景插画 + 操作区 */}
-      <div className="grid md:grid-cols-12 gap-6 items-start">
-        <div className="md:col-span-7 aspect-[3/2] rounded-3xl overflow-hidden surface-card">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+        <div className="md:col-span-7 min-w-0 aspect-[3/2] rounded-3xl overflow-hidden surface-card">
           <SceneImage src={family.scene} alt={family.title} className="w-full h-full object-cover block" zoomable />
         </div>
 
-        <div className="md:col-span-5 space-y-4">
+        <div className="md:col-span-5 min-w-0 space-y-4">
           <div className="flex items-center gap-2 flex-wrap">
             <span
               className="inline-block text-xs font-black tracking-wide px-3 py-1 rounded-full text-white ink-border"

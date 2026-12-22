@@ -106,10 +106,12 @@ export default function Home() {
     <div className="max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-8 sm:space-y-10">
       {/* 全站词包切换条 */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <PackSwitcher showInfoTip />
+        <div className="w-full sm:w-auto min-w-0">
+          <PackSwitcher showInfoTip />
+        </div>
         {activePackMeta && (
           <span
-            className="text-xs font-black px-2.5 py-1 rounded-full text-white ink-border"
+            className="hidden sm:inline-flex text-xs font-black px-2.5 py-1 rounded-full text-white ink-border shrink-0"
             style={{ backgroundColor: activePackMeta.color }}
           >
             {activePackMeta.badge}
@@ -118,8 +120,8 @@ export default function Home() {
       </div>
 
       {/* Hero + 今日学习指挥台 */}
-      <section className="grid lg:grid-cols-12 gap-6 items-center">
-        <div className="lg:col-span-7 space-y-5">
+      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 min-w-0 space-y-5">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--ink)] text-[var(--paper)] text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5 text-[#e0a83e]" />
             蔡志忠《图像英文记忆法》互动版
@@ -159,30 +161,30 @@ export default function Home() {
               />
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {packDueWords.length > 0 ? (
                 <Link
                   to="/study?mode=review"
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                  className="min-h-[48px] min-w-0 w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
-                  <RefreshCw className="w-4 h-4" />
-                  复习到期词（{packDueWords.length}）
+                  <RefreshCw className="w-4 h-4 shrink-0" />
+                  <span className="truncate">复习到期词（{packDueWords.length}）</span>
                 </Link>
               ) : nextFamily ? (
                 <Link
                   to={`/study?family=${nextFamily.id}`}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                  className="min-h-[48px] min-w-0 w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
-                  <BookOpenText className="w-4 h-4" />
+                  <BookOpenText className="w-4 h-4 shrink-0" />
                   <span className="truncate">学下一组：{nextFamily.title}</span>
                 </Link>
               ) : (
                 <button
                   type="button"
                   onClick={() => setActivePack('classic')}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                  className="min-h-[48px] min-w-0 w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-[var(--brand)] text-white font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
-                  <Layers className="w-4 h-4" />
+                  <Layers className="w-4 h-4 shrink-0" />
                   前往经典 378 族
                 </button>
               )}
@@ -190,19 +192,21 @@ export default function Home() {
               {nextFamily ? (
                 <Link
                   to={packDueWords.length > 0 ? `/family/${nextFamily.id}` : '/families'}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                  className="min-h-[48px] min-w-0 w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
-                  {packDueWords.length > 0 ? `新学第 ${nextIndex + 1} 组` : '浏览当前词包'}
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="truncate">
+                    {packDueWords.length > 0 ? `新学第 ${nextIndex + 1} 组` : '浏览当前词包'}
+                  </span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </Link>
               ) : (
                 <button
                   type="button"
                   onClick={() => setActivePack('all')}
-                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
+                  className="min-h-[48px] min-w-0 w-full inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-[var(--surface)] font-bold ink-border hard-shadow-sm hard-shadow-none-hover"
                 >
                   查看全部词包
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               )}
             </div>
@@ -210,7 +214,7 @@ export default function Home() {
         </div>
 
         {/* 右侧：当前待学词族实景剧场预览 */}
-        <div className="lg:col-span-5">
+        <div className="lg:col-span-5 min-w-0">
           {nextFamily ? (
             <Link
               to={`/family/${nextFamily.id}`}
@@ -353,7 +357,7 @@ export default function Home() {
                 <Link
                   key={f.id}
                   to={`/family/${f.id}`}
-                  className="group surface-card-sm rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform"
+                  className="min-w-0 group surface-card-sm rounded-2xl overflow-hidden hover:-translate-y-1 transition-transform"
                 >
                   <div className="aspect-[3/2] overflow-hidden border-b-2 border-[var(--ink-border)] relative">
                     <SceneImage

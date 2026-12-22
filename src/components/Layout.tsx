@@ -72,7 +72,7 @@ export default function Layout() {
   return (
     <ProgressContext.Provider value={progressApi}>
       <PackContext.Provider value={activePackApi}>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col overflow-x-clip">
         {/* 顶部栏：PC 多功能极简顶栏 + 移动端清爽工具条 */}
         <header className="sticky top-0 z-40 bg-[var(--paper)]/92 backdrop-blur-md border-b-2 border-[var(--ink-border)]">
           <div className="max-w-6xl mx-auto px-3 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
@@ -171,7 +171,7 @@ export default function Layout() {
         </header>
 
         {/* 页面主体（移动端为底部 Tab 预留安全高度） */}
-        <main className="flex-1 pb-24 md:pb-6">
+        <main className="flex-1 min-w-0 pb-24 md:pb-6">
           <Outlet />
         </main>
 

@@ -40,11 +40,11 @@ export default function PackSwitcher({
     .join('\n');
 
   return (
-    <div className="flex items-center gap-2 min-w-0">
+    <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
       <div
         role="tablist"
         aria-label="词包切换"
-        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 max-w-full"
+        className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0 flex-1 sm:flex-initial"
       >
         {items.map((item) => {
           const active = current === item.id;
@@ -55,8 +55,8 @@ export default function PackSwitcher({
               role="tab"
               aria-selected={active}
               onClick={() => select(item.id)}
-              className={`shrink-0 inline-flex items-center gap-1.5 rounded-full font-bold transition-colors ${
-                compact ? 'min-h-[36px] px-3 py-1 text-xs' : 'min-h-[40px] px-3.5 py-1.5 text-xs sm:text-sm'
+              className={`shrink-0 inline-flex items-center gap-1 sm:gap-1.5 rounded-full font-bold transition-colors ${
+                compact ? 'min-h-[36px] px-2.5 sm:px-3 py-1 text-xs' : 'min-h-[40px] px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm'
               } ${
                 active
                   ? 'bg-[var(--ink)] text-[var(--paper)] ink-border'

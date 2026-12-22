@@ -400,14 +400,14 @@ export default function Families() {
         </div>
       ) : (
         <>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {visibleList.map(({ family: f, mastered, done, started, dueCount }) => {
               const pct = Math.round((mastered / f.words.length) * 100);
               return (
                 <Link
                   key={f.id}
                   to={`/family/${f.id}`}
-                  className={`group surface-card rounded-3xl overflow-hidden hover:-translate-y-1 transition-transform ${
+                  className={`min-w-0 group surface-card rounded-3xl overflow-hidden hover:-translate-y-1 transition-transform ${
                     done ? 'opacity-80' : ''
                   }`}
                 >

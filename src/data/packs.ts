@@ -8,7 +8,7 @@ export const wordPacks: WordPack[] = [
   {
     id: 'classic',
     name: '经典图像 378 族',
-    shortName: '经典 378 族',
+    shortName: '经典',
     description: '源自《图像英文记忆法》，用 X/Y 轴押韵矩阵与荒谬故事串联记忆基础及核心词汇。',
     mode: 'rime',
     color: '#E15A3B',

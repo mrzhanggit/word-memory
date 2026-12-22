@@ -681,7 +681,7 @@ export default function Quiz() {
                   judge(isAns, q!);
                   if (isAns || mode === 'listen') speak(q!.answer);
                 }}
-                className={`min-h-[56px] py-3.5 px-4 rounded-2xl font-bold text-base sm:text-lg ink-border hard-shadow-sm transition-all flex items-center justify-between gap-2 ${
+                className={`min-h-[56px] min-w-0 py-3.5 px-4 rounded-2xl font-bold text-base sm:text-lg ink-border hard-shadow-sm transition-all flex items-center justify-between gap-2 ${
                   mode === 'listen' ? '' : 'font-mono font-black'
                 } ${cls}`}
               >
